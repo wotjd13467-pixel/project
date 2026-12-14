@@ -550,6 +550,14 @@
           도전자 장비(아이템 버닝 PLUS) + 이벤트 링 + 심볼(ARC/AUT) + HEXA 조각 위주로 6차 완료 및 에메랄드(30,000점) 달성에 집중.
         </div>
 
+        <div class="section" id="specRecSummarySection">
+          <div class="sec-head">
+            <span class="sec-title">내 4캐릭 맞춤 다음 스펙업 추천 요약 (API 데이터 기반)</span>
+            <span class="sec-sub">행 클릭 시 캐릭터별 TOP 5 상세 추천으로 이동</span>
+          </div>
+          <div class="panel" id="specRecSummaryBody"></div>
+        </div>
+
         <div class="section">
           <div class="sec-head">
             <span class="sec-title">직변 전 / 직변 직후 / 중장기 3단계 스펙업 순서</span>
@@ -1430,10 +1438,247 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
       return list.slice(0, 5);
     }
 
+    function buildSpecUpRecommendations(charObj) {
+      const recs = [];
+      const cp = Number(charObj.combat_power || 0);
+      const lv = Number(charObj.level || 0);
+      const st = charObj.stats || {};
+      const eq = charObj.equipment || [];
+      const syms = charObj.symbols || [];
+      const cores = charObj.hexa?.cores || [];
+      const hStats = charObj.hexa?.stats || [];
+      const isBeautySource = charObj.name === "설아델루";
+
+      if (isBeautySource) {
+        recs.push({
+          priority: 100,
+          category: "챌섭 전략",
+          target: "본섭 설아델루 (12/17 뷰티 이전 원본)",
+          action: "본섭 장비·보조·엠블렘 메소 투자 중단 → 12/17 챌섭 신규 여캐 아델에 자금·조각 집중",
+          reason: "외형 무료 이전 후 챌섭 캐릭터가 본캐 후보. 본섭 아델 과투자 시 매몰 비용 발생",
+          tone: "warn"
+        });
+      }
+
+      // 1. Symbols (ARC < 20, AUT < 11)
+      const lowArc = syms.filter(s => s.kind === "ARC" && s.level < 20);
+      if (lowArc.length) {
+        const minArc = [...lowArc].sort((a, b) => a.level - b.level)[0];
+        recs.push({
+          priority: 92,
+          category: "아케인심볼",
+          target: `${minArc.name.replace(/^아케인심볼\s*:\s*/, "")} 외 ${lowArc.length}종 (최저 Lv.${minArc.level}/20)`,
+          action: "아케인리버 주간퀘·일퀘 및 이벤트 선택권으로 전 부위 Lv.20 만렙 마감",
+          reason: "확정 주스탯 + 아케인포스 확보, 메소 대비 효율 최상",
+          tone: "ok"
+        });
+      }
+
+      const lowAut = syms.filter(s => s.kind === "AUT" && s.level < 11);
+      if (lowAut.length) {
+        const avgAut = (lowAut.reduce((a, b) => a + b.level, 0) / lowAut.length).toFixed(1);
+        const minAut = [...lowAut].sort((a, b) => a.level - b.level)[0];
+        recs.push({
+          priority: 90,
+          category: "어센틱심볼",
+          target: `${minAut.name.replace(/^어센틱심볼\s*:\s*/, "")} 등 ${lowAut.length}종 (평균 Lv.${avgAut}/11)`,
+          action: "그란디스 일퀘 + 이벤트 어센틱 선택권 집중 투자 (포스 뻥튀기 구간 우선)",
+          reason: "상위 보스(칼로스/카링/힐데) 포스 1.25배 최종뎀 + 확정 주스탯 상승",
+          tone: "ok"
+        });
+      }
+
+      // 2. HEXA Cores & HEXA Stats
+      const lowCores = cores.filter(c => c.level > 0 && c.level < 10);
+      const midCores = cores.filter(c => c.level >= 10 && c.level < 20);
+      const highCores = cores.filter(c => c.level >= 20 && c.level < 30);
+      if (lowCores.length) {
+        const pick = [...lowCores].sort((a, b) => a.level - b.level)[0];
+        recs.push({
+          priority: 88,
+          category: "HEXA 코어",
+          target: `${pick.name} 등 저레벨 ${lowCores.length}개 (Lv.${pick.level}/30)`,
+          action: "주력 마스터리·스킬 코어 Lv.9~10 1차 구간 돌파 (12/30 쇼케이스 조각 선택권 활용)",
+          reason: "HEXA 1~9레벨 구간은 조각 대비 최종 딜 상승률이 가장 높은 가성비 구간",
+          tone: "accent"
+        });
+      } else if (midCores.length) {
+        const pick = [...midCores].sort((a, b) => a.level - b.level)[0];
+        recs.push({
+          priority: 82,
+          category: "HEXA 코어",
+          target: `${pick.name} 등 중레벨 ${midCores.length}개 (Lv.${pick.level}/30)`,
+          action: "주력 마스터리·오리진 코어 Lv.19~20 구간 돌파",
+          reason: "중반 스펙업 구간에서 스타포스 22성보다 안정적인 확정 딜 상승",
+          tone: "accent"
+        });
+      } else if (highCores.length) {
+        const pick = [...highCores].sort((a, b) => a.level - b.level)[0];
+        recs.push({
+          priority: 72,
+          category: "HEXA 코어",
+          target: `${pick.name} 외 ${highCores.length}개 (Lv.${pick.level}/30)`,
+          action: "주력 코어 Lv.30 만렙 마감 및 1/21 신규 6차·어셈블 스킬 조각 비축",
+          reason: "엔드 스펙 구간 핵심 최종뎀 확보",
+          tone: "accent"
+        });
+      }
+
+      if (lv >= 260 && hStats.length < 3) {
+        recs.push({
+          priority: 80,
+          category: "HEXA 스탯",
+          target: `현재 ${hStats.length}개 슬롯 개방 (12/17 헥사스탯 4 추가 예정)`,
+          action: "미개방 HEXA 스탯 슬롯 개방 및 메인 Lv.6+ 이상 유효 옵션 세팅",
+          reason: "적은 조각으로 크뎀·보공·공/마·주스탯을 동시 확보하는 고효율 구간",
+          tone: "accent"
+        });
+      }
+
+      // 3. Stat Balance (IED / Crit Rate)
+      const ied = parseFloat(st["방어율 무시"] || "0");
+      const crit = parseFloat(st["크리티컬 확률"] || "0");
+      if (crit > 0 && crit < 100) {
+        recs.push({
+          priority: 87,
+          category: "스탯 밸런스",
+          target: `크리티컬 확률 ${crit}% (100% 미달)`,
+          action: "하이퍼스탯·유니온 점령·링크(팬텀/궁수)로 크확 100% 즉시 보정",
+          reason: "크확 100% 미달 시 크뎀 효율 급감, 무자본으로 즉시 해결 가능",
+          tone: "danger"
+        });
+      }
+      if (ied > 0 && ied < 93) {
+        recs.push({
+          priority: 84,
+          category: "스탯 밸런스",
+          target: `방어율 무시 ${ied}% (상위 보스 권장 93~95%+)`,
+          action: "유니온 점령·아티팩트·칠흑/여명 세트 또는 엠블렘 방무 1줄로 93%+ 확보",
+          reason: "방어율 300~380% 보스(검마/세렌/칼로스/힐데) 실전 딜 손실 직결",
+          tone: "warn"
+        });
+      }
+
+      // 4. Equipment: WSE (무보엠), Starforce, Seed Ring, Genesis
+      const wseWeak = eq.filter(it => (it.slot === "무기" || it.slot === "보조무기" || it.slot === "엠블렘") && (it.potential_grade !== "레전드리" || !it.additional_grade || it.additional_grade === "레어"));
+      if (wseWeak.length) {
+        const w = wseWeak[0];
+        recs.push({
+          priority: isBeautySource ? 55 : 86,
+          category: "무보엠 잠재",
+          target: `${w.slot} · ${w.name} (잠재 ${w.potential_grade||"없음"} / 에디 ${w.additional_grade||"없음"})`,
+          action: isBeautySource
+            ? "12/17 교가화 패치 및 1/21 직변 이후 최종 본캐에 투자 (지금은 보류)"
+            : "무보엠 레전드리 2~3줄 + 에디 에픽/유니크 공(마) 2줄 이상 우선 확보",
+          reason: "무보엠 공/마·보공·방무 잠재는 전 부위 중 딜 기여도 1순위",
+          tone: isBeautySource ? "warn" : "danger"
+        });
+      }
+
+      const targetSf = cp >= 70000000 ? 22 : cp >= 40000000 ? 18 : 17;
+      const sfCandidates = eq.filter(it => {
+        const slot = it.slot || "";
+        const name = it.name || "";
+        const isEv = /테네브리스|어웨이크|글로리온|딥다크|어드벤처|카오스 링|이터널 플레임|시드|리스트레인트|컨티뉴어스|웨폰퍼프/.test(name);
+        return !NON_STARFORCE_SLOTS.has(slot) && !isEv && Number(it.special_ring_level || 0) === 0 && Number(it.starforce || 0) < targetSf;
+      }).sort((a, b) => Number(a.starforce || 0) - Number(b.starforce || 0));
+
+      if (sfCandidates.length) {
+        const lowest = sfCandidates[0];
+        const nextMilestone = Number(lowest.starforce || 0) < 17 ? "17성" : Number(lowest.starforce || 0) < 18 ? "18성" : "22성";
+        recs.push({
+          priority: isBeautySource ? 50 : (Number(lowest.starforce || 0) < 17 ? 85 : 76),
+          category: "스타포스",
+          target: `${lowest.slot} · ${lowest.name} (${lowest.starforce}★, 미달 ${sfCandidates.length}부위)`,
+          action: `샤타포스/썬데이 이벤트 시 ${nextMilestone} 강화 또는 완제품 교체`,
+          reason: `${nextMilestone} 구간 돌파 시 공/마·주스탯 대폭 상승 (전투력 직결)`,
+          tone: Number(lowest.starforce || 0) < 17 ? "danger" : "warn"
+        });
+      }
+
+      const seedRings = eq.filter(it => Number(it.special_ring_level || 0) > 0);
+      if (cp >= 40000000 && (!seedRings.length || seedRings.every(r => Number(r.special_ring_level) < 4))) {
+        const curSeed = seedRings[0];
+        recs.push({
+          priority: 79,
+          category: "시드링",
+          target: curSeed ? `${curSeed.name} Lv.${curSeed.special_ring_level}` : "특수 스킬 반지 미착용",
+          action: "직업 극딜/평딜 구조에 맞춰 리스트레인트 또는 컨티뉴어스 4레벨 확보",
+          reason: "상위 보스(하드 루윌~세렌/칼로스/힐데) 실전 딜 압축률 최상",
+          tone: "accent"
+        });
+      }
+
+      const weapon = eq.find(it => it.slot === "무기");
+      if (weapon && !weapon.name.includes("제네시스") && cp >= 50000000) {
+        recs.push({
+          priority: 81,
+          category: "제네시스 해방",
+          target: `현재 무기: ${weapon.name}`,
+          action: "주간 보스 어둠의 흔적 수급 (또는 제네시스 패스 ×3)으로 해방 완제품 최우선 확보",
+          reason: "최종뎀 10% + 파괴의 얄다바오트 + 기본 공/마 압도적 격차",
+          tone: "accent"
+        });
+      }
+
+      const artLv = Number(charObj.union?.artifact_level || 0);
+      if (artLv > 0 && artLv < 50) {
+        recs.push({
+          priority: 65,
+          category: "유니온 아티팩트",
+          target: `아티팩트 Lv.${artLv} / 50`,
+          action: "주간 미션·보스 스페셜 미션으로 아티팩트 Lv.50 달성 (계정 전체 적용)",
+          reason: "보공·방무·크뎀·공/마·벞지·드메 전 캐릭터 공용 영구 스펙",
+          tone: "ok"
+        });
+      }
+
+      recs.sort((a, b) => b.priority - a.priority);
+      return recs.slice(0, 5);
+    }
+
     // Roster Rendering
     function renderRoster() {
       const chars = rosterData.characters || [];
       document.getElementById("syncMeta").textContent = `동기화: ${rosterData.synced_at || "-"}`;
+
+      // Spec-up Tab 4-Char Recommendation Summary
+      const specRecEl = document.getElementById("specRecSummaryBody");
+      if (specRecEl) {
+        if (!chars.length) {
+          specRecEl.innerHTML = `<div class="panel-pad t-muted">캐릭터 데이터가 없습니다. 상단 '즉시 동기화'로 불러오세요.</div>`;
+        } else {
+          specRecEl.innerHTML = `
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:92px">닉네임</th>
+                  <th style="width:110px">레벨 · 전투력</th>
+                  <th style="width:96px">1순위 분야</th>
+                  <th>다음 스펙업 1순위 추천</th>
+                  <th>2순위 추천</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${chars.map(c => {
+                  const recs = buildSpecUpRecommendations(c);
+                  const r1 = recs[0];
+                  const r2 = recs[1];
+                  return `
+                    <tr style="cursor:pointer;" data-jump-char="${esc(c.name)}">
+                      <td><strong>${esc(c.name)}</strong><div class="t-muted" style="font-size:11px;">${esc(c.class)}</div></td>
+                      <td class="num">Lv.${c.level}<div class="t-accent">${fmtKoreanCP(c.combat_power)}</div></td>
+                      <td class="${r1 ? 't-' + r1.tone : 't-muted'}">${r1 ? esc(r1.category) : "-"}</td>
+                      <td>${r1 ? `<strong>${esc(r1.action)}</strong><div class="t-dim" style="font-size:11.5px;">${esc(r1.target)}</div>` : "-"}</td>
+                      <td class="t-dim" style="font-size:11.5px;">${r2 ? `[${esc(r2.category)}] ${esc(r2.action)}` : "-"}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          `;
+        }
+      }
 
       // Rail Roster
       const railRoster = document.getElementById("railRosterList");
@@ -1466,7 +1711,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
       if (state.activeCharTab === "__COMPARE__") {
         container.innerHTML = `
           <div class="sec-head">
-            <span class="sec-title">엘리시움 4캐릭 스펙 · 외형 통합 비교</span>
+            <span class="sec-title">엘리시움 4캐릭 스펙 · 외형 · 다음 스펙업 통합 비교</span>
             <span class="sec-sub">행 클릭 시 해당 캐릭터 상세 진단으로 이동</span>
           </div>
           <div class="panel">
@@ -1480,9 +1725,9 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
                   <th class="r">보공</th>
                   <th class="r">방무</th>
                   <th class="r">크뎀</th>
-                  <th class="r">ARC / AUT</th>
                   <th class="r">HEXA 총Lv</th>
-                  <th>현재 외형 (헤어 / 성형 / 피부)</th>
+                  <th>다음 스펙업 1순위</th>
+                  <th>현재 외형</th>
                 </tr>
               </thead>
               <tbody>
@@ -1490,7 +1735,8 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
                   const st = c.stats || {};
                   const hexaSum = (c.hexa?.cores || []).reduce((a, b) => a + Number(b.level || 0), 0);
                   const b = c.beauty || {};
-                  const beautyStr = `${b.hair?.name || "-"} / ${b.face?.name || "-"} / ${b.skin?.name || "-"}`;
+                  const beautyStr = `${b.hair?.name || "-"} / ${b.face?.name || "-"}`;
+                  const r1 = buildSpecUpRecommendations(c)[0];
                   return `
                     <tr style="cursor:pointer;" data-jump-char="${esc(c.name)}">
                       <td><strong>${esc(c.name)}</strong></td>
@@ -1500,8 +1746,8 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
                       <td class="r num">${esc(st["보스 몬스터 데미지"] || "0")}%</td>
                       <td class="r num">${esc(st["방어율 무시"] || "0")}%</td>
                       <td class="r num">${esc(st["크리티컬 데미지"] || "0")}%</td>
-                      <td class="r num">${esc(st["아케인포스"] || "0")} / ${esc(st["어센틱포스"] || "0")}</td>
                       <td class="r num">${hexaSum}</td>
+                      <td style="font-size:11.5px;">${r1 ? `<span class="t-${r1.tone}">[${esc(r1.category)}]</span> ${esc(r1.target)}` : "-"}</td>
                       <td class="t-dim" style="font-size:11.5px;">${esc(beautyStr)}</td>
                     </tr>
                   `;
@@ -1519,6 +1765,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
       const hairMix = b.hair?.mix_color && Number(b.hair?.mix_rate) > 0 ? ` (${b.hair.base_color}/${b.hair.mix_color} ${b.hair.mix_rate}%)` : "";
       const faceMix = b.face?.mix_color && Number(b.face?.mix_rate) > 0 ? ` (${b.face.base_color}/${b.face.mix_color} ${b.face.mix_rate}%)` : "";
       const weaknesses = getTopWeaknesses(c);
+      const specRecs = buildSpecUpRecommendations(c);
       const isBeautySource = c.name === "설아델루";
 
       const symbols = c.symbols || [];
@@ -1559,6 +1806,39 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
             <div style="margin-bottom:4px;"><span class="t-muted">성형:</span> <strong>${esc(b.face?.name || "-")}</strong><span class="t-dim">${esc(faceMix)}</span></div>
             <div><span class="t-muted">피부:</span> <strong>${esc(b.skin?.name || "-")}</strong></div>
             ${isBeautySource ? `<div style="margin-top:8px; padding-top:6px; border-top:1px dotted var(--border); font-size:11.5px; color:var(--warn);">12/17 뷰티 익스프레스로 챌섭 신규 여캐 아델 무료 이전 대상</div>` : ''}
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <span class="sec-title">다음 스펙업 추천 TOP 5 (가성비 · 우선순위)</span>
+            <span class="sec-sub">심볼·HEXA·스탯 밸런스·스타포스·잠재·시드링·해방 종합 분석</span>
+          </div>
+          <div class="panel">
+            ${specRecs.length ? `
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:52px" class="c">우선</th>
+                    <th style="width:105px">분야</th>
+                    <th style="width:220px">현재 상태</th>
+                    <th>다음 추천 액션</th>
+                    <th style="width:240px">효율 · 근거</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${specRecs.map((r, idx) => `
+                    <tr>
+                      <td class="c num"><strong>${idx + 1}순위</strong></td>
+                      <td class="t-${r.tone}">${esc(r.category)}</td>
+                      <td>${esc(r.target)}</td>
+                      <td><strong>${esc(r.action)}</strong></td>
+                      <td class="t-dim" style="font-size:11.5px;">${esc(r.reason)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            ` : `<div class="panel-pad t-ok">현재 기준 주요 스펙업 항목이 대부분 완료되었습니다.</div>`}
           </div>
         </div>
 
