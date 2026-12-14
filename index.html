@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>메이플스토리 2026 겨울 챌린저스 시즌5 플래너 · 캐릭터 관리</title>
+  <style>
+    :root {
+      --bg: #111317;
+      --bg-panel: #171a20;
+      --bg-sub: #1d2129;
+      --bg-hover: #232833;
+      --border: #2b313e;
+      --border-strong: #3d4657;
+      --text: #e6e9ef;
+      --text-dim: #9aa3b2;
+      --text-muted: #6c7585;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.12);
+      --warn: #eab308;
+      --warn-soft: rgba(234, 179, 8, 0.12);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --grade-l: #22c55e;
+      --grade-u: #eab308;
+      --grade-e: #a855f7;
+      --grade-r: #38bdf8;
+      --bar-bg: #252b36;
+      --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", "Consolas", "D2Coding", monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f5f7;
+      --bg-panel: #ffffff;
+      --bg-sub: #f8f9fb;
+      --bg-hover: #eef1f6;
+      --border: #d8dde6;
+      --border-strong: #b9c2d0;
+      --text: #171a20;
+      --text-dim: #4c5564;
+      --text-muted: #768091;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.08);
+      --warn: #a16207;
+      --warn-soft: rgba(161, 98, 7, 0.09);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.08);
+      --grade-l: #15803d;
+      --grade-u: #b45309;
+      --grade-e: #7e22ce;
+      --grade-r: #0284c7;
+      --bar-bg: #e2e6ee;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--text);
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+    button {
+      cursor: pointer;
+      padding: 5px 10px;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    button:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    button.primary:hover { filter: brightness(1.08); }
+    button.danger-btn {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: transparent;
+    }
+    button.danger-btn:hover { background: var(--danger-soft); }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      padding: 5px 8px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      height: 46px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-meta {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+    }
+
+    /* Underline Navigation Tabs */
+    .nav-bar {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--bg-hover); }
+    .nav-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 700;
+      background: transparent;
+    }
+
+    /* Main Workspace Layout */
+    .layout {
+      max-width: 1680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 0;
+      min-height: calc(100vh - 88px);
+    }
+    .main-col {
+      padding: 16px 20px 40px;
+      border-right: 1px solid var(--border);
+      min-width: 0;
+    }
+    .rail-col {
+      background: var(--bg-panel);
+      padding: 14px 14px 30px;
+      position: sticky;
+      top: 46px;
+      height: calc(100vh - 46px);
+      overflow-y: auto;
+    }
+
+    /* Sections & Hairline Boxes */
+    .section { margin-bottom: 20px; }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .sec-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .sec-sub { font-size: 11.5px; color: var(--text-dim); }
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+    }
+    .panel-pad { padding: 12px 14px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* High-density Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--bg-sub);
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 11.5px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: var(--bg-hover); }
+    td.r, th.r { text-align: right; }
+    td.c, th.c { text-align: center; }
+
+    /* Semantic Text / Inline Markers (No pill badges) */
+    .t-ok { color: var(--ok); font-weight: 600; }
+    .t-warn { color: var(--warn); font-weight: 600; }
+    .t-danger { color: var(--danger); font-weight: 600; }
+    .t-accent { color: var(--accent); font-weight: 600; }
+    .t-dim { color: var(--text-dim); }
+    .t-muted { color: var(--text-muted); }
+
+    .callout {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: var(--bg-panel);
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+    .callout.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+
+    /* Route Switcher */
+    .route-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .route-box {
+      padding: 11px 14px;
+      cursor: pointer;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .route-box:last-child { border-right: none; }
+    .route-box:hover { background: var(--bg-hover); }
+    .route-box.selected {
+      background: var(--accent-soft);
+      box-shadow: inset 0 2px 0 0 var(--accent);
+    }
+    .route-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .route-desc { font-size: 12px; color: var(--text-dim); }
+
+    /* Checklist */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-row:hover { background: var(--bg-hover); }
+    .check-row input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--accent);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+    .check-row.done .check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .check-meta {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    /* Flat Progress Bar */
+    .bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: var(--bar-bg);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s;
+    }
+    .bar-fill.ok { background: var(--ok); }
+    .bar-fill.warn { background: var(--warn); }
+
+    /* Sub-tabs for Characters */
+    .sub-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    .sub-tab {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      margin-right: -1px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      border-radius: 0;
+    }
+    .sub-tab.active {
+      background: var(--bg-panel);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: inset 0 2px 0 0 var(--accent);
+    }
+
+    /* Character Header Grid */
+    .char-hero {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 260px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      margin-bottom: 14px;
+    }
+    .char-sprite {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      background: var(--bg-sub);
+      padding: 6px;
+      min-height: 112px;
+    }
+    .char-sprite img {
+      max-width: 96px;
+      max-height: 96px;
+      image-rendering: auto;
+    }
+    .char-info { padding: 10px 14px; border-right: 1px solid var(--border); }
+    .char-beauty { padding: 10px 12px; background: var(--bg-sub); font-size: 12px; }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 8px;
+      gap: 6px 12px;
+    }
+    .kv-item { display: flex; flex-direction: column; }
+    .kv-k { font-size: 11px; color: var(--text-muted); }
+    .kv-v { font-size: 12.5px; font-weight: 600; font-family: var(--font-mono); }
+
+    /* Grade tags */
+    .g-l { color: var(--grade-l); font-weight: 700; font-family: var(--font-mono); }
+    .g-u { color: var(--grade-u); font-weight: 700; font-family: var(--font-mono); }
+    .g-e { color: var(--grade-e); font-weight: 700; font-family: var(--font-mono); }
+    .g-r { color: var(--grade-r); font-weight: 700; font-family: var(--font-mono); }
+
+    /* Two-column dense grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Right Rail Blocks */
+    .rail-block {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+    .rail-block:last-child { border-bottom: none; margin-bottom: 0; }
+    .rail-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .dday-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 4px 0;
+      border-bottom: 1px dotted var(--border);
+      font-size: 12px;
+    }
+    .dday-row:last-child { border-bottom: none; }
+    .dday-val { font-family: var(--font-mono); font-weight: 700; }
+
+    /* Sync Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      width: 460px;
+      max-width: 94vw;
+      padding: 16px;
+    }
+    .form-row { margin-bottom: 10px; }
+    .form-row label { display: block; font-size: 11.5px; color: var(--text-dim); margin-bottom: 4px; font-weight: 600; }
+    .form-row input, .form-row select, .form-row textarea { width: 100%; }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .layout { grid-template-columns: 1fr; }
+      .main-col { border-right: none; border-bottom: 1px solid var(--border); }
+      .rail-col { position: static; height: auto; }
+    }
+    @media (max-width: 780px) {
+      .route-grid, .grid-2 { grid-template-columns: 1fr; }
+      .char-hero { grid-template-columns: 1fr; }
+      .char-sprite, .char-info { border-right: none; border-bottom: 1px solid var(--border); }
+      .kv-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">MAPLESTORY // 챌린저스 월드 시즌5 플래너</span>
+      <span class="brand-sub">2026 WINTER SELECTION · 엘리시움</span>
+    </div>
+    <div class="topbar-right">
+      <span class="sync-meta" id="syncMeta">API 동기화 대기</span>
+      <button class="primary" id="btnOpenSync">즉시 동기화</button>
+      <button id="btnThemeToggle">라이트 모드</button>
+    </div>
+  </header>
+
+  <nav class="nav-bar" id="mainNav">
+    <button class="nav-tab active" data-tab="plan">실행 계획</button>
+    <button class="nav-tab" data-tab="spec">스펙업 순서 · 장비</button>
+    <button class="nav-tab" data-tab="roster">캐릭터 · API 연동</button>
+    <button class="nav-tab" data-tab="boss">보스 · 해방 · 숙제</button>
+    <button class="nav-tab" data-tab="rules">쇼케이스 규칙</button>
+    <button class="nav-tab" data-tab="settings">내 설정 · 메모</button>
+  </nav>
+
+  <div class="layout">
+    <main class="main-col">
+      <!-- TAB 1: 실행 계획 -->
+      <section class="tab-pane active" id="tab-plan">
+        <div class="section">
+          <div class="sec-head">
+            <span class="sec-title">제네시스 해방 분기 선택 (1/21 자유 전직 연동)</span>
+            <span class="sec-sub">해방 진행 중 직변 시 진행도 전부 초기화</span>
+          </div>
+          <div class="route-grid" id="routeSelector">
+            <div class="route-box" data-route="A">
+              <div class="route-title">
+                <span>루트 A: 제네시스 패스(×3) 선 해방 완제품 → 1/21 직변</span>
+                <span class="t-accent" id="routeTagA"></span>
+              </div>
+              <div class="route-desc">
+                12/17~1/20(5주) 내 제네시스 패스로 완제품 해방 완료 후 1/21 자유 전직 + 체인지 스크롤 변환.
+                패치노트에서 5주 내 완주 가능 여부 및 체인지 스크롤 지원 필수 검증.
+              </div>
+            </div>
+            <div class="route-box" data-route="B">
+              <div class="route-title">
+                <span>루트 B: 해방 미진행 → 1/21 직변 → 본캐로 해방 시작</span>
+                <span class="t-accent" id="routeTagB"></span>
+              </div>
+              <div class="route-desc">
+                직변 전 해방 퀘스트 미진행(초기화 리스크 0%). 1/21 최종 본캐(여캐 가능 직업)로 전환 직후 제네시스 해방 본격 시작.
+              </div>
+            </div>
+          </div>
+          <div class="callout" id="routeCallout"></div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <span class="sec-title">Phase 0 ~ Phase 3 실행 체크리스트</span>
+            <span class="sec-sub num" id="phaseSummaryText">0 / 0 완료</span>
+          </div>
+          <div id="phaseChecklists"></div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <span class="sec-title">12/17(목) 본섭 패치노트 필수 검증 체크리스트</span>
+            <span class="sec-sub">패치노트 공개 직후 확인 후 체크</span>
+          </div>
+          <div class="panel" id="patchVerifyList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 스펙업 순서 · 장비 -->
+      <section class="tab-pane" id="tab-spec">
+        <div class="callout danger">
+          <strong>핵심 원칙 (직변 전 매몰 비용 금지):</strong> 2027-01-21 자유 전직 전까지 <strong>보조무기 · 엠블렘 과투자 절대 금지</strong>.
+          도전자 장비(아이템 버닝 PLUS) + 이벤트 링 + 심볼(ARC/AUT) + HEXA 조각 위주로 6차 완료 및 에메랄드(30,000점) 달성에 집중.
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <span class="sec-title">직변 전 / 직변 직후 / 중장기 3단계 스펙업 순서</span>
+            <span class="sec-sub">전직 시 보존되는 공통 자산 우선 투자</span>
+          </div>
+          <div class="panel">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:95px">단계</th>
+                  <th style="width:55px" class="c">우선</th>
+                  <th style="width:170px">대상 항목</th>
+                  <th>투자 원칙 및 실행 내용</th>
+                  <th style="width:120px">직변 보존</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="5"><strong>Stage 1</strong><br><span class="t-dim">직변 전<br>(12/17~1/20)</span></td>
+                  <td class="c num">1</td>
+                  <td><strong>도전자 장비 (아버 PLUS)</strong></td>
+                  <td>미션 달성으로 단계 업그레이드. 별도 무기/방어구 메소 지출 최소화.</td>
+                  <td class="t-ok">임시 운용 최적</td>
+                </tr>
+                <tr>
+                  <td class="c num">2</td>
+                  <td><strong>레벨 260+ &amp; 6차 전직</strong></td>
+                  <td>하버 MAX + 하버 블링크 + 버닝 BEYOND MAX 285. 자유 전직 필수 조건(260+6차).</td>
+                  <td class="t-ok">100% 보존</td>
+                </tr>
+                <tr>
+                  <td class="c num">3</td>
+                  <td><strong>심볼 (ARC / AUT)</strong></td>
+                  <td>일퀘·주간퀘·이벤트 선택권 올인. 아케인 Lv.20 / 어센틱 Lv.11 목표.</td>
+                  <td class="t-ok">주스탯 자동변환</td>
+                </tr>
+                <tr>
+                  <td class="c num">4</td>
+                  <td><strong>HEXA &amp; 조각 비축</strong></td>
+                  <td>HEXA 버닝 + 12/30 쇼케이스 선물(솔 에르다/조각 선택권 3개) 수령. 과투자 전 1/21 변환 규칙 확인.</td>
+                  <td class="t-warn">변환 규칙 확인</td>
+                </tr>
+                <tr>
+                  <td class="c num">5</td>
+                  <td><strong>이벤트 링 · 드메 세팅</strong></td>
+                  <td>딥다크/테네/어웨이크/글로리온 등 이벤트 링 큐브로 드메(메획/아획) 우선 확보.</td>
+                  <td class="t-ok">드메 공용 유지</td>
+                </tr>
+                <tr>
+                  <td rowspan="4"><strong>Stage 2</strong><br><span class="t-dim">직변 직후<br>(1/21~2월)</span></td>
+                  <td class="c num">1</td>
+                  <td><strong>자유 전직 &amp; 스크롤 변환</strong></td>
+                  <td>에메랄드 보상 <code>챌린저스 직업 변경 세트</code> 사용. 여캐 가능 직업 선택(미하일 제외) → 외형 유지.</td>
+                  <td class="t-accent">핵심 전환점</td>
+                </tr>
+                <tr>
+                  <td class="c num">2</td>
+                  <td><strong>교가 보조무기 구매</strong></td>
+                  <td>12/17 아스트라 포함 보조무기 교가화 패치 활용, 본캐 확정 후 경매장 완제품 구매.</td>
+                  <td class="t-ok">본캐 전용 투자</td>
+                </tr>
+                <tr>
+                  <td class="c num">3</td>
+                  <td><strong>엠블렘 레전드리 세팅</strong></td>
+                  <td>본캐 확정 후 방무/공(마) 레전드리 본격 투자 (교환 불가 부위이므로 반드시 직변 후 진행).</td>
+                  <td class="t-ok">본캐 전용 투자</td>
+                </tr>
+                <tr>
+                  <td class="c num">4</td>
+                  <td><strong>방어구 · 장신구 교체</strong></td>
+                  <td>도전자 장비 만료 대비 본캐 주스탯(및 쿨감 모자 필요 여부) 맞춰 18~22성 순차 교체.</td>
+                  <td class="t-ok">본캐 주스탯</td>
+                </tr>
+                <tr>
+                  <td rowspan="3"><strong>Stage 3</strong><br><span class="t-dim">중장기<br>(2월~리프)</span></td>
+                  <td class="c num">1</td>
+                  <td><strong>제네시스 완제품</strong></td>
+                  <td>루트 A는 변환 완료 운용 / 루트 B는 본캐로 해방 퀘스트 완주.</td>
+                  <td class="t-ok">최종 무기</td>
+                </tr>
+                <tr>
+                  <td class="c num">2</td>
+                  <td><strong>신규 6차 · 어셈블 · 헥사4</strong></td>
+                  <td>1/21 신규 6차·어셈블 스킬 및 헥사스탯 1~4 최적화.</td>
+                  <td class="t-ok">최종 딜 상승</td>
+                </tr>
+                <tr>
+                  <td class="c num">3</td>
+                  <td><strong>시드링 · 시즌보스 힐데</strong></td>
+                  <td>리레/컨티 4렙 확보, 힐데(H280/E285) 및 후속 보스 하보크 대비.</td>
+                  <td class="t-ok">엔드 콘텐츠</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <span class="sec-title">부위별 자유 전직 처리 · 투자 기준표</span>
+            <span class="sec-sub">부위별 리스크 사전 차단</span>
+          </div>
+          <div class="panel">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:120px">부위</th>
+                  <th style="width:170px">직변 전 투자 기준</th>
+                  <th>자유 전직 시 처리 · 리스크</th>
+                  <th>직변 후 권장 조치</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>무기</strong></td>
+                  <td class="t-warn">도전자 무기 유지</td>
+                  <td>직업군 변경 시 기존 무기 착용 불가. 제네시스 해방 진행 중 직변 시 <strong>진행도 초기화</strong>.</td>
+                  <td>루트 A: 체인지 스크롤 변환 / 루트 B: 직변 후 해방 시작</td>
+                </tr>
+                <tr>
+                  <td><strong>보조무기</strong></td>
+                  <td class="t-danger">과투자 절대 금지</td>
+                  <td>직업 전용. 단 12/17 아스트라 포함 교가화 패치로 시세·회수 구조 변화 예정.</td>
+                  <td>직변 전 에픽 6~9% 임시 사용 → 직변 후 경매장 완제품 구매</td>
+                </tr>
+                <tr>
+                  <td><strong>엠블렘</strong></td>
+                  <td class="t-danger">과투자 절대 금지</td>
+                  <td>교환 불가. 직변 시 재세팅 비용 손실 위험 큼.</td>
+                  <td>직변 전 에픽~유니크 1~2줄 임시 → 직변 후 레전드리 본격 투자</td>
+                </tr>
+                <tr>
+                  <td><strong>방어구 (7부위)</strong></td>
+                  <td class="t-warn">도전자 장비 유지</td>
+                  <td>직변 후 주스탯(STR/DEX/INT/LUK) 변경 및 쿨감 모자 필요 여부 변동.</td>
+                  <td>도전자 기간 내 운용 후 본캐 주스탯에 맞는 18~22성 교체</td>
+                </tr>
+                <tr>
+                  <td><strong>장신구 (반지/펜/얼/눈/귀/벨)</strong></td>
+                  <td class="t-ok">드메 · 이벤트 링 위주</td>
+                  <td>드메(메획/아획) 잠재는 전 직업 공용. 보스용 주스탯 잠재는 직업군 변경 시 비효율.</td>
+                  <td>드메 템 그대로 유지, 보스용 장신구만 직변 후 본캐 스탯으로 구매</td>
+                </tr>
+                <tr>
+                  <td><strong>심볼 (ARC / AUT)</strong></td>
+                  <td class="t-ok">최우선 집중 투자</td>
+                  <td>자유 전직 시 신규 직업 주스탯에 맞춰 자동 변환.</td>
+                  <td>일퀘/주간퀘/선택권 중단 없이 지속 투자 (ARC 20 / AUT 11)</td>
+                </tr>
+                <tr>
+                  <td><strong>HEXA 매트릭스</strong></td>
+                  <td class="t-warn">조각 비축 + 핵심 최소</td>
+                  <td>전 직업 자유 전직 시 코어 레벨/조각 변환 비율은 1/21 패치 규정 확인 필수.</td>
+                  <td>1/21 이후 신규 6차·어셈블 스킬 포함 최적 트리 투자</td>
+                </tr>
+                <tr>
+                  <td><strong>외형 (뷰티)</strong></td>
+                  <td class="t-ok">12/17 무료 이전</td>
+                  <td>성별 다른 직업 선택 시 <strong>외형 초기화</strong>. 남캐 고정(미하일) 절대 제외.</td>
+                  <td>여캐 선택 가능 직업으로 전직 → 설아/랑드/뽀송 100% 유지</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 캐릭터 · API 연동 -->
+      <section class="tab-pane" id="tab-roster">
+        <div class="sub-tabs" id="charSubTabs"></div>
+        <div id="rosterContent"></div>
+      </section>
+
+      <!-- TAB 4: 보스 · 해방 · 숙제 -->
+      <section class="tab-pane" id="tab-boss">
+        <div class="grid-2">
+          <div class="section">
+            <div class="sec-head">
+              <span class="sec-title">제네시스 해방 시뮬레이터 (1/21 전 완제품 판정)</span>
+              <span class="sec-sub">어둠의 흔적 주간 수급 계산</span>
+            </div>
+            <div class="panel panel-pad" style="margin-bottom:10px;">
+              <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+                <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:700;">
+                  <input type="checkbox" id="chkGenPass" style="width:15px;height:15px;accent-color:var(--accent);" />
+                  제네시스 패스 적용 (어둠의 흔적 ×3)
+                </label>
+                <label style="display:flex; align-items:center; gap:6px;">
+                  <span class="t-dim">필요 흔적(잔여):</span>
+                  <input type="number" id="inpNeedTraces" value="6500" min="500" max="6500" step="500" style="width:82px;" class="num" />
+                </label>
+                <label style="display:flex; align-items:center; gap:6px;">
+                  <span class="t-dim">1/21까지 가용 주차:</span>
+                  <input type="number" id="inpAvailWeeks" value="5" min="1" max="12" style="width:54px;" class="num" />
+                </label>
+              </div>
+              <div id="libSimResult" class="callout" style="margin-bottom:0;"></div>
+            </div>
+            <div class="panel">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:28px" class="c">선택</th>
+                    <th>보스 (난이도)</th>
+                    <th class="r" style="width:72px">기본 흔적</th>
+                    <th class="c" style="width:74px">파티 인원</th>
+                    <th class="r" style="width:78px">주간 획득</th>
+                  </tr>
+                </thead>
+                <tbody id="bossTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="sec-head">
+              <span class="sec-title">목요일 리셋 주간 숙제 · 시즌 보스 체크</span>
+              <button id="btnResetWeekly" style="padding:2px 8px; font-size:11.5px;">목요일 리셋 초기화</button>
+            </div>
+            <div class="panel" id="weeklyTodoList" style="margin-bottom:14px;"></div>
+
+            <div class="sec-head">
+              <span class="sec-title">시즌 보스 '힐데' (12/17 오픈)</span>
+              <span class="sec-sub">입장 레벨 기준</span>
+            </div>
+            <div class="panel">
+              <table>
+                <thead>
+                  <tr>
+                    <th>난이도</th>
+                    <th class="c">입장 레벨</th>
+                    <th>내 캐릭터 기준 적합</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>노말 힐데</strong></td><td class="c num">Lv.270</td><td>설아델루(270), 챌섭 아델(270 달성 시)</td></tr>
+                  <tr><td><strong>하드 힐데</strong></td><td class="c num">Lv.280</td><td>른웽(285), 레테의잔(287), 챌섭 버닝 BEYOND</td></tr>
+                  <tr><td><strong>익스트림 힐데</strong></td><td class="c num">Lv.285</td><td>른웽(285), 레테의잔(287)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: 쇼케이스 규칙 -->
+      <section class="tab-pane" id="tab-rules">
+        <div class="section">
+          <div class="sec-head">
+            <span class="sec-title">2026 겨울 쇼케이스 '셀렉션(SELECTION)' 전체 일정표</span>
+            <span class="sec-sub">12/12 발표 기준 · D-Day 실시간 계산</span>
+          </div>
+          <div class="panel">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:140px">일정</th>
+                  <th style="width:72px" class="c">D-Day</th>
+                  <th style="width:110px">구분</th>
+                  <th>핵심 내용</th>
+                </tr>
+              </thead>
+              <tbody id="showcaseScheduleBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="section">
+            <div class="sec-head">
+              <span class="sec-title">에메랄드 30,000점 달성 루트 비교</span>
+              <span class="sec-sub">목표: 챌린저스 직업 변경 세트</span>
+            </div>
+            <div class="panel">
+              <table>
+                <thead>
+                  <tr>
+                    <th>루트 유형</th>
+                    <th>레벨/사냥 비중</th>
+                    <th>보스 비중</th>
+                    <th>특징</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>사냥 중심형</strong></td>
+                    <td>275~280+ + 일일/주간 출석 풀참</td>
+                    <td>노말 스데~루윌 수준</td>
+                    <td>직변 전 과투자 없이 안정적 달성 가능 (추천)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>보스 병행형</strong></td>
+                    <td>270~275 + 출석</td>
+                    <td>하드 스데/루윌/진힐라</td>
+                    <td>도전자 장비 + HEXA 투자로 빠른 3만점 돌파</td>
+                  </tr>
+                  <tr>
+                    <td><strong>패스 가속형</strong></td>
+                    <td>버닝 BEYOND MAX 285 활용</td>
+                    <td>제네시스 패스 병행(루트 A)</td>
+                    <td>최단기간 에메랄드 + 1/21 전 해방 동시 노림</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="sec-head">
+              <span class="sec-title">뷰티 익스프레스 · 자유 전직 제약 요약</span>
+              <span class="sec-sub">위반 시 복구 불가 주의</span>
+            </div>
+            <div class="panel">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:110px">항목</th>
+                    <th>규칙 및 주의사항</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>뷰티 익스프레스</strong></td>
+                    <td>~2027-01-20 마감. 일반→챌섭 <strong>무료</strong>. <strong>같은 직업 + 같은 성별 신규 캐릭터</strong>만 가능. 이전 후 기존 캐릭(설아델루) 외형 초기화.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>전 직업 자유 전직</strong></td>
+                    <td>2027-01-21 ~ 03-17. <strong>260레벨 + 6차 전직 필수</strong>. 성별 다르면 외형 초기화 → 여캐 가능 직업만 선택 (<strong>미하일 제외</strong>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>제네시스 해방</strong></td>
+                    <td><strong>해방 진행 중 자유 전직 시 진행도 전부 초기화</strong>. 완제품 해방 완료 후 변환(루트 A) 또는 미진행 후 직변(루트 B) 택일.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>보조무기 교가화</strong></td>
+                    <td>12/17 아스트라 포함 교가화 적용. 직변 전 매몰 비용 방지를 위해 1/21 직변 후 구매 원칙.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <span class="sec-title">@메이플스토리맑음 유튜브 모니터링 로그</span>
+            <span class="sec-sub">매일 20:00 KST 자동 점검 (신규 영상 있을 때만 반영)</span>
+          </div>
+          <div class="panel panel-pad" id="malgeumLogBox">
+            <!-- __MALGEUM_LOG_START__ -->
+            <div style="font-size:12.5px; color:var(--text-dim);">
+              <strong style="color:var(--text);">[2026-12-14 초기 세팅]</strong> 2026 겨울 쇼케이스 '셀렉션' 기준 전략 세팅 완료. 매일 오후 8시(KST) 새 영상 확인 시 핵심 요약이 이 영역과 <code>maple/04_malgeum_youtube_log.md</code>에 자동 누적됩니다.
+            </div>
+            <!-- __MALGEUM_LOG_END__ -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: 내 설정 · 메모 -->
+      <section class="tab-pane" id="tab-settings">
+        <div class="grid-2">
+          <div class="section">
+            <div class="sec-head">
+              <span class="sec-title">내 챌섭 시즌5 계획 설정</span>
+              <span class="sec-sub">브라우저 localStorage 자동 저장</span>
+            </div>
+            <div class="panel panel-pad">
+              <div class="form-row">
+                <label>본섭 외형 원본 캐릭터 / 성별</label>
+                <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
+                  <input type="text" id="cfgMainNick" value="설아델루" />
+                  <select id="cfgGender">
+                    <option value="여" selected>여캐 (미하일 제외)</option>
+                    <option value="남">남캐</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <label>챌섭 신규 아델 닉네임 (예정)</label>
+                <input type="text" id="cfgChallNick" placeholder="예: 설아델루챌" />
+              </div>
+              <div class="form-row">
+                <label>1/21 자유 전직 후보 직업 (1순위 / 2순위 / 3순위)</label>
+                <input type="text" id="cfgCandidates" placeholder="예: 렌 / 아크메이지(불,독) / 비숍 (여캐 가능 직업)" />
+              </div>
+              <div class="form-row">
+                <label>목표 티어 &amp; 레벨</label>
+                <input type="text" id="cfgGoal" value="에메랄드 30,000점 (직변 세트) / Lv.285 버닝 BEYOND MAX" />
+              </div>
+              <div class="form-row">
+                <label>예산 계획 (현금 / 메소)</label>
+                <input type="text" id="cfgBudget" placeholder="예: 제네시스 패스 여부, 특별 보급 패스, 직변 후 보조/엠블 예산" />
+              </div>
+              <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+                <button class="primary" id="btnCopySummary">요약 복사</button>
+                <button id="btnExportJson">설정 백업(JSON)</button>
+                <button id="btnImportJson">설정 불러오기</button>
+                <button class="danger-btn" id="btnResetAll">전체 초기화</button>
+              </div>
+              <div id="cfgFeedback" style="margin-top:8px; font-size:12px; color:var(--ok); min-height:18px;"></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="sec-head">
+              <span class="sec-title">자유 메모장</span>
+              <span class="sec-sub">패치노트 메모 · 매물 시세 · 개인 일정</span>
+            </div>
+            <div class="panel panel-pad">
+              <textarea id="cfgMemo" rows="16" placeholder="자유롭게 메모하세요. 입력 즉시 자동 저장됩니다."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RIGHT FIXED/STICKY SUMMARY RAIL -->
+    <aside class="rail-col">
+      <div class="rail-block">
+        <div class="rail-title">
+          <span>핵심 일정 D-Day</span>
+          <span class="num t-muted" id="railToday"></span>
+        </div>
+        <div id="railDdays"></div>
+      </div>
+
+      <div class="rail-block">
+        <div class="rail-title">
+          <span>현재 전략 루트</span>
+          <button id="railToggleRoute" style="padding:1px 6px; font-size:11px;">전환</button>
+        </div>
+        <div id="railRouteSummary" style="font-size:12px;"></div>
+      </div>
+
+      <div class="rail-block">
+        <div class="rail-title">
+          <span>Phase 실행 진행률</span>
+          <span class="num" id="railProgressPct">0%</span>
+        </div>
+        <div class="bar-wrap" style="margin-bottom:6px;"><div class="bar-fill ok" id="railProgressBar" style="width:0%"></div></div>
+        <div id="railPhaseBreakdown" style="font-size:11.5px; color:var(--text-dim);"></div>
+      </div>
+
+      <div class="rail-block">
+        <div class="rail-title">
+          <span>내 4캐릭 전투력 (엘리시움)</span>
+          <span class="t-muted">클릭 이동</span>
+        </div>
+        <div id="railRosterList"></div>
+      </div>
+
+      <div class="rail-block">
+        <div class="rail-title"><span>절대 주의 3원칙</span></div>
+        <div style="font-size:11.5px; color:var(--text-dim); display:flex; flex-direction:column; gap:5px;">
+          <div><span class="t-danger">[1]</span> 직변 전 보조무기·엠블렘 과투자 금지</div>
+          <div><span class="t-danger">[2]</span> 제네시스 해방 진행 중 직변 금지 (초기화)</div>
+          <div><span class="t-warn">[3]</span> 여캐 외형 유지: 남캐 고정 <strong>미하일</strong> 제외</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- LIVE API SYNC MODAL -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal-box">
+      <div class="sec-head">
+        <span class="sec-title">Nexon Open API 즉시 동기화 (4캐릭 실시간 조회)</span>
+        <button id="btnCloseSync" style="padding:2px 8px;">닫기</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-dim); margin-bottom:10px;">
+        브라우저에서 직접 <code>open.api.nexon.com</code>을 호출해 4캐릭(<code>설아델루</code>, <code>레테의잔</code>, <code>큔랄</code>, <code>른웽</code>)의 최신 정보를 갱신합니다.
+        API 키는 원격 서버로 전송되지 않으며, 체크 시에만 이 브라우저의 <code>localStorage</code>에 보관됩니다.
+      </p>
+      <div class="form-row">
+        <label>Nexon Open API Key (<code>x-nxopen-api-key</code>)</label>
+        <input type="password" id="inpApiKey" placeholder="live_... 또는 test_..." autocomplete="off" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label style="display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+          <input type="checkbox" id="chkRememberKey" /> 이 브라우저에 API 키 기억하기 (개인 PC 전용)
+        </label>
+      </div>
+      <div id="syncProgressLog" style="font-family:var(--font-mono); font-size:11.5px; color:var(--text-dim); background:var(--bg-sub); border:1px solid var(--border); padding:8px; min-height:54px; max-height:140px; overflow-y:auto; margin-bottom:10px;">대기 중...</div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="btnCancelSync">취소</button>
+        <button class="primary" id="btnRunSync">4캐릭 조회 시작</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* __ROSTER_DATA_START__ */
+const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon Open API (open.api.nexon.com)","characters":[{"name":"설아델루","ocid":"0ba9011d581d17d1b8bbcac26c09607eefe8d04e6d233bd35cf2fabdeb93fb0d","world":"엘리시움","gender":"여","class":"아델","class_level":"6","level":270,"exp_rate":"74.405","guild":"단풍잎","image":"https://open.api.nexon.com/static/maplestory/character/look/HNGHMJHHCMPDMAHJMKAIADGKJJCFNLIOOIAAKOEIHBCFOIGDAHJEPJHJEAGMKOGKPNCFFNFPGNIBCKGGCHEEDGLDIAOOBLIGCOFLGCFLGMILNFLFOIOHCILDHAEMEKJEIOGMAOHIONMINCHINCBMDDKPHEFPMPCMMNHDKOIJKBCPPIHIIKKFJDBMOADPFNGKCEOCMEPIKPFOEHBFEOFCLAMODFNOANKJFFDMFANCDPGAMCJBGMFOMNDMLAKBNAMBIBMGPNHIMMMPJLCGPDAANDBJOHMMFCJAJEKJNIJAILKNPNPGAICGHPEJKKKLLIFIBJHHKHEGBBFOEECCAPFHKKLBNBDNHDENACHKHDAONDNLJCBJFBMLGLILJNBKOMDFNHBCFMNLFKAMKMAIPEDGLBANPELEPCPBBCKCIHBHPKMIPDMAENFNKJLJAOOMELKCLNMJLFKLAEHPOPOOHPAOMIOPJJHBLFGJPEHDGJGGFHEJHHMGGPMEHDFKIFLNDDCMBKEOEBAGIBAHDHFFNAODEIEJPNLDGAGGOODLGAGACHAHPIIPCIPKBBIPCKMPHAEKAOOFLGNHLDHBPONGLBCFADONFOKIEOHGMPEKGKNLCLKDOMPDKHECHIGFPOHNHHINNPCMAEDOJJKLBKGHMHFILFJKIBPODLPJIMHFKMLCGIDMHIGKLDANMHKMMIEFOMIFBKCCAFFGDOCGPOOBLGLLELJKJAJPFDKHPKLODKKPDMKMDACEDHEDGEFCNHMMMOPPELBONDEGDLEDJCOOHHJIJJMMDIKLKCFKCJGNPMKENGBJPANLHCAJFNBGBNKLJBCGLLANENOLBKKKOJKPACDCKBDHLADAJDHOKJNCGKKDAGMLLPMAOJJALMEGIKLAGBIPCIMGPHCOBHPALMJDBDFHJEIPDADGDHPHICPKEBPFGJLIJMJKOMHCJEMDHMEKLOBCFFLIJBIPMBNDFAEBDCAPGLDDOBFEECEAGFALILDCBPOMHONMLEDEJNJFFNPIBKMH?wmotion=W00","date_create":"2020-04-04T00:00+09:00","liberation_quest_clear":"","combat_power":16555142,"stats":{"전투력":"16555142","STR":"29221","DEX":"2939","INT":"2127","LUK":"2070","HP":"95106","공격력":"2721","마력":"831","보스 몬스터 데미지":"355.00","방어율 무시":"94.83","크리티컬 확률":"92","크리티컬 데미지":"100.35","데미지":"138.00","최종 데미지":"67.31","버프 지속시간":"65","재사용 대기시간 감소 (초)":"0","아이템 드롭률":"12","메소 획득량":"4","아케인포스":"1350","어센틱포스":"140","스타포스":"150"},"beauty":{"hair":{"name":"검은색 설아 헤어","base_color":"검은색","mix_color":"노란색","mix_rate":"10"},"face":{"name":"랑드 얼굴","base_color":"검은색","mix_color":"보라색","mix_rate":"50"},"skin":{"name":"뽀송 꽃잎 피부","color_style":""}},"equipment":[{"part":"모자","slot":"모자","name":"하이네스 워리어헬름","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPCIAHG","starforce":18,"scroll_upgrade":11,"potential_grade":"에픽","potential":["STR +6%","최대 MP +3%","STR +3%"],"additional_grade":"레어","additional":["STR +2%","공격력 +3","공격력 +3"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":56,"dex":0,"int":0,"luk":16,"max_hp":0,"attack_power":5,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":2,"magic_power":0},"total_option":{"attack_power":38,"magic_power":30}},{"part":"얼굴장식","slot":"얼굴장식","name":"응축된 힘의 결정석","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPDJDJJ","starforce":10,"scroll_upgrade":6,"potential_grade":"에픽","potential":["STR +6%","INT +3%","STR +3%"],"additional_grade":"레어","additional":["공격력 +10","이동속도 +3","INT +6"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":54,"dex":9,"int":9,"luk":18,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":15,"magic_power":11}},{"part":"눈장식","slot":"눈장식","name":"블랙빈 마크","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPAJFND","starforce":1,"scroll_upgrade":0,"potential_grade":"레어","potential":["최대 HP +3%","최대 MP +60","DEX +6"],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":24,"dex":0,"int":0,"luk":66,"max_hp":1950,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":1,"magic_power":1},"total_option":{"attack_power":1,"magic_power":1}},{"part":"상의","slot":"상의","name":"이글아이 워리어아머","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPGJFLF","starforce":17,"scroll_upgrade":7,"potential_grade":"에픽","potential":["STR +6%","STR +3%","최대 MP +3%"],"additional_grade":"레어","additional":["공격력 +10","최대 HP +60"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":32,"dex":56,"int":16,"luk":16,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":2,"magic_power":0},"total_option":{"attack_power":22,"magic_power":19}},{"part":"하의","slot":"하의","name":"트릭스터 워리어팬츠","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPEJGIE","starforce":17,"scroll_upgrade":7,"potential_grade":"에픽","potential":["STR +6%","방어력 +3%","STR +3%"],"additional_grade":"레어","additional":["공격력 +10","INT +6"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":60,"dex":48,"int":20,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":2,"magic_power":0},"total_option":{"attack_power":22,"magic_power":19}},{"part":"신발","slot":"신발","name":"아케인셰이드 나이트슈즈","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPFIGLJ","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":55,"dex":18,"int":0,"luk":18,"max_hp":3600,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":9,"magic_power":0},"total_option":{"attack_power":9,"magic_power":0}},{"part":"장갑","slot":"장갑","name":"앱솔랩스 나이트글러브","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPKJBNH","starforce":17,"scroll_upgrade":7,"potential_grade":"유니크","potential":["STR +9%","방어력 +6%","STR +6%"],"additional_grade":"레어","additional":["공격력 +10","이동속도 +4","최대 MP +60"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":45,"dex":50,"int":55,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":0},"total_option":{"attack_power":47,"magic_power":21}},{"part":"망토","slot":"망토","name":"앱솔랩스 나이트케이프","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOCJAJE","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":45,"dex":45,"int":0,"luk":40,"max_hp":0,"attack_power":4,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":2,"magic_power":2},"total_option":{"attack_power":6,"magic_power":2}},{"part":"브레이슬릿","slot":"보조무기","name":"노블 브레이슬릿","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEMHPHOC","starforce":0,"scroll_upgrade":0,"potential_grade":"에픽","potential":["공격력 +6%","공격 시 3% 확률로 28의 HP 회복","공격력 +3%"],"additional_grade":"레어","additional":["공격력 +3%","방어력 +50","마력 +6"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":3,"magic_power":0},"total_option":{"attack_power":3,"magic_power":0}},{"part":"튜너","slot":"무기","name":"아케인셰이드 튜너","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KENDIHNB","starforce":15,"scroll_upgrade":8,"potential_grade":"레전드리","potential":["보스 몬스터 데미지 +35%","데미지 +12%","크리티컬 확률 +12%"],"additional_grade":"","additional":[],"soul_name":"화려한 데미안의 소울 적용","soul_option":"올스탯 +15","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":44,"max_hp":3000,"attack_power":142,"magic_power":108,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":295,"magic_power":0},"total_option":{"attack_power":624,"magic_power":108}},{"part":"반지","slot":"반지1","name":"리스트레인트 링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODIHHJ","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":3,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":4,"magic_power":4},"total_option":{"attack_power":4,"magic_power":4}},{"part":"반지","slot":"반지2","name":"글로리온 링 : 슈프림","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODPEPH","starforce":0,"scroll_upgrade":0,"potential_grade":"레전드리","potential":["STR +12%","STR +9%","STR +9%"],"additional_grade":"레어","additional":["STR +2%","LUK +6","STR +6"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":25,"magic_power":25},"total_option":{"attack_power":25,"magic_power":25}},{"part":"반지","slot":"반지3","name":"테네브리스 원정대 반지","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODPEOG","starforce":0,"scroll_upgrade":3,"potential_grade":"레전드리","potential":["올스탯 +9%","STR +9%","STR +9%"],"additional_grade":"레어","additional":["공격력 +10","점프력 +4","이동속도 +4"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":10,"magic_power":10},"total_option":{"attack_power":25,"magic_power":25}},{"part":"반지","slot":"반지4","name":"어웨이크 링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODPEPJ","starforce":0,"scroll_upgrade":3,"potential_grade":"레전드리","potential":["STR +12%","STR +9%","STR +9%"],"additional_grade":"레어","additional":["공격력 +10","최대 MP +60","LUK +6"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":10,"magic_power":10},"total_option":{"attack_power":25,"magic_power":25}},{"part":"펜던트","slot":"펜던트","name":"매커네이터 펜던트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOAJFLF","starforce":15,"scroll_upgrade":2,"potential_grade":"유니크","potential":["STR +9%","STR +6%","최대 MP +6%"],"additional_grade":"레어","additional":["공격력 +10","이동속도 +4","마력 +3"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":55,"dex":0,"int":0,"luk":20,"max_hp":0,"attack_power":0,"magic_power":5,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":1,"magic_power":1},"total_option":{"attack_power":3,"magic_power":9}},{"part":"훈장","slot":"훈장","name":"칠요의 몬스터파커","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOGJOMD","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":7,"magic_power":7},"total_option":{"attack_power":7,"magic_power":7}},{"part":"벨트","slot":"벨트","name":"분노한 자쿰의 벨트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOBJFHH","starforce":0,"scroll_upgrade":0,"potential_grade":"레어","potential":["최대 HP +3%","방어력 +60"],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":20,"dex":20,"int":20,"luk":20,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":4,"boss_damage":0,"damage":0},"base_option":{"attack_power":1,"magic_power":1},"total_option":{"attack_power":1,"magic_power":1}},{"part":"어깨장식","slot":"어깨장식","name":"앱솔랩스 나이트숄더","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOHJGJF","starforce":17,"scroll_upgrade":2,"potential_grade":"유니크","potential":["STR +9%","INT +6%","STR +6%"],"additional_grade":"레어","additional":["STR +2%","공격력 +3","점프력 +4"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":10,"magic_power":10},"total_option":{"attack_power":38,"magic_power":35}},{"part":"포켓 아이템","slot":"포켓 아이템","name":"핑크빛 성배","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOEJHME","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":76,"dex":12,"int":0,"luk":24,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":5,"magic_power":5}},{"part":"기계 심장","slot":"기계 심장","name":"페어리 하트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEJFJHJI","starforce":8,"scroll_upgrade":10,"potential_grade":"유니크","potential":["STR +9%","STR +6%","방어력 +6%"],"additional_grade":"레어","additional":["공격력 +10","이동속도 +3","점프력 +3"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":0},"total_option":{"attack_power":50,"magic_power":0}},{"part":"뱃지","slot":"뱃지","name":"크리스탈 웬투스 뱃지","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOKJHGG","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":5,"magic_power":5}},{"part":"엠블렘","slot":"엠블렘","name":"골드 나이트 엠블렘","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOLLCLD","starforce":0,"scroll_upgrade":0,"potential_grade":"레전드리","potential":["INT +12%","공격력 +12%","몬스터 방어율 무시 +30%"],"additional_grade":"유니크","additional":["공격력 +9%","마력 +6%","공격력 +6%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":2,"magic_power":2},"total_option":{"attack_power":2,"magic_power":2}}],"symbols":[{"name":"아케인심볼 : 소멸의 여로","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOA"},{"name":"아케인심볼 : 츄츄 아일랜드","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOD"},{"name":"아케인심볼 : 레헬른","kind":"ARC","level":19,"max_level":20,"force":210,"growth_count":259,"require_growth_count":372,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOC"},{"name":"아케인심볼 : 아르카나","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOF"},{"name":"아케인심볼 : 모라스","kind":"ARC","level":19,"max_level":20,"force":210,"growth_count":22,"require_growth_count":372,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOE"},{"name":"아케인심볼 : 에스페라","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOH"},{"name":"어센틱심볼 : 세르니움","kind":"AUT","level":5,"max_level":11,"force":50,"growth_count":1256,"require_growth_count":325,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOB"},{"name":"어센틱심볼 : 아르크스","kind":"AUT","level":3,"max_level":11,"force":30,"growth_count":685,"require_growth_count":141,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOA"},{"name":"어센틱심볼 : 오디움","kind":"AUT","level":3,"max_level":11,"force":30,"growth_count":24,"require_growth_count":141,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOD"}],"hexa":{"cores":[{"name":"마에스트로","level":1,"type":"스킬 코어","linked":["마에스트로"]},{"name":"디바이드 VI/샤드 VI/원더 VI","level":6,"type":"마스터리 코어","linked":["디바이드 VI","샤드 VI","원더 VI"]},{"name":"오더 VI/트레드 VI","level":1,"type":"마스터리 코어","linked":["오더 VI","트레드 VI"]},{"name":"크리에이션 VI/테리토리 VI/마커 VI","level":1,"type":"마스터리 코어","linked":["크리에이션 VI","테리토리 VI","마커 VI"]},{"name":"루인","level":1,"type":"강화 코어","linked":["루인 강화"]},{"name":"인피니트","level":1,"type":"강화 코어","linked":["인피니트 강화"]},{"name":"솔 야누스","level":1,"type":"공용 코어","linked":["솔 야누스","솔 야누스 : 새벽","솔 야누스 : 황혼"]}],"stats":[{"slot":"0","main":"크리티컬 데미지 증가","main_lv":1,"sub1":"보스 데미지 증가","sub1_lv":0,"sub2":"방어율 무시 증가","sub2_lv":0,"grade":1}]},"union":{"level":9237,"grade":"그랜드 마스터 유니온 3","artifact_level":48,"artifact_point":16600},"dojang_best_floor":49},{"name":"레테의잔","ocid":"51c3c387f2b99776e70a7866b037e6a8e85e07f9d5d276f44440847eec04ba68","world":"엘리시움","gender":"여","class":"레테","class_level":"6","level":287,"exp_rate":"70.640","guild":"단풍잎","image":"https://open.api.nexon.com/static/maplestory/character/look/AMFDBPJIIHELKEJICKHIOIOMMCGALJAFDKKNKMAODJBAJFHFOHHMEGDODLDJMGDPCLNIFJAPJCPNJEMEFMIGICKLLDHGHKKNKACPGPOMPBJFKFANIDHHACNAMKPBCJJHIDHCDENNEIOAJKFNIBEAIDDOBMILMHKAFMIIJNJNGCBFMNFGNHEBKDJCCLPECFKNOECAJIMLGPOFMDDCAOAIPMAAIJEKHMKFICDDELHDDFNNKGEHODNEHFHCGLAPBFAMOBMLILLOMPNIPEEGMNEFFHDIKOHGHPEKNMNDLFHBBJIKEKEHCPOKJPPKOICDGBFMABFEPNAJJOHOBKJHEOAAABMENFMCPFPLMFNHODPOOFDNBILODDBPAGHKCNOCHFALLANNDDJPIALKJCLPFNMEPLKKBFNAFLFCIAKGBGPJEDMMCPCBOFJABOOLEHCDGAPLDDNOHHEJJBPFDCIEHNKGJFHJLBIKIEIALCIEGODCMLDGAMNPEOHMEEEBFAGPANOOOIJLJPDAMLHHOILDFKJOEIKCJKNKJMKNJLPANPLMPHPBJAAJGDNIMLOBAAIHKDKCNIMFHELNKGBDFAAFLOJAKCHEADJOCJHFLMHEELCOFDLFBMOJHHFNGFOIABAMGENIJFLHEGDPJGECHHGBHCEBGEFIHBCKEGNLADHJOLFEHENKLDNFBOJCJCJEACPODMDCKDMIFAGLAEJDMGAPPGIFCLHGCEPAPFCHKNLHDJCJFKEBCEKABMLEGOGHDOFFOGIEPMKDOCHBJGAKJDPPHFLKNLMMFHIOHMHFCFHMJPKJPLFKBHFACHMNGGMIONEGHLHLODBGOGAJLMMHGMKBOHGIOLFNGBJPJIMALEBLOEIFHPIEJAKNDBDEJIJOAGIGCHMJNMKECAGCGFHKNPNJALLLPOKOHDCDNCJJMHJGOBEPLGCFKCFCDJBODHHPPODNMKLOIKMJAOKPGCAFNJHLNOEAJPNBOPJDNAAFDKDMMJLHMJCPKBOBHJOHDHMOPJIPJFHB?wmotion=W00","date_create":"2026-06-18T00:00+09:00","liberation_quest_clear":"","combat_power":96066332,"stats":{"전투력":"96066332","STR":"4753","DEX":"4105","INT":"51746","LUK":"7102","HP":"64278","공격력":"1538","마력":"4793","보스 몬스터 데미지":"401.00","방어율 무시":"96.26","크리티컬 확률":"112","크리티컬 데미지":"90.20","데미지":"82.00","최종 데미지":"188.93","버프 지속시간":"41","재사용 대기시간 감소 (초)":"2","아이템 드롭률":"36","메소 획득량":"24","아케인포스":"1410","어센틱포스":"400","스타포스":"255"},"beauty":{"hair":{"name":"검은색 세레나데 헤어","base_color":"검은색","mix_color":"","mix_rate":"0"},"face":{"name":"차차 얼굴","base_color":"검은색","mix_color":"","mix_rate":"0"},"skin":{"name":"뽀송 꽃잎 피부","color_style":""}},"equipment":[{"part":"모자","slot":"모자","name":"에테르넬 메이지햇","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPCOOGA","starforce":10,"scroll_upgrade":6,"potential_grade":"레전드리","potential":["스킬 재사용 대기시간 -2초","LUK +10%","HP 회복 아이템 및 회복 스킬 효율 +30%"],"additional_grade":"에픽","additional":["INT +5%","DEX +11","방어력 +125"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":48,"dex":0,"int":72,"luk":0,"max_hp":4200,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":10},"total_option":{"attack_power":0,"magic_power":11}},{"part":"얼굴장식","slot":"얼굴장식","name":"트와일라이트 마크","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPDJALG","starforce":18,"scroll_upgrade":0,"potential_grade":"유니크","potential":["INT +9%","방어력 +6%","INT +6%"],"additional_grade":"에픽","additional":["INT +4%","INT +2%","최대 HP +2%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":20,"dex":40,"int":60,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":32,"magic_power":32}},{"part":"눈장식","slot":"눈장식","name":"마력이 깃든 안대","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPAJFJJ","starforce":17,"scroll_upgrade":4,"potential_grade":"레전드리","potential":["모든 스킬의 MP 소모 -15%","올스탯 +6%","INT +9%"],"additional_grade":"에픽","additional":["마력 +11","STR +2%","마력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":20,"dex":0,"int":81,"luk":25,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":4,"boss_damage":0,"damage":0},"base_option":{"attack_power":3,"magic_power":3},"total_option":{"attack_power":26,"magic_power":40}},{"part":"귀고리","slot":"귀고리","name":"에스텔라 이어링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPBJENB","starforce":18,"scroll_upgrade":7,"potential_grade":"유니크","potential":["INT +9%","DEX +6%","INT +6%"],"additional_grade":"에픽","additional":["INT +4%","최대 MP +2%","마력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":25,"dex":0,"int":70,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":2,"magic_power":2},"total_option":{"attack_power":45,"magic_power":54}},{"part":"상의","slot":"상의","name":"에테르넬 메이지로브","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPGJDNF","starforce":10,"scroll_upgrade":6,"potential_grade":"레전드리","potential":["INT +13%","최대 HP +10%","STR +10%"],"additional_grade":"에픽","additional":["INT +5%","INT +11","올스탯 +4"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":76,"luk":28,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":6},"total_option":{"attack_power":0,"magic_power":7}},{"part":"하의","slot":"하의","name":"에테르넬 메이지팬츠","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPEJFGH","starforce":10,"scroll_upgrade":4,"potential_grade":"레전드리","potential":["INT +13%","올스탯 +7%","STR +10%"],"additional_grade":"유니크","additional":["올스탯 +6%","최대 MP +195","INT +15"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":35,"dex":0,"int":60,"luk":35,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":6},"total_option":{"attack_power":0,"magic_power":7}},{"part":"신발","slot":"신발","name":"아케인셰이드 메이지슈즈","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPFIGLI","starforce":10,"scroll_upgrade":4,"potential_grade":"유니크","potential":["INT +9%","올스탯 +3%","LUK +6%"],"additional_grade":"에픽","additional":["마력 +11","STR +2%","마력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":36,"dex":0,"int":55,"luk":91,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":9},"total_option":{"attack_power":0,"magic_power":10}},{"part":"장갑","slot":"장갑","name":"아케인셰이드 메이지글러브","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPKJBHH","starforce":17,"scroll_upgrade":5,"potential_grade":"레전드리","potential":["크리티컬 데미지 +8%","LUK +12%","DEX +9%"],"additional_grade":"에픽","additional":["마력 +11","LUK +10","최대 MP +2%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":30,"int":85,"luk":60,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":9},"total_option":{"attack_power":25,"magic_power":61}},{"part":"망토","slot":"망토","name":"아케인셰이드 메이지케이프","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOCJOKA","starforce":10,"scroll_upgrade":1,"potential_grade":"유니크","potential":["INT +9%","올스탯 +6%","최대 MP +6%"],"additional_grade":"레어","additional":["마력 +10","마력 +3","점프력 +4"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":36,"int":104,"luk":24,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":6,"magic_power":6},"total_option":{"attack_power":6,"magic_power":6}},{"part":"마법깃펜","slot":"보조무기","name":"블랙 마법깃펜","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIANHOF","starforce":0,"scroll_upgrade":0,"potential_grade":"레전드리","potential":["보스 몬스터 데미지 +35%","피격 시 5% 확률로 데미지의 40% 무시","마력 +9%"],"additional_grade":"레전드리","additional":["마력 +12%","크리티컬 확률 +9%","최대 MP +8%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":5},"total_option":{"attack_power":0,"magic_power":5}},{"part":"카르타","slot":"무기","name":"제네시스 카르타","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KENDNHMF","starforce":22,"scroll_upgrade":8,"potential_grade":"레전드리","potential":["보스 몬스터 데미지 +35%","보스 몬스터 데미지 +30%","마력 +9%"],"additional_grade":"유니크","additional":["마력 +9%","마력 +6%","DEX +6%"],"soul_name":"위대한 루시드의 소울 적용","soul_option":"마력 +3%","special_ring_level":0,"add_option":{"str":30,"dex":0,"int":30,"luk":0,"max_hp":0,"attack_power":87,"magic_power":246,"all_stat":0,"boss_damage":12,"damage":0},"base_option":{"attack_power":237,"magic_power":400},"total_option":{"attack_power":517,"magic_power":992}},{"part":"반지","slot":"반지1","name":"컨티뉴어스 링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":4,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":4,"magic_power":4},"total_option":{"attack_power":4,"magic_power":4}},{"part":"반지","slot":"반지2","name":"테네브리스 원정대 반지","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODPEOG","starforce":0,"scroll_upgrade":3,"potential_grade":"레전드리","potential":["INT +12%","INT +9%","INT +9%"],"additional_grade":"에픽","additional":["마력 +11","마력 +10","최대 HP +100"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":10,"magic_power":10},"total_option":{"attack_power":25,"magic_power":25}},{"part":"반지","slot":"반지3","name":"여명의 가디언 엔젤 링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODIEPH","starforce":18,"scroll_upgrade":3,"potential_grade":"유니크","potential":["INT +9%","INT +6%","LUK +6%"],"additional_grade":"에픽","additional":["INT +4%","올스탯 +3","마력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":2,"magic_power":2},"total_option":{"attack_power":35,"magic_power":47}},{"part":"반지","slot":"반지4","name":"이터널 플레임 링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF","starforce":0,"scroll_upgrade":0,"potential_grade":"레전드리","potential":["메소 획득량 +20%","INT +9%","INT +9%"],"additional_grade":"에픽","additional":["INT +14","INT +10","마력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":25,"magic_power":25},"total_option":{"attack_power":25,"magic_power":25}},{"part":"펜던트","slot":"펜던트","name":"매커네이터 펜던트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOAJFLF","starforce":14,"scroll_upgrade":3,"potential_grade":"유니크","potential":["INT +9%","INT +6%","INT +6%"],"additional_grade":"에픽","additional":["올스탯 +2%","INT +4%","방어력 +100"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":20,"dex":20,"int":40,"luk":0,"max_hp":0,"attack_power":0,"magic_power":5,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":1,"magic_power":1},"total_option":{"attack_power":1,"magic_power":18}},{"part":"훈장","slot":"훈장","name":"카오스 벨룸 킬러","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOGJOOE","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":0},"total_option":{"attack_power":0,"magic_power":0}},{"part":"벨트","slot":"벨트","name":"골든 클로버 벨트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOBJFJD","starforce":18,"scroll_upgrade":4,"potential_grade":"유니크","potential":["INT +9%","최대 MP +6%","INT +6%"],"additional_grade":"에픽","additional":["올스탯 +2%","LUK +10","마력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":48,"luk":40,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":1,"magic_power":1},"total_option":{"attack_power":35,"magic_power":39}},{"part":"어깨장식","slot":"어깨장식","name":"에테르넬 메이지숄더","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOHJFPC","starforce":12,"scroll_upgrade":2,"potential_grade":"레전드리","potential":["INT +13%","최대 MP +10%","INT +10%"],"additional_grade":"에픽","additional":["올스탯 +3%","DEX +11","최대 MP +125"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":28,"magic_power":28},"total_option":{"attack_power":32,"magic_power":33}},{"part":"포켓 아이템","slot":"포켓 아이템","name":"핑크빛 성배","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOEJHME","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":20,"int":88,"luk":20,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":5,"magic_power":5}},{"part":"기계 심장","slot":"기계 심장","name":"플라즈마 하트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEJFJHHI","starforce":18,"scroll_upgrade":10,"potential_grade":"레전드리","potential":["STR +12%","INT +9%","INT +12%"],"additional_grade":"에픽","additional":["마력 +11","마력 +10","최대 HP +100"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":29,"magic_power":123}},{"part":"뱃지","slot":"뱃지","name":"크리스탈 웬투스 뱃지","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOKJEOF","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":5,"magic_power":5}},{"part":"엠블렘","slot":"엠블렘","name":"미트라의 분노 : 마법사","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOLLCLG","starforce":0,"scroll_upgrade":0,"potential_grade":"레전드리","potential":["LUK +12%","마력 +9%","마력 +9%"],"additional_grade":"레전드리","additional":["INT +12%","마력 +9%","INT +9%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":5,"magic_power":5}},{"part":"펜던트","slot":"펜던트2","name":"데이브레이크 펜던트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOAJDKC","starforce":18,"scroll_upgrade":6,"potential_grade":"유니크","potential":["INT +9%","INT +6%","INT +6%"],"additional_grade":"에픽","additional":["마력 +11","마력 +10","방어력 +100"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":20,"dex":0,"int":60,"luk":0,"max_hp":2520,"attack_power":0,"magic_power":0,"all_stat":7,"boss_damage":0,"damage":0},"base_option":{"attack_power":2,"magic_power":2},"total_option":{"attack_power":41,"magic_power":44}},{"part":"반지","slot":"예비 특수 반지","name":"웨폰퍼프 - I링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODIGPE","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":4,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":4,"magic_power":4},"total_option":{"attack_power":4,"magic_power":4}}],"symbols":[{"name":"아케인심볼 : 소멸의 여로","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOA"},{"name":"아케인심볼 : 츄츄 아일랜드","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOD"},{"name":"아케인심볼 : 레헬른","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOC"},{"name":"아케인심볼 : 아르카나","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOF"},{"name":"아케인심볼 : 에스페라","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOH"},{"name":"아케인심볼 : 모라스","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOE"},{"name":"어센틱심볼 : 세르니움","kind":"AUT","level":8,"max_level":11,"force":80,"growth_count":2125,"require_growth_count":736,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOB"},{"name":"어센틱심볼 : 아르크스","kind":"AUT","level":7,"max_level":11,"force":70,"growth_count":1135,"require_growth_count":581,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOA"},{"name":"어센틱심볼 : 오디움","kind":"AUT","level":6,"max_level":11,"force":60,"growth_count":1597,"require_growth_count":444,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOD"},{"name":"어센틱심볼 : 도원경","kind":"AUT","level":6,"max_level":11,"force":60,"growth_count":1309,"require_growth_count":444,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOC"},{"name":"어센틱심볼 : 아르테리아","kind":"AUT","level":5,"max_level":11,"force":50,"growth_count":1472,"require_growth_count":325,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOF"},{"name":"어센틱심볼 : 카르시온","kind":"AUT","level":5,"max_level":11,"force":50,"growth_count":1695,"require_growth_count":325,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOE"}],"hexa":{"cores":[{"name":"오버로드 : 이터널 게이즈","level":1,"type":"스킬 코어","linked":["오버로드 : 이터널 게이즈"]},{"name":"앱솔루트 레인","level":1,"type":"스킬 코어","linked":["앱솔루트 레인"]},{"name":"보이드 오리진","level":3,"type":"스킬 코어","linked":["보이드 오리진"]},{"name":"임프린트 VI/이딕트 : 펠 스톰 VI","level":19,"type":"마스터리 코어","linked":["임프린트 VI","이딕트 : 펠 스톰 VI"]},{"name":"인보크 : 바르가르 VI/이딕트 : 램페이지 VI","level":17,"type":"마스터리 코어","linked":["인보크 : 바르가르 VI","이딕트 : 램페이지 VI"]},{"name":"인보크 : 템플러 VI/이딕트 : 템플러 아츠 VI","level":19,"type":"마스터리 코어","linked":["인보크 : 템플러 VI","이딕트 : 템플러 아츠 VI"]},{"name":"임펠 VI/팩트 매니페스트","level":9,"type":"마스터리 코어","linked":["임펠 VI","팩트 매니페스트"]},{"name":"인보크/오버로드 : 아즈라스","level":1,"type":"강화 코어","linked":["인보크/오버로드 : 아즈라스 강화"]},{"name":"체인 커맨드","level":1,"type":"강화 코어","linked":["체인 커맨드 강화"]},{"name":"솔 야누스","level":20,"type":"공용 코어","linked":["솔 야누스","솔 야누스 : 새벽","솔 야누스 : 황혼"]},{"name":"솔 헤카테","level":1,"type":"공용 코어","linked":["솔 헤카테","솔 헤카테 : 스틱스","솔 헤카테 : 팩텀"]},{"name":"프라이멀 퓨리 VI","level":1,"type":"공용 코어","linked":["프라이멀 퓨리 VI"]}],"stats":[{"slot":"0","main":"보스 데미지 증가","main_lv":3,"sub1":"주력 스탯 증가","sub1_lv":10,"sub2":"마력 증가","sub2_lv":7,"grade":20},{"slot":"0","main":"크리티컬 데미지 증가","main_lv":5,"sub1":"주력 스탯 증가","sub1_lv":5,"sub2":"마력 증가","sub2_lv":10,"grade":20},{"slot":"0","main":"주력 스탯 증가","main_lv":4,"sub1":"크리티컬 데미지 증가","sub1_lv":6,"sub2":"보스 데미지 증가","sub2_lv":10,"grade":20}]},"union":{"level":9255,"grade":"그랜드 마스터 유니온 3","artifact_level":50,"artifact_point":14980},"dojang_best_floor":0},{"name":"큔랄","ocid":"9dfda567c58db48c673bb73710b9e4effd842dab14be2a956555625b37c97bff","world":"엘리시움","gender":"여","class":"아크메이지(불,독)","class_level":"6","level":277,"exp_rate":"55.909","guild":"단풍잎","image":"https://open.api.nexon.com/static/maplestory/character/look/ONOEJNFEGFCHMFOGGJODDPBNIOKCAJLGINFFIDLIJCIBEJBEHDOKJELFOAHBDONHLFDIPLJHFDAGPFKLAOKMKJGJMCKOKBIDJAPLKPCMNFHFBDALLPDJDKJIIGJIGGHBPODHHOAPMLAKKNABJOJCDNKOAKJHOCBHNIEOIKKKLFELOCGOHMGOBLDCNKLHPAEBBEFJCJMHEOPEONFEGBIHNAHALNFAHBPPOKGJLMNIBGDJOIFICAAIFOBOIJKBDBPHJLPNPEHBDGGDPFCPBGMGEIEOMNMGNBFEJGEJDKCOPNEPLCNDGCONBNJPNIPNIPAGECJLGLCELNHLJCLOJKAHLGIEBJHLFGDNBBGIACDBOJFAIKEJAHGFPHIHALBOIPLDGNGADBECJCJDCPIKDKOABAEGJNBCOHGGNNHMAGCDPKJBGKINHPCMDECPJHBBBEKACAGBFBELEOPFCFGEGMIKLEGICKBBFADEEIBIMEPMLANHKNHHKPEDGMHEHBJKMNCODHFBDCOGBJCNCNEGOAPINGPLPFDNAMMGLEHICIOCMNMKMOLKPJPNOCHLALKKELHJDACAOFIGKNBMMNCMHNAKJLNOLCJMNGMPDNPJKHOPDLHOOAEOPACMJDIEJHGAENANLDIIMDKGICLJOKLPKMPMGGOHPDBDJKKCHIGGNOIEJEJADMKPCHEPGOBFIBHLFDKMKLLGPAFKNBNKKLBKFKMCAKKNELHBCOAEEMLJNJACAHNBJIFNOLANCKNIHGONFLLLOIGGBMCDBFOPGJMPDLDLJDBKNLMECHNDANNBAGFOLHAIJNMKKILPCGNJGEODMNFNLHMHDPMAMEIHJOILEEDMJOLKPENBDKJDCKHCNAFLHKEPCIHOBMMKOPDHJIKJIEAHAKCIOAAMCBAOJPEFNFDPPAAPOIMJPIHOKMEFDNMLHEFBLNNAAPKHIIJBOFMOPKPNFOPFJKBJFFNFLMLFBJCFONCDBIHHMMCMINAFBNEHLMCFNOHBHCIADKAJHNKNNAAK?wmotion=W02","date_create":"2024-01-27T00:00+09:00","liberation_quest_clear":"","combat_power":73413737,"stats":{"전투력":"73413737","STR":"4838","DEX":"3888","INT":"43690","LUK":"6197","HP":"56060","공격력":"1584","마력":"4317","보스 몬스터 데미지":"427.00","방어율 무시":"95.09","크리티컬 확률":"101","크리티컬 데미지":"85.10","데미지":"117.00","최종 데미지":"194.14","버프 지속시간":"129","재사용 대기시간 감소 (초)":"2","아이템 드롭률":"36","메소 획득량":"24","아케인포스":"1440","어센틱포스":"210","스타포스":"253"},"beauty":{"hair":{"name":"검은색 새내기 헤어","base_color":"검은색","mix_color":"","mix_rate":"0"},"face":{"name":"디어 얼굴","base_color":"보라색","mix_color":"","mix_rate":"0"},"skin":{"name":"뽀송 꽃잎 피부","color_style":""}},"equipment":[{"part":"모자","slot":"모자","name":"에테르넬 메이지햇","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPCOOGA","starforce":17,"scroll_upgrade":10,"potential_grade":"레전드리","potential":["스킬 재사용 대기시간 -2초","STR +10%","올스탯 +7%"],"additional_grade":"에픽","additional":["마력 +12","STR +11","DEX +11"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":83,"luk":107,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":10},"total_option":{"attack_power":29,"magic_power":51}},{"part":"얼굴장식","slot":"얼굴장식","name":"트와일라이트 마크","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPDJALG","starforce":17,"scroll_upgrade":2,"potential_grade":"유니크","potential":["INT +9%","INT +6%","최대 MP +6%"],"additional_grade":"레어","additional":["마력 +10","마력 +3","최대 HP +60"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":24,"int":44,"luk":20,"max_hp":0,"attack_power":4,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":28,"magic_power":25}},{"part":"눈장식","slot":"눈장식","name":"블랙빈 마크","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPAJFND","starforce":17,"scroll_upgrade":0,"potential_grade":"에픽","potential":["방어력 +6%","INT +6%","INT +6%"],"additional_grade":"에픽","additional":["INT +4%","INT +2%","STR +2%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":35,"dex":0,"int":52,"luk":24,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":1,"magic_power":1},"total_option":{"attack_power":16,"magic_power":16}},{"part":"귀고리","slot":"귀고리","name":"에스텔라 이어링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPBJENB","starforce":17,"scroll_upgrade":6,"potential_grade":"유니크","potential":["INT +9%","INT +6%","LUK +6%"],"additional_grade":"에픽","additional":["INT +4%","마력 +10","방어력 +2%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":54,"dex":0,"int":54,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":2,"magic_power":2},"total_option":{"attack_power":37,"magic_power":29}},{"part":"상의","slot":"상의","name":"에테르넬 메이지로브","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPGJDNF","starforce":12,"scroll_upgrade":8,"potential_grade":"유니크","potential":["최대 MP +10%","INT +10%","INT +7%"],"additional_grade":"에픽","additional":["STR +5%","INT +11","마력 +11"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":35,"dex":0,"int":142,"luk":35,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":6},"total_option":{"attack_power":0,"magic_power":18}},{"part":"하의","slot":"하의","name":"에테르넬 메이지팬츠","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPEJFGH","starforce":12,"scroll_upgrade":3,"potential_grade":"유니크","potential":["INT +10%","INT +7%","INT +7%"],"additional_grade":"에픽","additional":["마력 +12","방어력 +125","마력 +11"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":42,"dex":48,"int":90,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":6},"total_option":{"attack_power":0,"magic_power":15}},{"part":"신발","slot":"신발","name":"아케인셰이드 메이지슈즈","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPFIGLI","starforce":18,"scroll_upgrade":8,"potential_grade":"에픽","potential":["INT +6%","INT +3%","INT +6%"],"additional_grade":"에픽","additional":["INT +4%","최대 HP +2%","마력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":85,"luk":30,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":9},"total_option":{"attack_power":39,"magic_power":49}},{"part":"장갑","slot":"장갑","name":"아케인셰이드 메이지글러브","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPKJBHH","starforce":18,"scroll_upgrade":8,"potential_grade":"레전드리","potential":["DEX +12%","LUK +32","크리티컬 데미지 +8%"],"additional_grade":"에픽","additional":["INT +4%","마력 +10","STR +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":66,"int":96,"luk":30,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":4,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":9},"total_option":{"attack_power":39,"magic_power":79}},{"part":"망토","slot":"망토","name":"아케인셰이드 메이지케이프","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOCJOKA","starforce":17,"scroll_upgrade":8,"potential_grade":"유니크","potential":["INT +9%","INT +6%","피격 시 20% 확률로 38의 데미지 무시"],"additional_grade":"에픽","additional":["INT +4%","INT +10","INT +2%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":30,"dex":0,"int":96,"luk":0,"max_hp":0,"attack_power":4,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":6,"magic_power":6},"total_option":{"attack_power":51,"magic_power":46}},{"part":"마도서","slot":"보조무기","name":"적녹의 서 <종장>","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEMHJFND","starforce":0,"scroll_upgrade":0,"potential_grade":"레전드리","potential":["보스 몬스터 데미지 +35%","몬스터 방어율 무시 +30%","보스 몬스터 데미지 +30%"],"additional_grade":"유니크","additional":["마력 +9%","마력 +6%","최대 MP +5%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":3},"total_option":{"attack_power":0,"magic_power":3}},{"part":"완드","slot":"무기","name":"제네시스 완드","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEMFJFNG","starforce":22,"scroll_upgrade":8,"potential_grade":"레전드리","potential":["보스 몬스터 데미지 +40%","STR +12%","마력 +9%"],"additional_grade":"유니크","additional":["마력 +9%","최대 HP +5%","마력 +6%"],"soul_name":"위대한 스우의 소울 적용","soul_option":"마력 +3%","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":66,"max_hp":0,"attack_power":63,"magic_power":192,"all_stat":0,"boss_damage":10,"damage":0},"base_option":{"attack_power":237,"magic_power":400},"total_option":{"attack_power":493,"magic_power":938}},{"part":"반지","slot":"반지1","name":"테네브리스 원정대 반지","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODPEOG","starforce":0,"scroll_upgrade":3,"potential_grade":"레전드리","potential":["올스탯 +9%","INT +9%","INT +9%"],"additional_grade":"에픽","additional":["마력 +11","INT +10","마력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":10,"magic_power":10},"total_option":{"attack_power":25,"magic_power":25}},{"part":"반지","slot":"반지2","name":"어웨이크 링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODPEPJ","starforce":0,"scroll_upgrade":3,"potential_grade":"레전드리","potential":["메소 획득량 +20%","INT +9%","INT +9%"],"additional_grade":"에픽","additional":["INT +4%","마력 +10","STR +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":10,"magic_power":10},"total_option":{"attack_power":25,"magic_power":25}},{"part":"반지","slot":"반지3","name":"이터널 플레임 링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF","starforce":0,"scroll_upgrade":0,"potential_grade":"레전드리","potential":["올스탯 +9%","올스탯 +6%","INT +9%"],"additional_grade":"에픽","additional":["올스탯 +2%","STR +2%","마력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":25,"magic_power":25},"total_option":{"attack_power":25,"magic_power":25}},{"part":"반지","slot":"반지4","name":"리스트레인트 링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODIHHJ","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":4,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":4,"magic_power":4},"total_option":{"attack_power":4,"magic_power":4}},{"part":"펜던트","slot":"펜던트","name":"데이브레이크 펜던트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOAJDKC","starforce":17,"scroll_upgrade":6,"potential_grade":"유니크","potential":["INT +9%","INT +6%","STR +9%"],"additional_grade":"에픽","additional":["INT +4%","INT +2%","마력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":24,"dex":20,"int":44,"luk":0,"max_hp":0,"attack_power":0,"magic_power":5,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":2,"magic_power":2},"total_option":{"attack_power":35,"magic_power":45}},{"part":"훈장","slot":"훈장","name":"카오스 벨룸 킬러","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOGJOOE","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":0},"total_option":{"attack_power":0,"magic_power":0}},{"part":"벨트","slot":"벨트","name":"골든 클로버 벨트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOBJFJD","starforce":17,"scroll_upgrade":4,"potential_grade":"유니크","potential":["INT +9%","올스탯 +3%","STR +6%"],"additional_grade":"에픽","additional":["마력 +11","LUK +10","INT +2%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":24,"dex":20,"int":68,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":4,"boss_damage":0,"damage":0},"base_option":{"attack_power":1,"magic_power":1},"total_option":{"attack_power":27,"magic_power":30}},{"part":"어깨장식","slot":"어깨장식","name":"아케인셰이드 메이지숄더","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOHJGHG","starforce":18,"scroll_upgrade":2,"potential_grade":"유니크","potential":["최대 MP +9%","INT +9%","INT +6%"],"additional_grade":"에픽","additional":["INT +4%","마력 +10","INT +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":20,"magic_power":20},"total_option":{"attack_power":61,"magic_power":66}},{"part":"포켓 아이템","slot":"포켓 아이템","name":"핑크빛 성배","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOEJHME","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":20,"dex":0,"int":60,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":5,"magic_power":5}},{"part":"기계 심장","slot":"기계 심장","name":"페어리 하트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEJFJHJI","starforce":8,"scroll_upgrade":10,"potential_grade":"유니크","potential":["INT +9%","INT +6%","LUK +6%"],"additional_grade":"에픽","additional":["올스탯 +2%","방어력 +2%","마력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":0},"total_option":{"attack_power":0,"magic_power":95}},{"part":"뱃지","slot":"뱃지","name":"크리스탈 웬투스 뱃지","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOKJHGG","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":5,"magic_power":5}},{"part":"엠블렘","slot":"엠블렘","name":"골드 메이플리프 엠블렘","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOLLEOA","starforce":0,"scroll_upgrade":0,"potential_grade":"레전드리","potential":["마력 +12%","데미지 +9%","마력 +9%"],"additional_grade":"에픽","additional":["마력 +6%","최대 MP +100","마력 +12"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":2,"magic_power":2},"total_option":{"attack_power":2,"magic_power":2}},{"part":"펜던트","slot":"펜던트2","name":"매커네이터 펜던트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOAJFLF","starforce":11,"scroll_upgrade":2,"potential_grade":"유니크","potential":["DEX +9%","INT +6%","INT +6%"],"additional_grade":"레어","additional":["마력 +10","방어력 +60","INT +6"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":16,"dex":0,"int":58,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":1,"magic_power":1},"total_option":{"attack_power":1,"magic_power":1}},{"part":"반지","slot":"예비 특수 반지","name":"컨티뉴어스 링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":3,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":4,"magic_power":4},"total_option":{"attack_power":4,"magic_power":4}}],"symbols":[{"name":"아케인심볼 : 소멸의 여로","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOA"},{"name":"아케인심볼 : 츄츄 아일랜드","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOD"},{"name":"아케인심볼 : 레헬른","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOC"},{"name":"아케인심볼 : 아르카나","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOF"},{"name":"아케인심볼 : 모라스","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOE"},{"name":"아케인심볼 : 에스페라","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOH"},{"name":"어센틱심볼 : 세르니움","kind":"AUT","level":6,"max_level":11,"force":60,"growth_count":756,"require_growth_count":444,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOB"},{"name":"어센틱심볼 : 아르크스","kind":"AUT","level":4,"max_level":11,"force":40,"growth_count":334,"require_growth_count":224,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOA"},{"name":"어센틱심볼 : 오디움","kind":"AUT","level":4,"max_level":11,"force":40,"growth_count":312,"require_growth_count":224,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOD"},{"name":"어센틱심볼 : 도원경","kind":"AUT","level":4,"max_level":11,"force":40,"growth_count":112,"require_growth_count":224,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOC"}],"hexa":{"cores":[{"name":"인페르날 베놈","level":1,"type":"스킬 코어","linked":["인페르날 베놈"]},{"name":"토렌셜 플레임","level":1,"type":"스킬 코어","linked":["토렌셜 플레임"]},{"name":"플레임 스윕 VI","level":2,"type":"마스터리 코어","linked":["플레임 스윕 VI"]},{"name":"플레임 헤이즈 VI/미스트 이럽션 VI","level":8,"type":"마스터리 코어","linked":["플레임 헤이즈 VI","미스트 이럽션 VI"]},{"name":"이그나이트 VI/이프리트 VI/파이어 오라 VI","level":4,"type":"마스터리 코어","linked":["이그나이트 VI","이프리트 VI","파이어 오라 VI"]},{"name":"포이즌 리젼 VI/메테오 VI/메기도 플레임 VI/포이즌 플레어 VI","level":9,"type":"마스터리 코어","linked":["포이즌 리젼 VI","메테오 VI","메기도 플레임 VI","포이즌 플레어 VI"]},{"name":"솔 야누스","level":1,"type":"공용 코어","linked":["솔 야누스","솔 야누스 : 새벽","솔 야누스 : 황혼"]},{"name":"솔 헤카테","level":1,"type":"공용 코어","linked":["솔 헤카테","솔 헤카테 : 스틱스","솔 헤카테 : 팩텀"]}],"stats":[{"slot":"0","main":"크리티컬 데미지 증가","main_lv":5,"sub1":"주력 스탯 증가","sub1_lv":7,"sub2":"마력 증가","sub2_lv":8,"grade":20}]},"union":{"level":9255,"grade":"그랜드 마스터 유니온 3","artifact_level":50,"artifact_point":14980},"dojang_best_floor":0},{"name":"른웽","ocid":"f40ec41767ae442f95ac9abaf7ac03f4e85e07f9d5d276f44440847eec04ba68","world":"엘리시움","gender":"여","class":"렌","class_level":"6","level":285,"exp_rate":"3.557","guild":"단풍잎","image":"https://open.api.nexon.com/static/maplestory/character/look/NMLJPCDPCPCOFMOMGNEMCAOIELLKLHFIEHLFBNDDEFKPEFHKFHNPINFDFGABDNBJONMIBDFMGPNLMKDNBHLCHOOPELCABLEHGCFGNIKIKBEMAFFECHMBDNCLFILFAAOGKGMLKAMOOJIFOCLDLIANHIFDICDCLGOIGPFLNPAJBAJFANBIHNPCLBGCDPPMIGFGCEBCMNBDGMDKDGKMDHCGKCIDFEFJEGBFIPNGOOILOLFGEJBGMEHOFDAJJLMIGGCIBEOHDDAOIHLNOFJOHFAPIKHEOMGAOOPCHPJJIAHFCBAPKOOILNKFJFMIPFLIJKNCMNPMKCLAOMHKJNFJBEHBKDKDNLENEDFHONEPJHOEEGFCDPMKCONAGBKFAFIPOAKJAMPMNGJJIJPGDMGEEKAKAKLMFNCCJMGNBPFAADKMMIFOKFNEBEGILCLOBFKGNLIJOFAFBEGHFAHDJHDPAAFPEPPGMKNINCCJPGNDEJDCFGIPANPNDPDCHKEAOEOEDKMEJHAPMFFFJJNECINOINLNFIDOIAHLEAICPCEKIMLKFBCPPNFOOPPHEGGJJBBCGFHILBHLFHKOBPAPPJJBLIDJHFIELHEHJDPFPKGKMIEKJEDEPBDMHFNAKGGOGKEJABCFCJDBNLEKFJILCJHMLGMNJCDPHBFNHLODJLEBCDOLAGLLOJEJHAOBBENGOECEMJNHBMLCKJPHAJJGDFFOCNGIIGNFPCKFHEHDFGFPKLJFGLCDMKLONPHAKHLCFHFDFOEIFMFDLAEFOOKKJODLLBCGKEMHHIKIFMLOGIJKDKOOCEMPLCBHOOBENKHPMAHDHOPIMCBCKJGPLDINOPAOLIPANLAOPEBDCHOLMNENCKCOIMDKNEMIOPDKBBABNONMHFLPAMICEGFHPKKBMEJALBPHDPELNANCLCNLGOLCIELDGKDCDHLLCOFGMJNCMMJEBACFODKPCFCHKPMFBOPFBPKFCBPGJFPMIDKMFGKKBMMFJCNANDGAOPFNPEBNNKFMEKLH?wmotion=W00","date_create":"2025-06-19T00:00+09:00","liberation_quest_clear":"","combat_power":70605538,"stats":{"전투력":"70605538","STR":"43578","DEX":"6037","INT":"4249","LUK":"3821","HP":"113651","공격력":"6562","마력":"1265","보스 몬스터 데미지":"342.00","방어율 무시":"94.83","크리티컬 확률":"115","크리티컬 데미지":"113.00","데미지":"100.00","최종 데미지":"94.03","버프 지속시간":"59","재사용 대기시간 감소 (초)":"0","아이템 드롭률":"166","메소 획득량":"13","아케인포스":"1410","어센틱포스":"400","스타포스":"254"},"beauty":{"hair":{"name":"검은색 원더 바니","base_color":"검은색","mix_color":"","mix_rate":"0"},"face":{"name":"디어 얼굴","base_color":"검은색","mix_color":"","mix_rate":"0"},"skin":{"name":"뽀송 꽃잎 피부","color_style":""}},"equipment":[{"part":"모자","slot":"모자","name":"에테르넬 나이트헬름","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPCOOGB","starforce":12,"scroll_upgrade":12,"potential_grade":"레전드리","potential":["올스탯 +10%","올스탯 +10%","STR +10%"],"additional_grade":"에픽","additional":["공격력 +12","STR +11","이동속도 +6"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":144,"dex":42,"int":126,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":10,"magic_power":0},"total_option":{"attack_power":38,"magic_power":0}},{"part":"얼굴장식","slot":"얼굴장식","name":"트와일라이트 마크","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPDJALG","starforce":18,"scroll_upgrade":4,"potential_grade":"레전드리","potential":["올스탯 +9%","STR +9%","최대 HP +9%"],"additional_grade":"에픽","additional":["올스탯 +2%","올스탯 +3","공격력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":20,"dex":68,"int":16,"luk":16,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":40,"magic_power":34}},{"part":"눈장식","slot":"눈장식","name":"블랙빈 마크","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPAJFND","starforce":18,"scroll_upgrade":6,"potential_grade":"유니크","potential":["STR +9%","STR +6%","방어력 +6%"],"additional_grade":"에픽","additional":["공격력 +11","올스탯 +3","STR +2%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":66,"dex":0,"int":24,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":1,"magic_power":1},"total_option":{"attack_power":38,"magic_power":31}},{"part":"귀고리","slot":"귀고리","name":"데아 시두스 이어링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPBJFKA","starforce":18,"scroll_upgrade":7,"potential_grade":"유니크","potential":["STR +9%","STR +6%","최대 MP +6%"],"additional_grade":"에픽","additional":["최대 HP +180","공격력 +10","STR +2%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":55,"dex":20,"int":0,"luk":0,"max_hp":1560,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":2,"magic_power":2},"total_option":{"attack_power":40,"magic_power":42}},{"part":"상의","slot":"상의","name":"에테르넬 나이트아머","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPGJDNC","starforce":12,"scroll_upgrade":8,"potential_grade":"유니크","potential":["올스탯 +7%","올스탯 +7%","LUK +7%"],"additional_grade":"레어","additional":["공격력 +11","공격력 +3","점프력 +4"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":60,"dex":0,"int":48,"luk":0,"max_hp":0,"attack_power":3,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":6,"magic_power":0},"total_option":{"attack_power":24,"magic_power":0}},{"part":"하의","slot":"하의","name":"에테르넬 나이트팬츠","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPEJFGE","starforce":12,"scroll_upgrade":8,"potential_grade":"유니크","potential":["피격 시 5% 확률로 데미지의 40% 무시","STR +7%","STR +7%"],"additional_grade":"레어","additional":["공격력 +11","STR +6","공격력 +3"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":35,"dex":35,"int":0,"luk":0,"max_hp":0,"attack_power":6,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":6,"magic_power":0},"total_option":{"attack_power":26,"magic_power":0}},{"part":"신발","slot":"신발","name":"아케인셰이드 나이트슈즈","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPFIGLJ","starforce":17,"scroll_upgrade":5,"potential_grade":"유니크","potential":["STR +9%","최대 MP +6%","STR +6%"],"additional_grade":"에픽","additional":["공격력 +11","DEX +10","INT +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":80,"dex":18,"int":84,"luk":36,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":9,"magic_power":0},"total_option":{"attack_power":35,"magic_power":25}},{"part":"장갑","slot":"장갑","name":"아케인셰이드 나이트글러브","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEPKJBHE","starforce":17,"scroll_upgrade":7,"potential_grade":"레전드리","potential":["크리티컬 데미지 +8%","올스탯 +6%","최대 HP +9%"],"additional_grade":"유니크","additional":["STR +6%","STR +4%","최대 MP +5%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":30,"dex":30,"int":30,"luk":30,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":9,"magic_power":0},"total_option":{"attack_power":62,"magic_power":25}},{"part":"망토","slot":"망토","name":"아케인셰이드 나이트케이프","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOCJOKB","starforce":17,"scroll_upgrade":7,"potential_grade":"유니크","potential":["STR +9%","STR +6%","LUK +6%"],"additional_grade":"레어","additional":["공격력 +10","공격력 +3","LUK +6"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":55,"dex":0,"int":0,"luk":0,"max_hp":3000,"attack_power":0,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":6,"magic_power":6},"total_option":{"attack_power":32,"magic_power":31}},{"part":"여의보주","slot":"보조무기","name":"블랙 여의보주","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEMHPHKF","starforce":0,"scroll_upgrade":0,"potential_grade":"레전드리","potential":["공격력 +12%","공격력 +12%","공격력 +9%"],"additional_grade":"레전드리","additional":["DEX +12%","공격력 +9%","공격력 +9%"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":0},"total_option":{"attack_power":5,"magic_power":0}},{"part":"장검","slot":"무기","name":"제네시스 창세검","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KENDOHMF","starforce":22,"scroll_upgrade":8,"potential_grade":"레전드리","potential":["공격력 +12%","공격력 +9%","보스 몬스터 데미지 +30%"],"additional_grade":"유니크","additional":["공격력 +9%","INT +6%","공격력 +6%"],"soul_name":"위대한 루시드의 소울 적용","soul_option":"공격력 +3%","special_ring_level":0,"add_option":{"str":60,"dex":30,"int":30,"luk":0,"max_hp":0,"attack_power":163,"magic_power":0,"all_stat":0,"boss_damage":12,"damage":0},"base_option":{"attack_power":340,"magic_power":0},"total_option":{"attack_power":828,"magic_power":0}},{"part":"반지","slot":"반지1","name":"어비스 헌터스 링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMG","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":20,"magic_power":20},"total_option":{"attack_power":20,"magic_power":20}},{"part":"반지","slot":"반지2","name":"이터널 플레임 링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF","starforce":0,"scroll_upgrade":0,"potential_grade":"레전드리","potential":["아이템 드롭률 +20%","최대 HP +9%","HP 회복 아이템 및 회복 스킬 효율 +30%"],"additional_grade":"레어","additional":["INT +10","이동속도 +4"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":25,"magic_power":25},"total_option":{"attack_power":25,"magic_power":25}},{"part":"반지","slot":"반지3","name":"어센던트 펄스 링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODPENE","starforce":17,"scroll_upgrade":0,"potential_grade":"레전드리","potential":["아이템 드롭률 +20%","아이템 드롭률 +20%","STR +9%"],"additional_grade":"에픽","additional":["올스탯 +2%","이동속도 +8","공격력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":1,"magic_power":1},"total_option":{"attack_power":16,"magic_power":16}},{"part":"반지","slot":"반지4","name":"컨티뉴어스 링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":4,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":4,"magic_power":4},"total_option":{"attack_power":4,"magic_power":4}},{"part":"펜던트","slot":"펜던트","name":"그리드 펜던트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOAJFPI","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":0},"total_option":{"attack_power":0,"magic_power":0}},{"part":"훈장","slot":"훈장","name":"카오스 벨룸 킬러","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOGJOOE","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":0},"total_option":{"attack_power":0,"magic_power":0}},{"part":"벨트","slot":"벨트","name":"골든 클로버 벨트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOBJFJD","starforce":18,"scroll_upgrade":0,"potential_grade":"에픽","potential":["STR +6%","STR +6%","INT +3%"],"additional_grade":"에픽","additional":["DEX +14","STR +2%","공격력 +10"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":44,"dex":24,"int":0,"luk":20,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":4,"boss_damage":0,"damage":0},"base_option":{"attack_power":1,"magic_power":1},"total_option":{"attack_power":28,"magic_power":28}},{"part":"어깨장식","slot":"어깨장식","name":"아케인셰이드 나이트숄더","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOHJGHH","starforce":18,"scroll_upgrade":0,"potential_grade":"유니크","potential":["STR +9%","피격 시 30% 확률로 51의 데미지 무시","STR +6%"],"additional_grade":"레어","additional":["공격력 +10","방어력 +60","마력 +3"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":20,"magic_power":20},"total_option":{"attack_power":59,"magic_power":59}},{"part":"포켓 아이템","slot":"포켓 아이템","name":"핑크빛 성배","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOEJHME","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":40,"dex":0,"int":0,"luk":32,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":6,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":5,"magic_power":5}},{"part":"기계 심장","slot":"기계 심장","name":"페어리 하트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEJFJHJI","starforce":8,"scroll_upgrade":10,"potential_grade":"유니크","potential":["STR +9%","STR +9%","최대 HP +6%"],"additional_grade":"에픽","additional":["공격력 +11","STR +2%","최대 MP +100"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":0,"magic_power":0},"total_option":{"attack_power":95,"magic_power":0}},{"part":"뱃지","slot":"뱃지","name":"크리스탈 웬투스 뱃지","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOKJEOF","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":5,"magic_power":5},"total_option":{"attack_power":5,"magic_power":5}},{"part":"엠블렘","slot":"엠블렘","name":"금빛 검수 엠블렘","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOLLCIE","starforce":0,"scroll_upgrade":0,"potential_grade":"레전드리","potential":["공격력 +12%","LUK +9%","공격력 +9%"],"additional_grade":"레전드리","additional":["공격력 +12%","STR +9%","캐릭터 기준 9레벨 당 INT +1"],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":2,"magic_power":2},"total_option":{"attack_power":2,"magic_power":2}},{"part":"펜던트","slot":"펜던트2","name":"도미네이터 펜던트","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEOAJEJD","starforce":15,"scroll_upgrade":5,"potential_grade":"유니크","potential":["STR +9%","STR +6%","크리티컬 확률 +6%"],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":0,"add_option":{"str":40,"dex":40,"int":0,"luk":48,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":5,"boss_damage":0,"damage":0},"base_option":{"attack_power":3,"magic_power":3},"total_option":{"attack_power":3,"magic_power":3}},{"part":"반지","slot":"예비 특수 반지","name":"웨폰퍼프 - S링","icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEODIGPC","starforce":0,"scroll_upgrade":0,"potential_grade":"","potential":[],"additional_grade":"","additional":[],"soul_name":"","soul_option":"","special_ring_level":4,"add_option":{"str":0,"dex":0,"int":0,"luk":0,"max_hp":0,"attack_power":0,"magic_power":0,"all_stat":0,"boss_damage":0,"damage":0},"base_option":{"attack_power":4,"magic_power":4},"total_option":{"attack_power":4,"magic_power":4}}],"symbols":[{"name":"아케인심볼 : 소멸의 여로","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOA"},{"name":"아케인심볼 : 츄츄 아일랜드","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOD"},{"name":"아케인심볼 : 레헬른","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOC"},{"name":"아케인심볼 : 아르카나","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOF"},{"name":"아케인심볼 : 모라스","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOE"},{"name":"아케인심볼 : 에스페라","kind":"ARC","level":20,"max_level":20,"force":220,"growth_count":0,"require_growth_count":411,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOH"},{"name":"어센틱심볼 : 세르니움","kind":"AUT","level":8,"max_level":11,"force":80,"growth_count":595,"require_growth_count":736,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOB"},{"name":"어센틱심볼 : 아르크스","kind":"AUT","level":7,"max_level":11,"force":70,"growth_count":351,"require_growth_count":581,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOA"},{"name":"어센틱심볼 : 오디움","kind":"AUT","level":7,"max_level":11,"force":70,"growth_count":339,"require_growth_count":581,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOD"},{"name":"어센틱심볼 : 도원경","kind":"AUT","level":6,"max_level":11,"force":60,"growth_count":257,"require_growth_count":444,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOC"},{"name":"어센틱심볼 : 아르테리아","kind":"AUT","level":6,"max_level":11,"force":60,"growth_count":143,"require_growth_count":444,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOF"},{"name":"어센틱심볼 : 카르시온","kind":"AUT","level":3,"max_level":11,"force":30,"growth_count":114,"require_growth_count":141,"icon":"https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOE"}],"hexa":{"cores":[{"name":"창룡파천검 : 승천","level":1,"type":"스킬 코어","linked":["창룡파천검 : 승천"]},{"name":"창룡파천검 : 일매낙화 천비인적","level":1,"type":"스킬 코어","linked":["창룡파천검 : 일매낙화 천비인적-낙화","창룡파천검 : 일매낙화 천비인적-진천","창룡파천검 : 일매낙화 천비인적-천강"]},{"name":"창룡파천검 : 만참","level":4,"type":"스킬 코어","linked":["창룡파천검 : 만참"]},{"name":"매화검 본초 : 선참 VI","level":4,"type":"마스터리 코어","linked":["매화검 본초 : 선참 VI"]},{"name":"망혼검 본초 : 영격 VI/망혼검 2초식 : 연참 VI","level":9,"type":"마스터리 코어","linked":["망혼검 본초 : 영격 VI","망혼검 2초식 : 연참 VI"]},{"name":"망혼강림 VI/망혼검 절기 : 열지 VI/망혼검 절기 : 망탄 VI/망혼검 절기 : 무량겁 VI","level":10,"type":"마스터리 코어","linked":["망혼강림 VI","망혼검 절기 : 열지 VI","망혼검 절기 : 망탄 VI","망혼검 절기 : 무량겁 VI"]},{"name":"매화검 2초식 : 쇄매 VI/매화검 3초식 : 예인 VI","level":14,"type":"마스터리 코어","linked":["매화검 2초식 : 쇄매 VI","매화검 3초식 : 예인 VI"]},{"name":"매화검 절기 : 만리향","level":1,"type":"강화 코어","linked":["매화검 절기 : 만리향 강화"]},{"name":"망혼각성","level":1,"type":"강화 코어","linked":["망혼각성 강화"]},{"name":"매화검 절기 : 섬무","level":1,"type":"강화 코어","linked":["매화검 절기 : 섬무 강화"]},{"name":"망혼검 절기 : 심검","level":1,"type":"강화 코어","linked":["망혼검 절기 : 심검 강화"]},{"name":"솔 야누스","level":10,"type":"공용 코어","linked":["솔 야누스","솔 야누스 : 새벽","솔 야누스 : 황혼"]},{"name":"솔 헤카테","level":1,"type":"공용 코어","linked":["솔 헤카테","솔 헤카테 : 스틱스","솔 헤카테 : 팩텀"]},{"name":"화중군자 VI","level":2,"type":"공용 코어","linked":["화중군자 VI"]}],"stats":[{"slot":"0","main":"보스 데미지 증가","main_lv":5,"sub1":"공격력 증가","sub1_lv":8,"sub2":"주력 스탯 증가","sub2_lv":7,"grade":20},{"slot":"0","main":"공격력 증가","main_lv":7,"sub1":"주력 스탯 증가","sub1_lv":5,"sub2":"보스 데미지 증가","sub2_lv":8,"grade":20}]},"union":{"level":9255,"grade":"그랜드 마스터 유니온 3","artifact_level":50,"artifact_point":14980},"dojang_best_floor":63}]};
+/* __ROSTER_DATA_END__ */
+
+    const STORAGE_KEY = "maple_challengers_s5_state_v1";
+    const ROSTER_CACHE_KEY = "maple_challengers_s5_roster_v1";
+    const API_KEY_STORE = "maple_nxopen_api_key_v1";
+    const TARGET_CHARS = ["설아델루", "레테의잔", "큔랄", "른웽"];
+
+    const SCHEDULE_ITEMS = [
+      { id: "pre", date: "2026-12-16", label: "12/16(수) 23:59", short: "12/16 사전 마감", cat: "사전 마감", desc: "블루아카이브 이벤트·칭호 마무리, VIP 사우나·몬파 핸즈 소진, 자석펫·특별 보급 패스 점검" },
+      { id: "p1", date: "2026-12-17", label: "12/17(목)", short: "12/17 챌섭 시즌5", cat: "1차 업데이트", desc: "최고레벨 350, 울티마 폴리스, 시즌보스 힐데(N270/H280/E285), 챌섭 시즌5(하버MAX·블링크·BEYOND 285·아버PLUS·HEXA버닝·자석펫 공유·경매장 통합), 보조 교가화, 뷰티 익스프레스 오픈" },
+      { id: "gift", date: "2026-12-30", label: "12/30(수) 23:59", short: "12/30 쇼케 선물", cat: "선물 마감", desc: "쇼케이스 기념 선물 수령 마감 (솔 에르다 / 조각 선택권 3개 등)" },
+      { id: "beauty", date: "2027-01-20", label: "2027-01-20(수)", short: "01/20 뷰티 마감", cat: "뷰티 마감", desc: "뷰티 익스프레스 적용 마감 (일반→챌섭 무료, 동일 직업+성별 신규 캐릭만 가능, 기존 캐릭 외형 초기화)" },
+      { id: "job", date: "2027-01-21", label: "2027-01-21(목)", short: "01/21 자유 전직", cat: "2차 업데이트", desc: "전 직업 자유 전직(~03/17, 260+6차 필수, 성별 다르면 외형 초기화), 신규 6차·어셈블 스킬, 전문 기술 개편" }
+    ];
+
+    const PHASE_DATA = [
+      {
+        id: "p0",
+        title: "Phase 0 · 사전 마감 (~2026-12-16 23:59)",
+        items: [
+          { id: "p0_1", text: "블루아카이브 이벤트 상점·칭호 수령 마무리", tag: "12/16 마감" },
+          { id: "p0_2", text: "VIP 사우나 잔여 시간 및 몬스터파크 핸즈 전량 소진", tag: "12/16 마감" },
+          { id: "p0_3", text: "챌섭용 자석펫 공유 조건 및 특별 보급 패스 점검", tag: "사전 점검" },
+          { id: "p0_4", text: "본섭 설아델루 외형(검은색 설아 헤어 / 랑드 얼굴 / 뽀송 꽃잎 피부) 최종 확인", tag: "뷰티 준비" }
+        ]
+      },
+      {
+        id: "p1",
+        title: "Phase 1 · 챌섭 오픈 & 여캐 아델 육성 (12/17 ~ 1/20)",
+        items: [
+          { id: "p1_1", text: "챌섭 시즌5 신규 여캐 아델 생성 (하이퍼 버닝 MAX + 아이템 버닝 PLUS 적용)", tag: "12/17" },
+          { id: "p1_2", text: "뷰티 익스프레스로 설아델루 → 챌섭 신규 여캐 아델 외형 무료 이전", tag: "1/20 마감" },
+          { id: "p1_3", text: "쇼케이스 기념 선물 수령 (솔 에르다 / 조각 선택권 3개 등)", tag: "12/30 마감" },
+          { id: "p1_4", text: "보조무기·엠블렘 과투자 금지 유지 (도전자 장비 + 이벤트 링 + 심볼 + HEXA 집중)", tag: "원칙 준수" },
+          { id: "p1_5", text: "Lv.260 달성 및 6차 전직 완료 (자유 전직 필수 선행 조건)", tag: "필수" },
+          { id: "p1_6", text: "에메랄드(30,000점) 달성 → 챌린저스 직업 변경 세트 확보", tag: "핵심 목표" },
+          { id: "p1_7", text: "[분기] 루트 A: 제네시스 패스(×3)로 1/20 전 완제품 해방 / 루트 B: 해방 미진행 유지", tag: "해방 분기" }
+        ]
+      },
+      {
+        id: "p2",
+        title: "Phase 2 · 전 직업 자유 전직 & 본캐 전환 (2027-01-21 ~ 03-17)",
+        items: [
+          { id: "p2_1", text: "직업 체험 시스템으로 최종 본캐 확정 (여캐 선택 가능 직업, 남캐 고정 미하일 제외)", tag: "외형 유지" },
+          { id: "p2_2", text: "해방 상태 최종 확인 (루트 A: 완제품 보유 / 루트 B: 해방 미진행)", tag: "리스크 차단" },
+          { id: "p2_3", text: "챌린저스 직업 변경 세트로 자유 전직 실행 + 체인지 스크롤 변환", tag: "1/21 오픈" },
+          { id: "p2_4", text: "전직 후 외형(설아/랑드/뽀송) 정상 유지 및 신규 6차·어셈블 스킬 정비", tag: "검증" }
+        ]
+      },
+      {
+        id: "p3",
+        title: "Phase 3 · 본캐 본격 스펙업 & 리프 준비",
+        items: [
+          { id: "p3_1", text: "교가화 보조무기 완제품 구매 및 엠블렘 레전드리 본격 투자", tag: "본캐 투자" },
+          { id: "p3_2", text: "(루트 B) 최종 본캐로 제네시스 해방 퀘스트 본격 시작", tag: "해방" },
+          { id: "p3_3", text: "시즌 보스 힐데(N270/H280/E285) 및 주간 보스 루틴 안정화", tag: "보스" },
+          { id: "p3_4", text: "챌섭 종료 전 본섭 엘리시움 리프 체크", tag: "마무리" }
+        ]
+      }
+    ];
+
+    const PATCH_VERIFY_ITEMS = [
+      { id: "pv_1", text: "뷰티 익스프레스 이전 시 믹스염색(설아 검/노 10%) · 믹스렌즈(랑드 검/보 50%) · 뽀송 피부 100% 이전 여부" },
+      { id: "pv_2", text: "에메랄드(30,000점) 보상 '챌린저스 직업 변경 세트' 구성품 (제네시스 체인지 스크롤 포함 여부)" },
+      { id: "pv_3", text: "제네시스 패스(×3) 가격·적용 보스 범위 및 12/17~1/20(5주) 내 완제품 해방 가능 여부" },
+      { id: "pv_4", text: "아스트라 포함 보조무기 교가화 세부 조건 (카르마 가위 횟수, 교환 가능 시점, 잠재 유지)" },
+      { id: "pv_5", text: "챌린저스 시즌5 에메랄드 30,000점 티어 점수표 (레벨/보스/출석 배점)" },
+      { id: "pv_6", text: "시즌 보스 힐데(N270/H280/E285) 보상 및 챌린저스 점수 반영 여부" }
+    ];
+
+    const BOSS_LIST = [
+      { id: "lotus_h", name: "하드 스우", traces: 50, defaultOn: true },
+      { id: "damien_h", name: "하드 데미안", traces: 50, defaultOn: true },
+      { id: "lucid_h", name: "하드 루시드", traces: 65, defaultOn: true },
+      { id: "will_h", name: "하드 윌", traces: 65, defaultOn: true },
+      { id: "gloom_c", name: "카오스 더스크", traces: 65, defaultOn: true },
+      { id: "vhilla_h", name: "하드 진 힐라", traces: 90, defaultOn: true },
+      { id: "darknell_h", name: "하드 듄켈", traces: 75, defaultOn: true },
+      { id: "bm_h", name: "하드 검은 마법사 (월간÷4 환산)", traces: 150, defaultOn: true }
+    ];
+
+    const WEEKLY_TODOS = [
+      { id: "w_1", text: "주간 보스 결정석 판매 (최대 12개/캐릭)", tag: "목요일 리셋" },
+      { id: "w_2", text: "몬스터파크 익스트림 (주간)", tag: "경험치" },
+      { id: "w_3", text: "에픽 던전 (하이마운틴 / 앵글러 컴퍼니)", tag: "솔 에르다" },
+      { id: "w_4", text: "아즈모스 협곡", tag: "주간" },
+      { id: "w_5", text: "길드 지하 수로 & 플래그 레이스", tag: "길드" },
+      { id: "w_6", text: "챌린저스 월드 주간 미션 / 서플라이 코인 수급", tag: "챌섭 점수" },
+      { id: "w_7", text: "아케인리버 주간 퀘스트 (에르다 스펙트럼 등) & 심볼 일퀘", tag: "심볼" },
+      { id: "w_8", text: "시즌 보스 힐데 (N270/H280/E285) 주간 클리어", tag: "시즌 보스" }
+    ];
+
+    const defaultState = () => ({
+      theme: "dark",
+      activeTab: "plan",
+      activeCharTab: "설아델루",
+      route: "B",
+      checks: {},
+      patchChecks: {},
+      weeklyChecks: {},
+      genPass: true,
+      needTraces: 6500,
+      availWeeks: 5,
+      bossSel: Object.fromEntries(BOSS_LIST.map(b => [b.id, { on: b.defaultOn, party: 1 }])),
+      cfg: {
+        mainNick: "설아델루",
+        gender: "여",
+        challNick: "",
+        candidates: "렌 / 아크메이지(불,독) / 비숍",
+        goal: "에메랄드 30,000점 (직변 세트) / Lv.285 버닝 BEYOND MAX",
+        budget: "",
+        memo: ""
+      }
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        return {
+          ...def,
+          ...parsed,
+          cfg: { ...def.cfg, ...(parsed.cfg || {}) },
+          bossSel: { ...def.bossSel, ...(parsed.bossSel || {}) }
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function loadRoster() {
+      try {
+        const cached = localStorage.getItem(ROSTER_CACHE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && Array.isArray(parsed.characters) && parsed.characters.length > 0) {
+            if (!INITIAL_ROSTER_DATA.synced_at || parsed.synced_at > INITIAL_ROSTER_DATA.synced_at) {
+              return parsed;
+            }
+          }
+        }
+      } catch {}
+      return INITIAL_ROSTER_DATA;
+    }
+
+    let rosterData = loadRoster();
+
+    // Helpers
+    function fmtNum(n) {
+      const v = Number(n || 0);
+      return isNaN(v) ? "0" : v.toLocaleString("ko-KR");
+    }
+    function fmtKoreanCP(n) {
+      const v = Math.floor(Number(n || 0));
+      if (v >= 100000000) {
+        const eok = Math.floor(v / 100000000);
+        const man = Math.floor((v % 100000000) / 10000);
+        return `${eok}억 ${man.toLocaleString("ko-KR")}만`;
+      }
+      if (v >= 10000) {
+        return `${Math.floor(v / 10000).toLocaleString("ko-KR")}만`;
+      }
+      return fmtNum(v);
+    }
+    function calcDday(dateStr) {
+      const now = new Date();
+      const kstNow = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+      const today = new Date(kstNow.getFullYear(), kstNow.getMonth(), kstNow.getDate());
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const target = new Date(y, m - 1, d);
+      const diff = Math.round((target - today) / 86400000);
+      if (diff === 0) return { text: "D-DAY", cls: "t-danger", diff };
+      if (diff > 0) return { text: `D-${diff}`, cls: diff <= 3 ? "t-danger" : diff <= 14 ? "t-warn" : "t-accent", diff };
+      return { text: `D+${Math.abs(diff)}`, cls: "t-muted", diff };
+    }
+    function gradeShort(g) {
+      if (g === "레전드리") return '<span class="g-l">[L]</span>';
+      if (g === "유니크") return '<span class="g-u">[U]</span>';
+      if (g === "에픽") return '<span class="g-e">[E]</span>';
+      if (g === "레어") return '<span class="g-r">[R]</span>';
+      return '<span class="t-muted">[-]</span>';
+    }
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    // Theme
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("btnThemeToggle").textContent = state.theme === "dark" ? "라이트 모드" : "다크 모드";
+    }
+    document.getElementById("btnThemeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    // Main Tabs
+    function activateTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+    }
+    document.getElementById("mainNav").addEventListener("click", e => {
+      const btn = e.target.closest(".nav-tab");
+      if (btn) activateTab(btn.dataset.tab);
+    });
+
+    // Route Selector
+    function renderRoute() {
+      document.querySelectorAll(".route-box").forEach(box => {
+        const isSel = box.dataset.route === state.route;
+        box.classList.toggle("selected", isSel);
+      });
+      document.getElementById("routeTagA").textContent = state.route === "A" ? "선택됨" : "";
+      document.getElementById("routeTagB").textContent = state.route === "B" ? "선택됨" : "";
+
+      const callout = document.getElementById("routeCallout");
+      if (state.route === "A") {
+        callout.className = "callout warn";
+        callout.innerHTML = `<strong>현재 선택: 루트 A (선 해방 완제품 → 1/21 직변)</strong> — 12/17 패치노트에서 제네시스 패스(×3)로 5주 내 완제품 해방 가능 여부 및 체인지 스크롤 지원 여부를 반드시 확인하세요. 1/20까지 해방 미완료 시 직변을 미루거나 루트 B로 전환해야 합니다.`;
+      } else {
+        callout.className = "callout ok";
+        callout.innerHTML = `<strong>현재 선택: 루트 B (해방 미진행 → 1/21 직변 → 후 해방)</strong> — 해방 진행도 초기화 리스크가 0%입니다. 12/17~1/20은 260+6차 완료와 에메랄드 30,000점(직변 세트) 확보에만 집중하고, 1/21 본캐 직변 직후 해방을 시작하세요.`;
+      }
+
+      const railEl = document.getElementById("railRouteSummary");
+      railEl.innerHTML = state.route === "A"
+        ? `<div class="t-warn" style="margin-bottom:3px;">루트 A · 선 해방 후 직변</div><div class="t-dim">제네시스 패스(×3)로 1/20 전 완제품 목표 → 1/21 직변+스크롤 변환</div>`
+        : `<div class="t-ok" style="margin-bottom:3px;">루트 B · 선 직변 후 해방</div><div class="t-dim">해방 미진행 유지 → 1/21 본캐 직변 → 직변 후 제네시스 해방 시작</div>`;
+    }
+
+    document.getElementById("routeSelector").addEventListener("click", e => {
+      const box = e.target.closest(".route-box");
+      if (!box) return;
+      state.route = box.dataset.route;
+      saveState();
+      renderRoute();
+    });
+    document.getElementById("railToggleRoute").addEventListener("click", () => {
+      state.route = state.route === "A" ? "B" : "A";
+      saveState();
+      renderRoute();
+    });
+
+    // Phase Checklists
+    function renderPhases() {
+      const container = document.getElementById("phaseChecklists");
+      let total = 0, done = 0;
+      const breakdown = [];
+      container.innerHTML = PHASE_DATA.map(phase => {
+        let pDone = 0;
+        phase.items.forEach(it => { total++; if (state.checks[it.id]) { done++; pDone++; } });
+        const pct = Math.round((pDone / phase.items.length) * 100);
+        breakdown.push(`${phase.title.split("·")[0].trim()}: ${pDone}/${phase.items.length}`);
+        return `
+          <div class="panel" style="margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 10px; background:var(--bg-sub); border-bottom:1px solid var(--border);">
+              <strong style="font-size:12.5px;">${esc(phase.title)}</strong>
+              <span class="num t-dim" style="font-size:11.5px;">${pDone}/${phase.items.length} (${pct}%)</span>
+            </div>
+            <div class="bar-wrap"><div class="bar-fill ${pct===100?'ok':''}" style="width:${pct}%"></div></div>
+            <div>
+              ${phase.items.map(it => {
+                const isDone = !!state.checks[it.id];
+                return `
+                  <label class="check-row ${isDone ? 'done' : ''}">
+                    <input type="checkbox" data-check="${it.id}" ${isDone ? 'checked' : ''} />
+                    <span class="check-text">${esc(it.text)}</span>
+                    <span class="check-meta">${esc(it.tag)}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const allPct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("phaseSummaryText").textContent = `${done} / ${total} 완료 (${allPct}%)`;
+      document.getElementById("railProgressPct").textContent = `${allPct}%`;
+      document.getElementById("railProgressBar").style.width = `${allPct}%`;
+      document.getElementById("railPhaseBreakdown").textContent = breakdown.join(" · ");
+    }
+
+    document.getElementById("phaseChecklists").addEventListener("change", e => {
+      const id = e.target.dataset.check;
+      if (!id) return;
+      state.checks[id] = e.target.checked;
+      saveState();
+      renderPhases();
+    });
+
+    // Patch Verify List
+    function renderPatchVerify() {
+      const el = document.getElementById("patchVerifyList");
+      el.innerHTML = PATCH_VERIFY_ITEMS.map(it => {
+        const isDone = !!state.patchChecks[it.id];
+        return `
+          <label class="check-row ${isDone ? 'done' : ''}">
+            <input type="checkbox" data-pv="${it.id}" ${isDone ? 'checked' : ''} />
+            <span class="check-text">${esc(it.text)}</span>
+            <span class="check-meta ${isDone ? 't-ok' : 't-warn'}">${isDone ? '검증완료' : '12/17 확인'}</span>
+          </label>
+        `;
+      }).join("");
+    }
+    document.getElementById("patchVerifyList").addEventListener("change", e => {
+      const id = e.target.dataset.pv;
+      if (!id) return;
+      state.patchChecks[id] = e.target.checked;
+      saveState();
+      renderPatchVerify();
+    });
+
+    // Equipment Diagnostics Engine
+    const NON_STARFORCE_SLOTS = new Set(["보조무기", "엠블렘", "뱃지", "훈장", "포켓 아이템", "안드로이드", "기계 심장"]);
+    const NON_POTENTIAL_SLOTS = new Set(["뱃지", "훈장", "포켓 아이템", "안드로이드"]);
+
+    function diagnoseItem(item, charCP) {
+      const issues = [];
+      let score = 0;
+      const slot = item.slot || "";
+      const name = item.name || "";
+      const sf = Number(item.starforce || 0);
+      const pGrade = item.potential_grade || "";
+      const aGrade = item.additional_grade || "";
+      const isEventRing = /테네브리스|어웨이크|글로리온|딥다크|어드벤처|카오스 링|이터널 플레임|시드|리스트레인트|컨티뉴어스|웨폰퍼프/.test(name);
+      const isSpecialRing = Number(item.special_ring_level || 0) > 0;
+      const targetSf = charCP >= 50000000 ? 18 : 17;
+
+      if (isSpecialRing) {
+        if (item.special_ring_level < 4) {
+          issues.push(`시드링 Lv.${item.special_ring_level}`);
+          score += 20;
+        }
+        return { score, summary: issues.length ? issues.join(", ") : "양호", level: issues.length ? "warn" : "ok" };
+      }
+
+      if (!NON_STARFORCE_SLOTS.has(slot) && !isEventRing && !name.includes("칠흑") && slot !== "반지4") {
+        if (sf < 12) { issues.push(`스타포스 ${sf}성 (매우 낮음)`); score += 55; }
+        else if (sf < targetSf) { issues.push(`스타포스 ${sf}성 (<${targetSf}성)`); score += 32; }
+      } else if (!NON_STARFORCE_SLOTS.has(slot) && !isEventRing && sf < targetSf && sf > 0) {
+        issues.push(`스타포스 ${sf}성 (<${targetSf}성)`); score += 28;
+      }
+
+      if (!NON_POTENTIAL_SLOTS.has(slot)) {
+        if (!pGrade) { issues.push("잠재 미부여"); score += 50; }
+        else if (pGrade === "레어") { issues.push("잠재 레어"); score += 45; }
+        else if (pGrade === "에픽" && (slot === "무기" || slot === "보조무기" || slot === "엠블렘" || charCP >= 50000000)) {
+          issues.push("잠재 에픽 (업글 권장)"); score += 35;
+        }
+        if (slot === "무기" || slot === "보조무기" || slot === "엠블렘") {
+          if (pGrade !== "레전드리") { issues.push("무보엠 비레전"); score += 40; }
+          if (!aGrade || aGrade === "레어") { issues.push("에디 레어/없음"); score += 30; }
+        } else if (!aGrade && charCP >= 30000000) {
+          issues.push("에디 미부여"); score += 18;
+        }
+      }
+
+      if (slot === "무기" && !name.includes("제네시스") && charCP >= 60000000) {
+        issues.push("비제네시스 무기");
+        score += 25;
+      }
+
+      const level = score >= 45 ? "danger" : score >= 20 ? "warn" : "ok";
+      return { score, summary: issues.length ? issues.join(" · ") : "양호", level };
+    }
+
+    function getTopWeaknesses(charObj) {
+      const cp = Number(charObj.combat_power || 0);
+      const list = (charObj.equipment || []).map(it => {
+        const diag = diagnoseItem(it, cp);
+        return { ...it, diag };
+      }).filter(x => x.diag.score > 0);
+      list.sort((a, b) => b.diag.score - a.diag.score);
+      return list.slice(0, 5);
+    }
+
+    // Roster Rendering
+    function renderRoster() {
+      const chars = rosterData.characters || [];
+      document.getElementById("syncMeta").textContent = `동기화: ${rosterData.synced_at || "-"}`;
+
+      // Rail Roster
+      const railRoster = document.getElementById("railRosterList");
+      if (!chars.length) {
+        railRoster.innerHTML = `<div class="t-muted" style="font-size:12px;">데이터 없음 (즉시 동기화 필요)</div>`;
+      } else {
+        railRoster.innerHTML = chars.map(c => `
+          <div class="dday-row" style="cursor:pointer;" data-jump-char="${esc(c.name)}">
+            <span><strong>${esc(c.name)}</strong> <span class="t-muted">Lv.${c.level}</span></span>
+            <span class="num t-accent">${fmtKoreanCP(c.combat_power)}</span>
+          </div>
+        `).join("");
+      }
+
+      // Sub-tabs
+      const subTabs = document.getElementById("charSubTabs");
+      const tabNames = [...chars.map(c => c.name), "__COMPARE__"];
+      if (!tabNames.includes(state.activeCharTab) && chars.length) state.activeCharTab = chars[0].name;
+      subTabs.innerHTML = tabNames.map(t => {
+        const label = t === "__COMPARE__" ? "캐릭터 비교 (4인)" : t;
+        return `<button class="sub-tab ${state.activeCharTab === t ? 'active' : ''}" data-ctab="${esc(t)}">${esc(label)}</button>`;
+      }).join("");
+
+      const container = document.getElementById("rosterContent");
+      if (!chars.length) {
+        container.innerHTML = `<div class="callout warn">불러온 캐릭터 데이터가 없습니다. 상단 우측 <strong>즉시 동기화</strong> 버튼으로 4캐릭을 조회하세요.</div>`;
+        return;
+      }
+
+      if (state.activeCharTab === "__COMPARE__") {
+        container.innerHTML = `
+          <div class="sec-head">
+            <span class="sec-title">엘리시움 4캐릭 스펙 · 외형 통합 비교</span>
+            <span class="sec-sub">행 클릭 시 해당 캐릭터 상세 진단으로 이동</span>
+          </div>
+          <div class="panel">
+            <table>
+              <thead>
+                <tr>
+                  <th>닉네임</th>
+                  <th>직업</th>
+                  <th class="r">레벨</th>
+                  <th class="r">전투력</th>
+                  <th class="r">보공</th>
+                  <th class="r">방무</th>
+                  <th class="r">크뎀</th>
+                  <th class="r">ARC / AUT</th>
+                  <th class="r">HEXA 총Lv</th>
+                  <th>현재 외형 (헤어 / 성형 / 피부)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${chars.map(c => {
+                  const st = c.stats || {};
+                  const hexaSum = (c.hexa?.cores || []).reduce((a, b) => a + Number(b.level || 0), 0);
+                  const b = c.beauty || {};
+                  const beautyStr = `${b.hair?.name || "-"} / ${b.face?.name || "-"} / ${b.skin?.name || "-"}`;
+                  return `
+                    <tr style="cursor:pointer;" data-jump-char="${esc(c.name)}">
+                      <td><strong>${esc(c.name)}</strong></td>
+                      <td>${esc(c.class)}</td>
+                      <td class="r num">${c.level}</td>
+                      <td class="r num t-accent"><strong>${fmtKoreanCP(c.combat_power)}</strong></td>
+                      <td class="r num">${esc(st["보스 몬스터 데미지"] || "0")}%</td>
+                      <td class="r num">${esc(st["방어율 무시"] || "0")}%</td>
+                      <td class="r num">${esc(st["크리티컬 데미지"] || "0")}%</td>
+                      <td class="r num">${esc(st["아케인포스"] || "0")} / ${esc(st["어센틱포스"] || "0")}</td>
+                      <td class="r num">${hexaSum}</td>
+                      <td class="t-dim" style="font-size:11.5px;">${esc(beautyStr)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      const c = chars.find(x => x.name === state.activeCharTab) || chars[0];
+      const st = c.stats || {};
+      const b = c.beauty || {};
+      const hairMix = b.hair?.mix_color && Number(b.hair?.mix_rate) > 0 ? ` (${b.hair.base_color}/${b.hair.mix_color} ${b.hair.mix_rate}%)` : "";
+      const faceMix = b.face?.mix_color && Number(b.face?.mix_rate) > 0 ? ` (${b.face.base_color}/${b.face.mix_color} ${b.face.mix_rate}%)` : "";
+      const weaknesses = getTopWeaknesses(c);
+      const isBeautySource = c.name === "설아델루";
+
+      const symbols = c.symbols || [];
+      const arcSyms = symbols.filter(s => s.kind === "ARC");
+      const autSyms = symbols.filter(s => s.kind === "AUT");
+      const hexaCores = c.hexa?.cores || [];
+      const hexaStats = c.hexa?.stats || [];
+
+      container.innerHTML = `
+        <div class="char-hero">
+          <div class="char-sprite">
+            ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" />` : `<span class="t-muted">이미지 없음</span>`}
+          </div>
+          <div class="char-info">
+            <div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong style="font-size:16px;">${esc(c.name)}</strong>
+                <span class="t-dim" style="margin-left:6px;">${esc(c.world)} · ${esc(c.gender)} · ${esc(c.class)} · Lv.${c.level} (${esc(c.exp_rate)}%)</span>
+              </div>
+              <div class="num" style="font-size:15px; font-weight:700; color:var(--accent);">전투력 ${fmtKoreanCP(c.combat_power)} <span class="t-muted" style="font-size:11.5px;">(${fmtNum(c.combat_power)})</span></div>
+            </div>
+            <div class="kv-grid">
+              <div class="kv-item"><span class="kv-k">보스 데미지 / 방무</span><span class="kv-v">${esc(st["보스 몬스터 데미지"]||0)}% / ${esc(st["방어율 무시"]||0)}%</span></div>
+              <div class="kv-item"><span class="kv-k">크확 / 크뎀</span><span class="kv-v">${esc(st["크리티컬 확률"]||0)}% / ${esc(st["크리티컬 데미지"]||0)}%</span></div>
+              <div class="kv-item"><span class="kv-k">유니온 / 아티팩트</span><span class="kv-v">${fmtNum(c.union?.level)} / Lv.${c.union?.artifact_level||0}</span></div>
+              <div class="kv-item"><span class="kv-k">드롭 / 메획 / 쿨감</span><span class="kv-v">${esc(st["아이템 드롭률"]||0)}% / ${esc(st["메소 획득량"]||0)}% / -${esc(st["재사용 대기시간 감소 (초)"]||0)}초</span></div>
+              <div class="kv-item"><span class="kv-k">STR / DEX / INT / LUK</span><span class="kv-v">${fmtNum(st.STR)} / ${fmtNum(st.DEX)} / ${fmtNum(st.INT)} / ${fmtNum(st.LUK)}</span></div>
+              <div class="kv-item"><span class="kv-k">공격력 / 마력</span><span class="kv-v">${fmtNum(st["공격력"])} / ${fmtNum(st["마력"])}</span></div>
+              <div class="kv-item"><span class="kv-k">아케인 / 어센틱 포스</span><span class="kv-v">${esc(st["아케인포스"]||0)} / ${esc(st["어센틱포스"]||0)}</span></div>
+              <div class="kv-item"><span class="kv-k">스타포스 / 무릉 / 길드</span><span class="kv-v">${esc(st["스타포스"]||0)}성 / ${c.dojang_best_floor||"-"}층 / ${esc(c.guild||"-")}</span></div>
+            </div>
+          </div>
+          <div class="char-beauty">
+            <div style="font-weight:700; margin-bottom:6px; border-bottom:1px solid var(--border); padding-bottom:4px;">
+              현재 외형 (Beauty) ${isBeautySource ? '<span class="t-ok">· 12/17 이전 원본</span>' : ''}
+            </div>
+            <div style="margin-bottom:4px;"><span class="t-muted">헤어:</span> <strong>${esc(b.hair?.name || "-")}</strong><span class="t-dim">${esc(hairMix)}</span></div>
+            <div style="margin-bottom:4px;"><span class="t-muted">성형:</span> <strong>${esc(b.face?.name || "-")}</strong><span class="t-dim">${esc(faceMix)}</span></div>
+            <div><span class="t-muted">피부:</span> <strong>${esc(b.skin?.name || "-")}</strong></div>
+            ${isBeautySource ? `<div style="margin-top:8px; padding-top:6px; border-top:1px dotted var(--border); font-size:11.5px; color:var(--warn);">12/17 뷰티 익스프레스로 챌섭 신규 여캐 아델 무료 이전 대상</div>` : ''}
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <span class="sec-title">자동 장비 진단 · 약점 TOP 5</span>
+            <span class="sec-sub">스타포스·잠재·에디잠재·시드링 기준 자동 스코어링</span>
+          </div>
+          <div class="panel">
+            ${weaknesses.length ? `
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:48px" class="c">순위</th>
+                    <th style="width:110px">부위</th>
+                    <th>장착 아이템</th>
+                    <th>진단 사유</th>
+                    <th style="width:180px">권장 조치</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${weaknesses.map((w, idx) => `
+                    <tr>
+                      <td class="c num"><strong>#${idx + 1}</strong></td>
+                      <td>${esc(w.slot)}</td>
+                      <td><strong>${esc(w.name)}</strong> ${w.starforce ? `<span class="num t-dim">(${w.starforce}★)</span>` : ""}</td>
+                      <td class="${w.diag.level === 'danger' ? 't-danger' : 't-warn'}">${esc(w.diag.summary)}</td>
+                      <td class="t-dim">${(w.slot === "보조무기" || w.slot === "엠블렘") && isBeautySource ? "챌섭 이전 후 직변 뒤 투자" : w.starforce < 17 && !NON_STARFORCE_SLOTS.has(w.slot) ? "샤타포스 17~18성 우선" : "잠재/에디 등급 업그레이드"}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            ` : `<div class="panel-pad t-ok">주요 약점 부위가 발견되지 않았습니다.</div>`}
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="section" style="margin-bottom:0;">
+            <div class="sec-head">
+              <span class="sec-title">HEXA 코어 진행률 (Lv / 30)</span>
+              <span class="sec-sub num">총 ${hexaCores.reduce((a,b)=>a+b.level,0)} / ${hexaCores.length * 30}</span>
+            </div>
+            <div class="panel">
+              ${hexaCores.length ? `
+                <table>
+                  <thead>
+                    <tr>
+                      <th>코어명</th>
+                      <th style="width:76px">구분</th>
+                      <th style="width:110px">진행률</th>
+                      <th class="r" style="width:52px">Lv</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${hexaCores.map(hc => {
+                      const pct = Math.min(100, Math.round((hc.level / 30) * 100));
+                      return `
+                        <tr>
+                          <td>${esc(hc.name)}</td>
+                          <td class="t-dim" style="font-size:11.5px;">${esc(hc.type.replace(" 코어",""))}</td>
+                          <td style="vertical-align:middle;"><div class="bar-wrap"><div class="bar-fill ${pct===100?'ok':''}" style="width:${pct}%"></div></div></td>
+                          <td class="r num">${hc.level}/30</td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              ` : `<div class="panel-pad t-muted">6차 HEXA 코어 정보 없음</div>`}
+              ${hexaStats.length ? `
+                <div style="padding:8px 10px; border-top:1px solid var(--border); background:var(--bg-sub); font-size:11.5px;">
+                  <strong>HEXA 스탯:</strong>
+                  ${hexaStats.map((hs, i) => `<span style="margin-left:8px;" class="num">[${i+1}] ${esc(hs.main)} Lv.${hs.main_lv} / ${esc(hs.sub1)} Lv.${hs.sub1_lv} / ${esc(hs.sub2)} Lv.${hs.sub2_lv}</span>`).join("")}
+                </div>
+              ` : ""}
+            </div>
+          </div>
+
+          <div class="section" style="margin-bottom:0;">
+            <div class="sec-head">
+              <span class="sec-title">심볼 진행률 (ARC Lv/20 · AUT Lv/11)</span>
+              <span class="sec-sub num">ARC ${arcSyms.reduce((a,b)=>a+b.force,0)} · AUT ${autSyms.reduce((a,b)=>a+b.force,0)}</span>
+            </div>
+            <div class="panel">
+              ${symbols.length ? `
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:46px">구분</th>
+                      <th>심볼명</th>
+                      <th style="width:110px">진행률</th>
+                      <th class="r" style="width:56px">Lv</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${symbols.map(sy => {
+                      const pct = Math.min(100, Math.round((sy.level / sy.max_level) * 100));
+                      const shortName = sy.name.replace(/^아케인심볼\s*:\s*/, "").replace(/^어센틱심볼\s*:\s*/, "");
+                      return `
+                        <tr>
+                          <td class="num ${sy.kind === 'AUT' ? 't-accent' : 't-dim'}">${sy.kind}</td>
+                          <td>${esc(shortName)}</td>
+                          <td style="vertical-align:middle;"><div class="bar-wrap"><div class="bar-fill ${pct===100?'ok':''}" style="width:${pct}%"></div></div></td>
+                          <td class="r num">${sy.level}/${sy.max_level}</td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              ` : `<div class="panel-pad t-muted">심볼 정보 없음</div>`}
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <span class="sec-title">장착 장비 전체 목록 &amp; 자동 진단 (${(c.equipment||[]).length}부위)</span>
+            <span class="sec-sub">[L] 레전드리 · [U] 유니크 · [E] 에픽 · [R] 레어</span>
+          </div>
+          <div class="panel">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:92px">부위</th>
+                  <th>아이템명</th>
+                  <th class="c" style="width:50px">스타</th>
+                  <th>잠재능력</th>
+                  <th>에디셔널</th>
+                  <th style="width:160px">진단</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(c.equipment || []).map(it => {
+                  const diag = diagnoseItem(it, c.combat_power);
+                  const diagCls = diag.level === "danger" ? "t-danger" : diag.level === "warn" ? "t-warn" : "t-ok";
+                  const pStr = it.potential?.length ? `${gradeShort(it.potential_grade)} ${esc(it.potential.join(" / "))}` : `<span class="t-muted">-</span>`;
+                  const aStr = it.additional?.length ? `${gradeShort(it.additional_grade)} ${esc(it.additional.join(" / "))}` : `<span class="t-muted">-</span>`;
+                  return `
+                    <tr>
+                      <td class="t-dim">${esc(it.slot)}</td>
+                      <td>
+                        <strong>${esc(it.name)}</strong>
+                        ${it.soul_name ? `<div style="font-size:11px; color:var(--text-muted);">${esc(it.soul_name)} (${esc(it.soul_option)})</div>` : ""}
+                      </td>
+                      <td class="c num">${it.starforce ? it.starforce + "★" : "-"}</td>
+                      <td style="font-size:11.5px;">${pStr}</td>
+                      <td style="font-size:11.5px;">${aStr}</td>
+                      <td class="${diagCls}" style="font-size:11.5px;">${esc(diag.summary)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById("charSubTabs").addEventListener("click", e => {
+      const btn = e.target.closest(".sub-tab");
+      if (!btn) return;
+      state.activeCharTab = btn.dataset.ctab;
+      saveState();
+      renderRoster();
+    });
+    document.body.addEventListener("click", e => {
+      const jump = e.target.closest("[data-jump-char]");
+      if (!jump) return;
+      state.activeCharTab = jump.dataset.jumpChar;
+      activateTab("roster");
+      renderRoster();
+    });
+
+    // Boss & Liberation Simulator
+    function renderBossSim() {
+      const chkGenPass = document.getElementById("chkGenPass");
+      const inpNeed = document.getElementById("inpNeedTraces");
+      const inpWeeks = document.getElementById("inpAvailWeeks");
+      chkGenPass.checked = !!state.genPass;
+      inpNeed.value = state.needTraces;
+      inpWeeks.value = state.availWeeks;
+
+      const mult = state.genPass ? 3 : 1;
+      let weeklyTraces = 0;
+
+      const tbody = document.getElementById("bossTableBody");
+      tbody.innerHTML = BOSS_LIST.map(b => {
+        const sel = state.bossSel[b.id] || { on: b.defaultOn, party: 1 };
+        const gained = sel.on ? Math.floor((b.traces / sel.party) * mult) : 0;
+        weeklyTraces += gained;
+        return `
+          <tr>
+            <td class="c"><input type="checkbox" data-boss-on="${b.id}" ${sel.on ? "checked" : ""} /></td>
+            <td>${esc(b.name)}</td>
+            <td class="r num">${b.traces}</td>
+            <td class="c">
+              <select data-boss-party="${b.id}" style="padding:2px 4px; width:56px;">
+                ${[1,2,3,4,5,6].map(p => `<option value="${p}" ${sel.party===p?'selected':''}>${p}인</option>`).join("")}
+              </select>
+            </td>
+            <td class="r num ${gained > 0 ? 't-accent' : 't-muted'}">${gained}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const need = Math.max(1, Number(state.needTraces) || 6500);
+      const avail = Math.max(1, Number(state.availWeeks) || 5);
+      const reqWeeks = weeklyTraces > 0 ? Math.ceil(need / weeklyTraces) : Infinity;
+      const canFinish = reqWeeks <= avail;
+
+      const resBox = document.getElementById("libSimResult");
+      if (weeklyTraces === 0) {
+        resBox.className = "callout warn";
+        resBox.innerHTML = `주간 보스를 1개 이상 선택하세요.`;
+      } else {
+        resBox.className = canFinish ? "callout ok" : "callout danger";
+        resBox.innerHTML = `
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span>주간 획득 흔적: <strong class="num">${fmtNum(weeklyTraces)}</strong> ${state.genPass ? '(패스 ×3 적용)' : '(기본 ×1)'}</span>
+            <span>예상 소요: <strong class="num">${reqWeeks}주</strong> (1/21 전 가용 ${avail}주)</span>
+          </div>
+          <div style="margin-top:4px;">
+            판정: <strong>${canFinish ? "1/21 전 완제품 해방 가능 → 루트 A 검토 가능" : "1/21 전 완제품 해방 불가/부족 → 루트 B (선 직변 후 해방) 권장"}</strong>
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("chkGenPass").addEventListener("change", e => { state.genPass = e.target.checked; saveState(); renderBossSim(); });
+    document.getElementById("inpNeedTraces").addEventListener("input", e => { state.needTraces = Number(e.target.value) || 6500; saveState(); renderBossSim(); });
+    document.getElementById("inpAvailWeeks").addEventListener("input", e => { state.availWeeks = Number(e.target.value) || 5; saveState(); renderBossSim(); });
+    document.getElementById("bossTableBody").addEventListener("change", e => {
+      if (e.target.dataset.bossOn) {
+        const id = e.target.dataset.bossOn;
+        state.bossSel[id] = { ...(state.bossSel[id] || { party: 1 }), on: e.target.checked };
+        saveState(); renderBossSim();
+      }
+      if (e.target.dataset.bossParty) {
+        const id = e.target.dataset.bossParty;
+        state.bossSel[id] = { ...(state.bossSel[id] || { on: true }), party: Number(e.target.value) || 1 };
+        saveState(); renderBossSim();
+      }
+    });
+
+    // Weekly Todo List
+    function renderWeeklyTodos() {
+      const el = document.getElementById("weeklyTodoList");
+      el.innerHTML = WEEKLY_TODOS.map(it => {
+        const isDone = !!state.weeklyChecks[it.id];
+        return `
+          <label class="check-row ${isDone ? 'done' : ''}">
+            <input type="checkbox" data-wk="${it.id}" ${isDone ? 'checked' : ''} />
+            <span class="check-text">${esc(it.text)}</span>
+            <span class="check-meta">${esc(it.tag)}</span>
+          </label>
+        `;
+      }).join("");
+    }
+    document.getElementById("weeklyTodoList").addEventListener("change", e => {
+      const id = e.target.dataset.wk;
+      if (!id) return;
+      state.weeklyChecks[id] = e.target.checked;
+      saveState();
+      renderWeeklyTodos();
+    });
+    document.getElementById("btnResetWeekly").addEventListener("click", () => {
+      state.weeklyChecks = {};
+      saveState();
+      renderWeeklyTodos();
+    });
+
+    // Schedule & Rail D-Day
+    function renderSchedules() {
+      const now = new Date();
+      const kstStr = now.toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
+      document.getElementById("railToday").textContent = kstStr;
+
+      document.getElementById("railDdays").innerHTML = SCHEDULE_ITEMS.map(item => {
+        const dd = calcDday(item.date);
+        return `
+          <div class="dday-row">
+            <span>${esc(item.short)}</span>
+            <span class="dday-val ${dd.cls}">${dd.text}</span>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("showcaseScheduleBody").innerHTML = SCHEDULE_ITEMS.map(item => {
+        const dd = calcDday(item.date);
+        return `
+          <tr>
+            <td class="num"><strong>${esc(item.label)}</strong></td>
+            <td class="c num ${dd.cls}"><strong>${dd.text}</strong></td>
+            <td>${esc(item.cat)}</td>
+            <td>${esc(item.desc)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Settings & Memo
+    function bindSettings() {
+      const fields = [
+        ["cfgMainNick", "mainNick"],
+        ["cfgGender", "gender"],
+        ["cfgChallNick", "challNick"],
+        ["cfgCandidates", "candidates"],
+        ["cfgGoal", "goal"],
+        ["cfgBudget", "budget"],
+        ["cfgMemo", "memo"]
+      ];
+      fields.forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        el.value = state.cfg[key] || "";
+        el.addEventListener("input", () => {
+          state.cfg[key] = el.value;
+          saveState();
+        });
+      });
+    }
+
+    document.getElementById("btnCopySummary").addEventListener("click", async () => {
+      const chars = rosterData.characters || [];
+      const totalItems = PHASE_DATA.reduce((a, p) => a + p.items.length, 0);
+      const doneItems = Object.values(state.checks).filter(Boolean).length;
+      const lines = [
+        "[메이플스토리 2026 겨울 챌섭 시즌5 플래너 요약]",
+        `- 선택 루트: 루트 ${state.route} (${state.route === "A" ? "선 해방 완제품 → 1/21 직변" : "해방 미진행 → 1/21 직변 → 후 해방"})`,
+        `- 본섭 외형 원본: ${state.cfg.mainNick} (${state.cfg.gender}) → 챌섭 닉네임: ${state.cfg.challNick || "미정"}`,
+        `- 1/21 직변 후보: ${state.cfg.candidates || "미정"}`,
+        `- 목표: ${state.cfg.goal}`,
+        `- Phase 진행률: ${doneItems}/${totalItems} (${Math.round((doneItems/totalItems)*100)}%)`,
+        `- 예산: ${state.cfg.budget || "-"}`,
+        `- 4캐릭 현황 (${rosterData.synced_at}):`,
+        ...chars.map(c => `  · ${c.name}: Lv.${c.level} ${c.class} / 전투력 ${fmtKoreanCP(c.combat_power)}`),
+        state.cfg.memo ? `- 메모:\n${state.cfg.memo}` : ""
+      ].filter(Boolean).join("\n");
+      try {
+        await navigator.clipboard.writeText(lines);
+        document.getElementById("cfgFeedback").textContent = "클립보드에 요약이 복사되었습니다.";
+      } catch {
+        document.getElementById("cfgFeedback").textContent = "클립보드 복사 실패 (브라우저 권한 확인).";
+      }
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "maple_challengers_s5_backup.json";
+      a.click();
+    });
+
+    document.getElementById("btnImportJson").addEventListener("click", () => {
+      const inp = document.createElement("input");
+      inp.type = "file";
+      inp.accept = ".json";
+      inp.onchange = async () => {
+        const file = inp.files[0];
+        if (!file) return;
+        try {
+          const txt = await file.text();
+          state = { ...defaultState(), ...JSON.parse(txt) };
+          saveState();
+          initAll();
+          document.getElementById("cfgFeedback").textContent = "설정 백업을 복원했습니다.";
+        } catch {
+          document.getElementById("cfgFeedback").textContent = "JSON 형식이 올바르지 않습니다.";
+        }
+      };
+      inp.click();
+    });
+
+    document.getElementById("btnResetAll").addEventListener("click", () => {
+      if (!confirm("체크리스트와 개인 설정을 모두 초기화할까요?")) return;
+      state = defaultState();
+      saveState();
+      initAll();
+      document.getElementById("cfgFeedback").textContent = "초기화되었습니다.";
+    });
+
+    // Live Nexon Open API Sync in Browser
+    const syncModal = document.getElementById("syncModal");
+    const syncLog = document.getElementById("syncProgressLog");
+    const inpApiKey = document.getElementById("inpApiKey");
+    const chkRememberKey = document.getElementById("chkRememberKey");
+
+    document.getElementById("btnOpenSync").addEventListener("click", () => {
+      const savedKey = localStorage.getItem(API_KEY_STORE) || "";
+      inpApiKey.value = savedKey;
+      chkRememberKey.checked = !!savedKey;
+      syncLog.textContent = "API 키를 입력하고 '4캐릭 조회 시작'을 누르세요.";
+      syncModal.classList.add("open");
+    });
+    const closeSync = () => syncModal.classList.remove("open");
+    document.getElementById("btnCloseSync").addEventListener("click", closeSync);
+    document.getElementById("btnCancelSync").addEventListener("click", closeSync);
+
+    async function nxGet(path, params, apiKey) {
+      const qs = new URLSearchParams(params).toString();
+      const resp = await fetch(`https://open.api.nexon.com/maplestory/v1${path}?${qs}`, {
+        headers: { "x-nxopen-api-key": apiKey }
+      });
+      if (!resp.ok) {
+        if (resp.status === 400 || resp.status === 404) return null;
+        throw new Error(`HTTP ${resp.status} (${path})`);
+      }
+      return resp.json();
+    }
+
+    function appendLog(msg) {
+      syncLog.textContent += (syncLog.textContent ? "\n" : "") + msg;
+      syncLog.scrollTop = syncLog.scrollHeight;
+    }
+
+    document.getElementById("btnRunSync").addEventListener("click", async () => {
+      const apiKey = inpApiKey.value.trim();
+      if (!apiKey) { syncLog.textContent = "API 키를 입력하세요."; return; }
+      if (chkRememberKey.checked) localStorage.setItem(API_KEY_STORE, apiKey);
+      else localStorage.removeItem(API_KEY_STORE);
+
+      const btn = document.getElementById("btnRunSync");
+      btn.disabled = true;
+      syncLog.textContent = "";
+      appendLog("4캐릭 실시간 동기화 시작...");
+
+      try {
+        const fetched = [];
+        for (const name of TARGET_CHARS) {
+          appendLog(`[${name}] OCID 조회 중...`);
+          const idRes = await nxGet("/id", { character_name: name }, apiKey);
+          if (!idRes?.ocid) { appendLog(`  -> 실패`); continue; }
+          const ocid = idRes.ocid;
+          const [basic, statRes, eqRes, beautyRes, symRes, hexaRes, hexaStatRes, unionRes, dojangRes] = await Promise.all([
+            nxGet("/character/basic", { ocid }, apiKey),
+            nxGet("/character/stat", { ocid }, apiKey),
+            nxGet("/character/item-equipment", { ocid }, apiKey),
+            nxGet("/character/beauty-equipment", { ocid }, apiKey),
+            nxGet("/character/symbol-equipment", { ocid }, apiKey),
+            nxGet("/character/hexamatrix", { ocid }, apiKey),
+            nxGet("/character/hexamatrix-stat", { ocid }, apiKey),
+            nxGet("/user/union", { ocid }, apiKey),
+            nxGet("/character/dojang", { ocid }, apiKey)
+          ]);
+          const statMap = {};
+          (statRes?.final_stat || []).forEach(s => { statMap[s.stat_name] = String(s.stat_value); });
+          const cp = Math.floor(Number(statMap["전투력"] || 0));
+          const hair = beautyRes?.character_hair || {};
+          const face = beautyRes?.character_face || {};
+          const skin = beautyRes?.character_skin || {};
+
+          const hexaStats = [];
+          ["character_hexa_stat_core", "character_hexa_stat_core_2", "character_hexa_stat_core_3"].forEach(k => {
+            (hexaStatRes?.[k] || []).forEach(st => {
+              if (st.main_stat_name) {
+                hexaStats.push({
+                  slot: st.slot_id || k,
+                  main: st.main_stat_name, main_lv: Number(st.main_stat_level || 0),
+                  sub1: st.sub_stat_name_1, sub1_lv: Number(st.sub_stat_level_1 || 0),
+                  sub2: st.sub_stat_name_2, sub2_lv: Number(st.sub_stat_level_2 || 0),
+                  grade: Number(st.stat_grade || 0)
+                });
+              }
+            });
+          });
+
+          fetched.push({
+            name: basic?.character_name || name,
+            ocid,
+            world: basic?.world_name || "",
+            gender: basic?.character_gender || "",
+            class: basic?.character_class || "",
+            level: Number(basic?.character_level || 0),
+            exp_rate: basic?.character_exp_rate || "0",
+            guild: basic?.character_guild_name || "",
+            image: basic?.character_image || "",
+            combat_power: cp,
+            stats: statMap,
+            beauty: {
+              hair: { name: hair.hair_name || "", base_color: hair.base_color || "", mix_color: hair.mix_color || "", mix_rate: hair.mix_rate || "" },
+              face: { name: face.face_name || "", base_color: face.base_color || "", mix_color: face.mix_color || "", mix_rate: face.mix_rate || "" },
+              skin: { name: skin.skin_name || beautyRes?.character_skin_name || "", color_style: skin.color_style || "" }
+            },
+            equipment: (eqRes?.item_equipment || []).map(it => ({
+              part: it.item_equipment_part || "",
+              slot: it.item_equipment_slot || "",
+              name: it.item_name || "",
+              starforce: Number(it.starforce || 0),
+              potential_grade: it.potential_option_grade || "",
+              potential: [it.potential_option_1, it.potential_option_2, it.potential_option_3].filter(Boolean),
+              additional_grade: it.additional_potential_option_grade || "",
+              additional: [it.additional_potential_option_1, it.additional_potential_option_2, it.additional_potential_option_3].filter(Boolean),
+              soul_name: it.soul_name || "",
+              soul_option: it.soul_option || "",
+              special_ring_level: Number(it.special_ring_level || 0)
+            })),
+            symbols: (symRes?.symbol || []).map(s => {
+              const kind = (s.symbol_name || "").includes("어센틱") ? "AUT" : "ARC";
+              return { name: s.symbol_name || "", kind, level: Number(s.symbol_level || 0), max_level: kind === "AUT" ? 11 : 20, force: Number(s.symbol_force || 0) };
+            }),
+            hexa: {
+              cores: (hexaRes?.character_hexa_core_equipment || []).map(hc => ({ name: hc.hexa_core_name || "", level: Number(hc.hexa_core_level || 0), type: hc.hexa_core_type || "" })),
+              stats: hexaStats
+            },
+            union: {
+              level: Number(unionRes?.union_level || 0),
+              grade: unionRes?.union_grade || "",
+              artifact_level: Number(unionRes?.union_artifact_level || 0)
+            },
+            dojang_best_floor: Number(dojangRes?.dojang_best_floor || 0)
+          });
+          appendLog(`  -> 완료: Lv.${basic?.character_level || 0} ${basic?.character_class || ""} / 전투력 ${fmtKoreanCP(cp)}`);
+        }
+
+        const now = new Date();
+        const kst = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+        const pad = n => String(n).padStart(2, "0");
+        const syncedAt = `${kst.getFullYear()}-${pad(kst.getMonth()+1)}-${pad(kst.getDate())} ${pad(kst.getHours())}:${pad(kst.getMinutes())} KST`;
+        rosterData = { synced_at: syncedAt, source: "Browser Live Sync", characters: fetched };
+        localStorage.setItem(ROSTER_CACHE_KEY, JSON.stringify(rosterData));
+        renderRoster();
+        appendLog("전체 동기화 완료!");
+      } catch (err) {
+        appendLog("오류 발생: " + (err.message || err));
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function initAll() {
+      applyTheme();
+      activateTab(state.activeTab);
+      renderRoute();
+      renderPhases();
+      renderPatchVerify();
+      renderRoster();
+      renderBossSim();
+      renderWeeklyTodos();
+      renderSchedules();
+      bindSettings();
+    }
+
+    initAll();
+  </script>
+</body>
+</html>
