@@ -3,58 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>메이플스토리 2026 겨울 챌린저스 시즌5 플래너 · 캐릭터 관리</title>
+  <title>메이플스토리 2026 겨울 챌린저스 시즌5 플래너</title>
   <style>
     :root {
-      --bg: #111317;
-      --bg-panel: #171a20;
-      --bg-sub: #1d2129;
-      --bg-hover: #232833;
-      --border: #2b313e;
-      --border-strong: #3d4657;
-      --text: #e6e9ef;
+      --bg: #14161a;
+      --surface: #1b1e24;
+      --surface-2: #21252d;
+      --hover: #252a34;
+      --border: #2a2f3a;
+      --border-strong: #3a4150;
+      --text: #e2e5ec;
       --text-dim: #9aa3b2;
-      --text-muted: #6c7585;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.14);
-      --ok: #22c55e;
-      --ok-soft: rgba(34, 197, 94, 0.12);
-      --warn: #eab308;
-      --warn-soft: rgba(234, 179, 8, 0.12);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.12);
-      --grade-l: #22c55e;
-      --grade-u: #eab308;
-      --grade-e: #a855f7;
+      --text-muted: #6e7787;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.11);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.09);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.10);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.10);
+      --grade-l: #4ade80;
+      --grade-u: #fbbf24;
+      --grade-e: #c084fc;
       --grade-r: #38bdf8;
-      --bar-bg: #252b36;
+      --bar-bg: #262b35;
       --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", "Consolas", "D2Coding", monospace;
     }
 
     html[data-theme="light"] {
-      --bg: #f4f5f7;
-      --bg-panel: #ffffff;
-      --bg-sub: #f8f9fb;
-      --bg-hover: #eef1f6;
-      --border: #d8dde6;
-      --border-strong: #b9c2d0;
-      --text: #171a20;
-      --text-dim: #4c5564;
-      --text-muted: #768091;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f9fafb;
+      --hover: #f1f4f8;
+      --border: #e3e7ee;
+      --border-strong: #cbd2de;
+      --text: #1e232c;
+      --text-dim: #556070;
+      --text-muted: #848f9f;
       --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-soft: rgba(37, 99, 235, 0.07);
       --ok: #15803d;
-      --ok-soft: rgba(21, 128, 61, 0.08);
-      --warn: #a16207;
-      --warn-soft: rgba(161, 98, 7, 0.09);
+      --ok-soft: rgba(21, 128, 61, 0.07);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.08);
       --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.08);
+      --danger-soft: rgba(220, 38, 38, 0.07);
       --grade-l: #15803d;
       --grade-u: #b45309;
       --grade-e: #7e22ce;
       --grade-r: #0284c7;
-      --bar-bg: #e2e6ee;
+      --bar-bg: #e5e9f0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -62,33 +62,41 @@
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      font-size: 13px;
-      line-height: 1.48;
+      font-size: 14px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     button, input, select, textarea {
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: var(--text);
-      background: var(--bg-sub);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 2px;
+      border-radius: 3px;
     }
     button {
       cursor: pointer;
-      padding: 5px 10px;
-      transition: background 0.12s, border-color 0.12s;
+      padding: 7px 14px;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
     }
-    button:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    button:hover { background: var(--hover); border-color: var(--border-strong); }
     button.primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
+      color: #0f131a;
       font-weight: 600;
     }
-    button.primary:hover { filter: brightness(1.08); }
+    html[data-theme="light"] button.primary { color: #ffffff; }
+    button.primary:hover { filter: brightness(1.06); }
+    button.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-dim);
+      padding: 6px 10px;
+    }
+    button.ghost:hover { color: var(--text); background: var(--hover); }
     button.danger-btn {
       color: var(--danger);
       border-color: var(--danger);
@@ -96,8 +104,9 @@
     }
     button.danger-btn:hover { background: var(--danger-soft); }
     input[type="text"], input[type="password"], input[type="number"], select, textarea {
-      padding: 5px 8px;
+      padding: 9px 12px;
       outline: none;
+      background: var(--surface-2);
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
@@ -106,145 +115,234 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: var(--bg-panel);
+      z-index: 40;
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 18px;
-      height: 46px;
-      gap: 12px;
+      gap: 20px;
     }
     .brand {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 10px;
+      cursor: pointer;
       white-space: nowrap;
     }
     .brand-title {
       font-weight: 700;
-      font-size: 14px;
+      font-size: 15px;
       letter-spacing: -0.02em;
     }
     .brand-sub {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-muted);
       font-family: var(--font-mono);
     }
-    .topbar-right {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-link {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 17px 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--text); background: transparent; border-color: transparent; }
+    .nav-link.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 700;
+    }
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-    }
-    .sync-meta {
-      font-size: 11.5px;
-      color: var(--text-dim);
-      font-family: var(--font-mono);
+      white-space: nowrap;
     }
 
-    /* Underline Navigation Tabs */
-    .nav-bar {
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border);
-      padding: 0 18px;
+    /* Main Container — Airy & Centered */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 28px 96px;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Page Header */
+    .page-head {
       display: flex;
-      gap: 2px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+    }
+    .page-desc {
+      font-size: 13.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-dim);
+      cursor: pointer;
+      margin-bottom: 14px;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+    .back-link:hover { color: var(--accent); background: transparent; }
+
+    /* Sub-navigation (Underline) */
+    .sub-nav {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
       overflow-x: auto;
     }
-    .nav-tab {
+    .sub-btn {
       background: transparent;
       border: none;
       border-bottom: 2px solid transparent;
       border-radius: 0;
       padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 13.5px;
       color: var(--text-dim);
       white-space: nowrap;
     }
-    .nav-tab:hover { color: var(--text); background: var(--bg-hover); }
-    .nav-tab.active {
+    .sub-btn:hover { color: var(--text); background: transparent; }
+    .sub-btn.active {
       color: var(--accent);
       border-bottom-color: var(--accent);
       font-weight: 700;
-      background: transparent;
     }
 
-    /* Main Workspace Layout */
-    .layout {
-      max-width: 1680px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 310px;
-      gap: 0;
-      min-height: calc(100vh - 88px);
-    }
-    .main-col {
-      padding: 16px 20px 40px;
-      border-right: 1px solid var(--border);
-      min-width: 0;
-    }
-    .rail-col {
-      background: var(--bg-panel);
-      padding: 14px 14px 30px;
-      position: sticky;
-      top: 46px;
-      height: calc(100vh - 46px);
-      overflow-y: auto;
-    }
-
-    /* Sections & Hairline Boxes */
-    .section { margin-bottom: 20px; }
+    /* Sections & Surfaces */
+    .section { margin-bottom: 36px; }
+    .section:last-child { margin-bottom: 0; }
     .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+    .sec-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .sec-sub { font-size: 12.5px; color: var(--text-muted); }
+
+    .surface {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .pad { padding: 20px 22px; }
+
+    /* Home Hub Grid */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .hub-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 22px 24px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hub-item:hover {
+      border-color: var(--accent);
+      background: var(--hover);
+    }
+    .hub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .hub-label { font-size: 12px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.02em; }
+    .hub-arrow { font-size: 13px; color: var(--text-muted); }
+    .hub-item:hover .hub-arrow { color: var(--accent); }
+    .hub-main { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .hub-sub { font-size: 13px; color: var(--text-dim); }
+
+    /* Clickable List Rows */
+    .list-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border-strong);
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      gap: 8px;
+      gap: 18px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.13s;
     }
-    .sec-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .sec-sub { font-size: 11.5px; color: var(--text-dim); }
-    .panel {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-    }
-    .panel-pad { padding: 12px 14px; }
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; }
+    .list-row:last-child { border-bottom: none; }
+    .list-row:hover { background: var(--hover); }
 
-    /* High-density Tables */
+    /* Spacious Tables */
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 13.5px;
     }
     th, td {
       border-bottom: 1px solid var(--border);
-      padding: 6px 8px;
+      padding: 12px 14px;
       text-align: left;
-      vertical-align: top;
+      vertical-align: middle;
     }
     thead th {
-      background: var(--bg-sub);
-      color: var(--text-dim);
+      background: var(--surface-2);
+      color: var(--text-muted);
       font-weight: 600;
-      font-size: 11.5px;
+      font-size: 12px;
       border-bottom: 1px solid var(--border-strong);
       white-space: nowrap;
     }
-    tbody tr:hover { background: var(--bg-hover); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--hover); }
     td.r, th.r { text-align: right; }
     td.c, th.c { text-align: center; }
 
-    /* Semantic Text / Inline Markers (No pill badges) */
+    /* Semantic Colors */
     .t-ok { color: var(--ok); font-weight: 600; }
     .t-warn { color: var(--warn); font-weight: 600; }
     .t-danger { color: var(--danger); font-weight: 600; }
@@ -252,59 +350,66 @@
     .t-dim { color: var(--text-dim); }
     .t-muted { color: var(--text-muted); }
 
-    .callout {
+    .g-l { color: var(--grade-l); font-weight: 700; font-family: var(--font-mono); }
+    .g-u { color: var(--grade-u); font-weight: 700; font-family: var(--font-mono); }
+    .g-e { color: var(--grade-e); font-weight: 700; font-family: var(--font-mono); }
+    .g-r { color: var(--grade-r); font-weight: 700; font-family: var(--font-mono); }
+
+    /* Calm Callout */
+    .notice {
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
-      background: var(--bg-panel);
-      padding: 9px 12px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
+      background: var(--surface);
+      padding: 15px 18px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      color: var(--text-dim);
     }
-    .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
-    .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
-    .callout.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+    .notice strong { color: var(--text); }
+    .notice.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    .notice.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+    .notice.ok { border-left-color: var(--ok); background: var(--ok-soft); }
 
     /* Route Switcher */
     .route-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0;
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
+      gap: 16px;
+      margin-bottom: 20px;
     }
     .route-box {
-      padding: 11px 14px;
+      padding: 18px 20px;
       cursor: pointer;
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border);
-      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.14s, background 0.14s;
     }
-    .route-box:last-child { border-right: none; }
-    .route-box:hover { background: var(--bg-hover); }
+    .route-box:hover { background: var(--hover); }
     .route-box.selected {
+      border-color: var(--accent);
       background: var(--accent-soft);
-      box-shadow: inset 0 2px 0 0 var(--accent);
     }
-    .route-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; display: flex; justify-content: space-between; }
-    .route-desc { font-size: 12px; color: var(--text-dim); }
+    .route-title { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+    .route-desc { font-size: 13px; color: var(--text-dim); }
 
-    /* Checklist */
+    /* Spacious Checklist */
     .check-row {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      padding: 6px 10px;
+      gap: 12px;
+      padding: 12px 18px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
     }
     .check-row:last-child { border-bottom: none; }
-    .check-row:hover { background: var(--bg-hover); }
+    .check-row:hover { background: var(--hover); }
     .check-row input[type="checkbox"] {
-      margin-top: 2px;
+      margin-top: 4px;
       accent-color: var(--accent);
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .check-row.done .check-text {
       text-decoration: line-through;
@@ -312,511 +417,508 @@
     }
     .check-meta {
       margin-left: auto;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-muted);
       font-family: var(--font-mono);
       white-space: nowrap;
+      padding-left: 12px;
     }
 
-    /* Flat Progress Bar */
+    /* Progress Bar */
     .bar-wrap {
       width: 100%;
       height: 6px;
       background: var(--bar-bg);
       overflow: hidden;
     }
-    .bar-fill {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.2s;
-    }
+    .bar-fill { height: 100%; background: var(--accent); transition: width 0.2s; }
     .bar-fill.ok { background: var(--ok); }
-    .bar-fill.warn { background: var(--warn); }
 
-    /* Sub-tabs for Characters */
-    .sub-tabs {
-      display: flex;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-      gap: 0;
-      flex-wrap: wrap;
-    }
-    .sub-tab {
-      background: var(--bg-sub);
-      border: 1px solid var(--border);
-      border-bottom: none;
-      margin-right: -1px;
-      padding: 7px 14px;
-      font-size: 12.5px;
-      color: var(--text-dim);
-      border-radius: 0;
-    }
-    .sub-tab.active {
-      background: var(--bg-panel);
-      color: var(--text);
-      font-weight: 700;
-      box-shadow: inset 0 2px 0 0 var(--accent);
-    }
-
-    /* Character Header Grid */
-    .char-hero {
+    /* Character Detail Header */
+    .char-header {
       display: grid;
-      grid-template-columns: 112px minmax(0, 1fr) 260px;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: var(--bg-panel);
-      margin-bottom: 14px;
+      margin-bottom: 24px;
+      align-items: center;
     }
-    .char-sprite {
+    .char-avatar {
+      width: 120px;
+      height: 120px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      border-right: 1px solid var(--border);
-      background: var(--bg-sub);
-      padding: 6px;
-      min-height: 112px;
     }
-    .char-sprite img {
-      max-width: 96px;
-      max-height: 96px;
-      image-rendering: auto;
-    }
-    .char-info { padding: 10px 14px; border-right: 1px solid var(--border); }
-    .char-beauty { padding: 10px 12px; background: var(--bg-sub); font-size: 12px; }
-    .kv-grid {
+    .char-avatar img { max-width: 104px; max-height: 104px; }
+    .stat-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px 20px;
+      margin-top: 16px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
-      margin-top: 8px;
-      padding-top: 8px;
-      gap: 6px 12px;
     }
-    .kv-item { display: flex; flex-direction: column; }
-    .kv-k { font-size: 11px; color: var(--text-muted); }
-    .kv-v { font-size: 12.5px; font-weight: 600; font-family: var(--font-mono); }
+    .stat-k { font-size: 12px; color: var(--text-muted); }
+    .stat-v { font-size: 14px; font-weight: 600; font-family: var(--font-mono); margin-top: 2px; }
 
-    /* Grade tags */
-    .g-l { color: var(--grade-l); font-weight: 700; font-family: var(--font-mono); }
-    .g-u { color: var(--grade-u); font-weight: 700; font-family: var(--font-mono); }
-    .g-e { color: var(--grade-e); font-weight: 700; font-family: var(--font-mono); }
-    .g-r { color: var(--grade-r); font-weight: 700; font-family: var(--font-mono); }
-
-    /* Two-column dense grid */
-    .grid-2 {
+    /* Forms */
+    .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 18px;
     }
-
-    /* Right Rail Blocks */
-    .rail-block {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-    }
-    .rail-block:last-child { border-bottom: none; margin-bottom: 0; }
-    .rail-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .dday-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 4px 0;
-      border-bottom: 1px dotted var(--border);
-      font-size: 12px;
-    }
-    .dday-row:last-child { border-bottom: none; }
-    .dday-val { font-family: var(--font-mono); font-weight: 700; }
+    .form-row { margin-bottom: 16px; }
+    .form-row label { display: block; font-size: 12.5px; color: var(--text-dim); margin-bottom: 6px; font-weight: 600; }
+    .form-row input, .form-row select, .form-row textarea { width: 100%; }
 
     /* Sync Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.58);
       z-index: 100;
       align-items: center;
       justify-content: center;
+      padding: 20px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: var(--bg-panel);
+      background: var(--surface);
       border: 1px solid var(--border-strong);
-      width: 460px;
-      max-width: 94vw;
-      padding: 16px;
+      width: 480px;
+      max-width: 100%;
+      padding: 24px;
     }
-    .form-row { margin-bottom: 10px; }
-    .form-row label { display: block; font-size: 11.5px; color: var(--text-dim); margin-bottom: 4px; font-weight: 600; }
-    .form-row input, .form-row select, .form-row textarea { width: 100%; }
 
-    /* Responsive */
-    @media (max-width: 1120px) {
-      .layout { grid-template-columns: 1fr; }
-      .main-col { border-right: none; border-bottom: 1px solid var(--border); }
-      .rail-col { position: static; height: auto; }
+    /* Footer Sync Meta */
+    .footer-meta {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    @media (max-width: 780px) {
-      .route-grid, .grid-2 { grid-template-columns: 1fr; }
-      .char-hero { grid-template-columns: 1fr; }
-      .char-sprite, .char-info { border-right: none; border-bottom: 1px solid var(--border); }
-      .kv-grid { grid-template-columns: repeat(2, 1fr); }
+
+    @media (max-width: 820px) {
+      .topbar-inner { padding: 0 16px; }
+      .brand-sub { display: none; }
+      .container { padding: 24px 16px 64px; }
+      .hub-grid, .route-grid, .form-grid { grid-template-columns: 1fr; }
+      .char-header { grid-template-columns: 1fr; }
+      .stat-strip { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-title">MAPLESTORY // 챌린저스 월드 시즌5 플래너</span>
-      <span class="brand-sub">2026 WINTER SELECTION · 엘리시움</span>
-    </div>
-    <div class="topbar-right">
-      <span class="sync-meta" id="syncMeta">API 동기화 대기</span>
-      <button class="primary" id="btnOpenSync">즉시 동기화</button>
-      <button id="btnThemeToggle">라이트 모드</button>
+    <div class="topbar-inner">
+      <div class="brand" data-go="home">
+        <span class="brand-title">챌린저스 시즌5 플래너</span>
+        <span class="brand-sub">2026 WINTER</span>
+      </div>
+      <nav class="nav-links" id="mainNav">
+        <button class="nav-link active" data-go="home">홈</button>
+        <button class="nav-link" data-go="plan">실행 계획</button>
+        <button class="nav-link" data-go="spec">스펙업 · 추천</button>
+        <button class="nav-link" data-go="roster">캐릭터</button>
+        <button class="nav-link" data-go="boss">보스 · 해방</button>
+        <button class="nav-link" data-go="rules">쇼케이스 · 메모</button>
+      </nav>
+      <div class="topbar-actions">
+        <button class="primary" id="btnOpenSync">동기화</button>
+        <button id="btnThemeToggle">라이트</button>
+      </div>
     </div>
   </header>
 
-  <nav class="nav-bar" id="mainNav">
-    <button class="nav-tab active" data-tab="plan">실행 계획</button>
-    <button class="nav-tab" data-tab="spec">스펙업 순서 · 장비</button>
-    <button class="nav-tab" data-tab="roster">캐릭터 · API 연동</button>
-    <button class="nav-tab" data-tab="boss">보스 · 해방 · 숙제</button>
-    <button class="nav-tab" data-tab="rules">쇼케이스 규칙</button>
-    <button class="nav-tab" data-tab="settings">내 설정 · 메모</button>
-  </nav>
+  <main class="container">
+    <!-- PAGE 0: 홈 (클릭 진입 허브) -->
+    <section class="page active" id="page-home">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">2026 겨울 챌린저스 시즌5 요약</h1>
+          <p class="page-desc">원하는 항목이나 캐릭터를 클릭하면 해당 페이지로 바로 이동합니다.</p>
+        </div>
+        <div class="num t-muted" style="font-size:12.5px;" id="homeDateMeta"></div>
+      </div>
 
-  <div class="layout">
-    <main class="main-col">
-      <!-- TAB 1: 실행 계획 -->
-      <section class="tab-pane active" id="tab-plan">
+      <div class="hub-grid" id="homeHubGrid"></div>
+
+      <div class="section">
+        <div class="sec-head">
+          <span class="sec-title">내 캐릭터 (클릭하여 상세 · 스펙업 추천 보기)</span>
+          <button class="ghost" data-go="roster" data-sub="compare">4캐릭 비교표 →</button>
+        </div>
+        <div class="surface" id="homeRosterList"></div>
+      </div>
+
+      <div class="section">
+        <div class="sec-head">
+          <span class="sec-title">주요 마감 · 업데이트 일정</span>
+          <button class="ghost" data-go="rules">전체 규칙 보기 →</button>
+        </div>
+        <div class="surface" id="homeScheduleList"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 1: 실행 계획 -->
+    <section class="page" id="page-plan">
+      <button class="back-link" data-go="home">← 홈으로</button>
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">실행 계획</h1>
+          <p class="page-desc">제네시스 해방 분기 선택, Phase 0~3 체크리스트 및 12/17 패치노트 검증</p>
+        </div>
+        <div class="num t-dim" id="phaseSummaryText">0 / 0 완료</div>
+      </div>
+
+      <div class="sub-nav" id="planSubNav">
+        <button class="sub-btn active" data-plansub="phases">루트 · Phase 체크리스트</button>
+        <button class="sub-btn" data-plansub="patch">12/17 패치노트 필수 검증</button>
+      </div>
+
+      <div id="planSubPhases">
         <div class="section">
           <div class="sec-head">
-            <span class="sec-title">제네시스 해방 분기 선택 (1/21 자유 전직 연동)</span>
-            <span class="sec-sub">해방 진행 중 직변 시 진행도 전부 초기화</span>
+            <span class="sec-title">제네시스 해방 분기 선택</span>
+            <span class="sec-sub">해방 진행 중 자유 전직 시 진행도 전부 초기화</span>
           </div>
           <div class="route-grid" id="routeSelector">
             <div class="route-box" data-route="A">
               <div class="route-title">
-                <span>루트 A: 제네시스 패스(×3) 선 해방 완제품 → 1/21 직변</span>
+                <span>루트 A · 선 해방 완제품 → 1/21 직변</span>
                 <span class="t-accent" id="routeTagA"></span>
               </div>
-              <div class="route-desc">
-                12/17~1/20(5주) 내 제네시스 패스로 완제품 해방 완료 후 1/21 자유 전직 + 체인지 스크롤 변환.
-                패치노트에서 5주 내 완주 가능 여부 및 체인지 스크롤 지원 필수 검증.
-              </div>
+              <div class="route-desc">제네시스 패스(×3)로 1/20 전 완제품 해방 완료 후 1/21 자유 전직 + 체인지 스크롤 변환</div>
             </div>
             <div class="route-box" data-route="B">
               <div class="route-title">
-                <span>루트 B: 해방 미진행 → 1/21 직변 → 본캐로 해방 시작</span>
+                <span>루트 B · 해방 미진행 → 1/21 직변 → 후 해방</span>
                 <span class="t-accent" id="routeTagB"></span>
               </div>
-              <div class="route-desc">
-                직변 전 해방 퀘스트 미진행(초기화 리스크 0%). 1/21 최종 본캐(여캐 가능 직업)로 전환 직후 제네시스 해방 본격 시작.
-              </div>
+              <div class="route-desc">직변 전 해방 미진행(초기화 리스크 0%). 1/21 최종 본캐 전환 직후 해방 본격 시작</div>
             </div>
           </div>
-          <div class="callout" id="routeCallout"></div>
+          <div class="notice" id="routeCallout"></div>
         </div>
 
+        <div id="phaseChecklists"></div>
+      </div>
+
+      <div id="planSubPatch" style="display:none;">
+        <div class="notice warn">
+          <strong>12/17(목) 본섭 패치노트 공개 직후</strong> 아래 6가지 항목을 먼저 검증한 뒤 루트 A/B와 투자 계획을 확정하세요.
+        </div>
+        <div class="surface" id="patchVerifyList"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: 스펙업 · 추천 -->
+    <section class="page" id="page-spec">
+      <button class="back-link" data-go="home">← 홈으로</button>
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">스펙업 · 다음 스펙업 추천</h1>
+          <p class="page-desc">API 데이터 기반 4캐릭 맞춤 추천과 직변 전/후 투자 기준</p>
+        </div>
+      </div>
+
+      <div class="sub-nav" id="specSubNav">
+        <button class="sub-btn active" data-specsub="rec">내 4캐릭 맞춤 추천</button>
+        <button class="sub-btn" data-specsub="roadmap">직변 전/후 3단계 순서</button>
+        <button class="sub-btn" data-specsub="parts">부위별 투자 기준표</button>
+      </div>
+
+      <div id="specSubRec">
+        <div class="notice danger">
+          <strong>절대 원칙:</strong> 2027-01-21 자유 전직 전까지 <strong>보조무기 · 엠블렘 과투자 금지</strong>. 캐릭터를 클릭하면 해당 캐릭터의 TOP 5 상세 추천 페이지로 이동합니다.
+        </div>
+        <div class="surface" id="specRecSummaryBody"></div>
+      </div>
+
+      <div id="specSubRoadmap" style="display:none;">
+        <div class="surface">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:120px">단계</th>
+                <th style="width:64px" class="c">우선</th>
+                <th style="width:185px">대상 항목</th>
+                <th>투자 원칙 및 실행 내용</th>
+                <th style="width:130px">직변 보존</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="5"><strong>Stage 1</strong><br><span class="t-muted" style="font-size:12px;">직변 전<br>(12/17~1/20)</span></td>
+                <td class="c num">1</td>
+                <td><strong>도전자 장비 (아버 PLUS)</strong></td>
+                <td>미션 달성으로 단계 업그레이드. 별도 무기/방어구 메소 지출 최소화.</td>
+                <td class="t-ok">임시 운용 최적</td>
+              </tr>
+              <tr>
+                <td class="c num">2</td>
+                <td><strong>레벨 260+ &amp; 6차 전직</strong></td>
+                <td>하버 MAX + 하버 블링크 + 버닝 BEYOND MAX 285. 자유 전직 필수 조건.</td>
+                <td class="t-ok">100% 보존</td>
+              </tr>
+              <tr>
+                <td class="c num">3</td>
+                <td><strong>심볼 (ARC / AUT)</strong></td>
+                <td>일퀘·주간퀘·이벤트 선택권 올인. 아케인 Lv.20 / 어센틱 Lv.11 목표.</td>
+                <td class="t-ok">주스탯 자동변환</td>
+              </tr>
+              <tr>
+                <td class="c num">4</td>
+                <td><strong>HEXA &amp; 조각 비축</strong></td>
+                <td>HEXA 버닝 + 12/30 쇼케이스 선물(조각 선택권 3개). 1/21 변환 규칙 확인.</td>
+                <td class="t-warn">규칙 확인</td>
+              </tr>
+              <tr>
+                <td class="c num">5</td>
+                <td><strong>이벤트 링 · 드메</strong></td>
+                <td>이벤트 링 큐브로 드메(메획/아획) 우선 확보.</td>
+                <td class="t-ok">드메 공용 유지</td>
+              </tr>
+              <tr>
+                <td rowspan="4"><strong>Stage 2</strong><br><span class="t-muted" style="font-size:12px;">직변 직후<br>(1/21~2월)</span></td>
+                <td class="c num">1</td>
+                <td><strong>자유 전직 &amp; 스크롤</strong></td>
+                <td>에메랄드 보상 <code>챌린저스 직업 변경 세트</code> 사용. 여캐 가능 직업 선택(미하일 제외).</td>
+                <td class="t-accent">핵심 전환점</td>
+              </tr>
+              <tr>
+                <td class="c num">2</td>
+                <td><strong>교가 보조무기 구매</strong></td>
+                <td>12/17 아스트라 포함 교가화 패치 활용, 본캐 확정 후 경매장 완제품 구매.</td>
+                <td class="t-ok">본캐 전용</td>
+              </tr>
+              <tr>
+                <td class="c num">3</td>
+                <td><strong>엠블렘 레전드리</strong></td>
+                <td>본캐 확정 후 방무/공(마) 레전드리 본격 투자 (교환 불가 부위).</td>
+                <td class="t-ok">본캐 전용</td>
+              </tr>
+              <tr>
+                <td class="c num">4</td>
+                <td><strong>방어구 · 장신구 교체</strong></td>
+                <td>도전자 장비 만료 대비 본캐 주스탯·쿨감 필요 여부에 맞춰 18~22성 교체.</td>
+                <td class="t-ok">본캐 주스탯</td>
+              </tr>
+              <tr>
+                <td rowspan="3"><strong>Stage 3</strong><br><span class="t-muted" style="font-size:12px;">중장기<br>(2월~리프)</span></td>
+                <td class="c num">1</td>
+                <td><strong>제네시스 완제품</strong></td>
+                <td>루트 A는 변환 완료 운용 / 루트 B는 본캐로 해방 퀘스트 완주.</td>
+                <td class="t-ok">최종 무기</td>
+              </tr>
+              <tr>
+                <td class="c num">2</td>
+                <td><strong>신규 6차 · 어셈블</strong></td>
+                <td>1/21 신규 6차·어셈블 스킬 및 헥사스탯 1~4 최적화.</td>
+                <td class="t-ok">최종 딜 상승</td>
+              </tr>
+              <tr>
+                <td class="c num">3</td>
+                <td><strong>시드링 · 시즌보스 힐데</strong></td>
+                <td>리레/컨티 4렙 확보, 힐데(H280/E285) 및 추후 하보크 대비.</td>
+                <td class="t-ok">엔드 콘텐츠</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="specSubParts" style="display:none;">
+        <div class="surface">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:130px">부위</th>
+                <th style="width:165px">직변 전 기준</th>
+                <th>자유 전직 시 영향 · 리스크</th>
+                <th>직변 후 권장 조치</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>무기</strong></td>
+                <td class="t-warn">도전자 무기 유지</td>
+                <td>무기군 변경 시 착용 불가. 해방 진행 중 직변 시 진행도 초기화.</td>
+                <td>루트 A: 체인지 스크롤 변환 / 루트 B: 직변 후 해방</td>
+              </tr>
+              <tr>
+                <td><strong>보조무기</strong></td>
+                <td class="t-danger">과투자 절대 금지</td>
+                <td>직업 전용 (12/17 아스트라 포함 교가화 적용).</td>
+                <td>에픽 임시 사용 → 직변 후 경매장 완제품 구매</td>
+              </tr>
+              <tr>
+                <td><strong>엠블렘</strong></td>
+                <td class="t-danger">과투자 절대 금지</td>
+                <td>교환 불가, 직변 시 재세팅 비용 손실 위험.</td>
+                <td>에픽~유니크 임시 → 직변 후 레전드리 투자</td>
+              </tr>
+              <tr>
+                <td><strong>방어구 (7부위)</strong></td>
+                <td class="t-warn">도전자 장비 유지</td>
+                <td>주스탯 변경 및 쿨감 모자 필요 여부 변동.</td>
+                <td>본캐 확정 후 주스탯 맞춰 18~22성 순차 교체</td>
+              </tr>
+              <tr>
+                <td><strong>장신구</strong></td>
+                <td class="t-ok">드메 · 이벤트 링</td>
+                <td>드메 잠재는 공용, 보스용 주스탯 잠재는 비효율.</td>
+                <td>드메 유지, 보스용 장신구만 직변 후 구매</td>
+              </tr>
+              <tr>
+                <td><strong>심볼 (ARC/AUT)</strong></td>
+                <td class="t-ok">최우선 집중 투자</td>
+                <td>신규 직업 주스탯에 맞춰 자동 변환.</td>
+                <td>일퀘·주간퀘·선택권 지속 투자 (ARC 20 / AUT 11)</td>
+              </tr>
+              <tr>
+                <td><strong>HEXA 매트릭스</strong></td>
+                <td class="t-warn">조각 비축 + 최소</td>
+                <td>코어 변환/초기화 세부 규정 1/21 패치 확인 필수.</td>
+                <td>직변 후 신규 6차·어셈블 포함 최적 투자</td>
+              </tr>
+              <tr>
+                <td><strong>외형 (뷰티)</strong></td>
+                <td class="t-ok">12/17 무료 이전</td>
+                <td>성별 다르면 외형 초기화 (남캐 고정 미하일 제외).</td>
+                <td>여캐 가능 직업으로 전직 → 외형 100% 유지</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: 캐릭터 (목록 / 비교 / 상세 드릴다운) -->
+    <section class="page" id="page-roster">
+      <div id="rosterContent"></div>
+    </section>
+
+    <!-- PAGE 4: 보스 · 해방 -->
+    <section class="page" id="page-boss">
+      <button class="back-link" data-go="home">← 홈으로</button>
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">보스 · 해방 · 주간 숙제</h1>
+          <p class="page-desc">제네시스 패스(×3) 1/21 전 완제품 판정 시뮬레이터와 목요일 리셋 숙제</p>
+        </div>
+      </div>
+
+      <div class="sub-nav" id="bossSubNav">
+        <button class="sub-btn active" data-bosssub="lib">제네시스 해방 시뮬레이터</button>
+        <button class="sub-btn" data-bosssub="weekly">목요일 주간 숙제</button>
+        <button class="sub-btn" data-bosssub="hilde">시즌 보스 '힐데'</button>
+      </div>
+
+      <div id="bossSubLib">
+        <div class="surface pad" style="margin-bottom:20px;">
+          <div style="display:flex; gap:24px; align-items:center; flex-wrap:wrap; margin-bottom:16px;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700;">
+              <input type="checkbox" id="chkGenPass" style="width:16px;height:16px;accent-color:var(--accent);" />
+              제네시스 패스 적용 (어둠의 흔적 ×3)
+            </label>
+            <label style="display:flex; align-items:center; gap:8px;">
+              <span class="t-dim">잔여 필요 흔적</span>
+              <input type="number" id="inpNeedTraces" value="6500" min="500" max="6500" step="500" style="width:92px; padding:6px 10px;" class="num" />
+            </label>
+            <label style="display:flex; align-items:center; gap:8px;">
+              <span class="t-dim">1/21까지 가용 주차</span>
+              <input type="number" id="inpAvailWeeks" value="5" min="1" max="12" style="width:66px; padding:6px 10px;" class="num" />
+            </label>
+          </div>
+          <div id="libSimResult" class="notice" style="margin-bottom:0;"></div>
+        </div>
+
+        <div class="surface">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:48px" class="c">선택</th>
+                <th>보스 (난이도)</th>
+                <th class="r" style="width:96px">기본 흔적</th>
+                <th class="c" style="width:100px">파티 인원</th>
+                <th class="r" style="width:100px">주간 획득</th>
+              </tr>
+            </thead>
+            <tbody id="bossTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="bossSubWeekly" style="display:none;">
+        <div class="sec-head">
+          <span class="sec-title">목요일 리셋 주간 숙제 체크리스트</span>
+          <button id="btnResetWeekly">목요일 리셋 초기화</button>
+        </div>
+        <div class="surface" id="weeklyTodoList"></div>
+      </div>
+
+      <div id="bossSubHilde" style="display:none;">
+        <div class="surface">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:140px">난이도</th>
+                <th class="c" style="width:110px">입장 레벨</th>
+                <th>내 캐릭터 기준 적합</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>노말 힐데</strong></td><td class="c num">Lv.270</td><td>설아델루(270), 챌섭 신규 아델(270 달성 시)</td></tr>
+              <tr><td><strong>하드 힐데</strong></td><td class="c num">Lv.280</td><td>른웽(285), 레테의잔(287), 챌섭 버닝 BEYOND</td></tr>
+              <tr><td><strong>익스트림 힐데</strong></td><td class="c num">Lv.285</td><td>른웽(285), 레테의잔(287)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: 쇼케이스 · 규칙 · 메모 -->
+    <section class="page" id="page-rules">
+      <button class="back-link" data-go="home">← 홈으로</button>
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">쇼케이스 규칙 · 내 메모</h1>
+          <p class="page-desc">2026 겨울 '셀렉션' 일정·제약 규칙, @메이플스토리맑음 로그 및 개인 설정</p>
+        </div>
+      </div>
+
+      <div class="sub-nav" id="rulesSubNav">
+        <button class="sub-btn active" data-rulessub="schedule">일정 · 에메랄드 · 제약</button>
+        <button class="sub-btn" data-rulessub="malgeum">@메이플스토리맑음 로그</button>
+        <button class="sub-btn" data-rulessub="settings">내 설정 · 메모</button>
+      </div>
+
+      <div id="rulesSubSchedule">
         <div class="section">
           <div class="sec-head">
-            <span class="sec-title">Phase 0 ~ Phase 3 실행 체크리스트</span>
-            <span class="sec-sub num" id="phaseSummaryText">0 / 0 완료</span>
+            <span class="sec-title">전체 일정표 (실시간 D-Day)</span>
+            <span class="sec-sub">12/12 쇼케이스 발표 기준</span>
           </div>
-          <div id="phaseChecklists"></div>
-        </div>
-
-        <div class="section">
-          <div class="sec-head">
-            <span class="sec-title">12/17(목) 본섭 패치노트 필수 검증 체크리스트</span>
-            <span class="sec-sub">패치노트 공개 직후 확인 후 체크</span>
-          </div>
-          <div class="panel" id="patchVerifyList"></div>
-        </div>
-      </section>
-
-      <!-- TAB 2: 스펙업 순서 · 장비 -->
-      <section class="tab-pane" id="tab-spec">
-        <div class="callout danger">
-          <strong>핵심 원칙 (직변 전 매몰 비용 금지):</strong> 2027-01-21 자유 전직 전까지 <strong>보조무기 · 엠블렘 과투자 절대 금지</strong>.
-          도전자 장비(아이템 버닝 PLUS) + 이벤트 링 + 심볼(ARC/AUT) + HEXA 조각 위주로 6차 완료 및 에메랄드(30,000점) 달성에 집중.
-        </div>
-
-        <div class="section" id="specRecSummarySection">
-          <div class="sec-head">
-            <span class="sec-title">내 4캐릭 맞춤 다음 스펙업 추천 요약 (API 데이터 기반)</span>
-            <span class="sec-sub">행 클릭 시 캐릭터별 TOP 5 상세 추천으로 이동</span>
-          </div>
-          <div class="panel" id="specRecSummaryBody"></div>
-        </div>
-
-        <div class="section">
-          <div class="sec-head">
-            <span class="sec-title">직변 전 / 직변 직후 / 중장기 3단계 스펙업 순서</span>
-            <span class="sec-sub">전직 시 보존되는 공통 자산 우선 투자</span>
-          </div>
-          <div class="panel">
+          <div class="surface">
             <table>
               <thead>
                 <tr>
-                  <th style="width:95px">단계</th>
-                  <th style="width:55px" class="c">우선</th>
-                  <th style="width:170px">대상 항목</th>
-                  <th>투자 원칙 및 실행 내용</th>
-                  <th style="width:120px">직변 보존</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td rowspan="5"><strong>Stage 1</strong><br><span class="t-dim">직변 전<br>(12/17~1/20)</span></td>
-                  <td class="c num">1</td>
-                  <td><strong>도전자 장비 (아버 PLUS)</strong></td>
-                  <td>미션 달성으로 단계 업그레이드. 별도 무기/방어구 메소 지출 최소화.</td>
-                  <td class="t-ok">임시 운용 최적</td>
-                </tr>
-                <tr>
-                  <td class="c num">2</td>
-                  <td><strong>레벨 260+ &amp; 6차 전직</strong></td>
-                  <td>하버 MAX + 하버 블링크 + 버닝 BEYOND MAX 285. 자유 전직 필수 조건(260+6차).</td>
-                  <td class="t-ok">100% 보존</td>
-                </tr>
-                <tr>
-                  <td class="c num">3</td>
-                  <td><strong>심볼 (ARC / AUT)</strong></td>
-                  <td>일퀘·주간퀘·이벤트 선택권 올인. 아케인 Lv.20 / 어센틱 Lv.11 목표.</td>
-                  <td class="t-ok">주스탯 자동변환</td>
-                </tr>
-                <tr>
-                  <td class="c num">4</td>
-                  <td><strong>HEXA &amp; 조각 비축</strong></td>
-                  <td>HEXA 버닝 + 12/30 쇼케이스 선물(솔 에르다/조각 선택권 3개) 수령. 과투자 전 1/21 변환 규칙 확인.</td>
-                  <td class="t-warn">변환 규칙 확인</td>
-                </tr>
-                <tr>
-                  <td class="c num">5</td>
-                  <td><strong>이벤트 링 · 드메 세팅</strong></td>
-                  <td>딥다크/테네/어웨이크/글로리온 등 이벤트 링 큐브로 드메(메획/아획) 우선 확보.</td>
-                  <td class="t-ok">드메 공용 유지</td>
-                </tr>
-                <tr>
-                  <td rowspan="4"><strong>Stage 2</strong><br><span class="t-dim">직변 직후<br>(1/21~2월)</span></td>
-                  <td class="c num">1</td>
-                  <td><strong>자유 전직 &amp; 스크롤 변환</strong></td>
-                  <td>에메랄드 보상 <code>챌린저스 직업 변경 세트</code> 사용. 여캐 가능 직업 선택(미하일 제외) → 외형 유지.</td>
-                  <td class="t-accent">핵심 전환점</td>
-                </tr>
-                <tr>
-                  <td class="c num">2</td>
-                  <td><strong>교가 보조무기 구매</strong></td>
-                  <td>12/17 아스트라 포함 보조무기 교가화 패치 활용, 본캐 확정 후 경매장 완제품 구매.</td>
-                  <td class="t-ok">본캐 전용 투자</td>
-                </tr>
-                <tr>
-                  <td class="c num">3</td>
-                  <td><strong>엠블렘 레전드리 세팅</strong></td>
-                  <td>본캐 확정 후 방무/공(마) 레전드리 본격 투자 (교환 불가 부위이므로 반드시 직변 후 진행).</td>
-                  <td class="t-ok">본캐 전용 투자</td>
-                </tr>
-                <tr>
-                  <td class="c num">4</td>
-                  <td><strong>방어구 · 장신구 교체</strong></td>
-                  <td>도전자 장비 만료 대비 본캐 주스탯(및 쿨감 모자 필요 여부) 맞춰 18~22성 순차 교체.</td>
-                  <td class="t-ok">본캐 주스탯</td>
-                </tr>
-                <tr>
-                  <td rowspan="3"><strong>Stage 3</strong><br><span class="t-dim">중장기<br>(2월~리프)</span></td>
-                  <td class="c num">1</td>
-                  <td><strong>제네시스 완제품</strong></td>
-                  <td>루트 A는 변환 완료 운용 / 루트 B는 본캐로 해방 퀘스트 완주.</td>
-                  <td class="t-ok">최종 무기</td>
-                </tr>
-                <tr>
-                  <td class="c num">2</td>
-                  <td><strong>신규 6차 · 어셈블 · 헥사4</strong></td>
-                  <td>1/21 신규 6차·어셈블 스킬 및 헥사스탯 1~4 최적화.</td>
-                  <td class="t-ok">최종 딜 상승</td>
-                </tr>
-                <tr>
-                  <td class="c num">3</td>
-                  <td><strong>시드링 · 시즌보스 힐데</strong></td>
-                  <td>리레/컨티 4렙 확보, 힐데(H280/E285) 및 후속 보스 하보크 대비.</td>
-                  <td class="t-ok">엔드 콘텐츠</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="section">
-          <div class="sec-head">
-            <span class="sec-title">부위별 자유 전직 처리 · 투자 기준표</span>
-            <span class="sec-sub">부위별 리스크 사전 차단</span>
-          </div>
-          <div class="panel">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:120px">부위</th>
-                  <th style="width:170px">직변 전 투자 기준</th>
-                  <th>자유 전직 시 처리 · 리스크</th>
-                  <th>직변 후 권장 조치</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>무기</strong></td>
-                  <td class="t-warn">도전자 무기 유지</td>
-                  <td>직업군 변경 시 기존 무기 착용 불가. 제네시스 해방 진행 중 직변 시 <strong>진행도 초기화</strong>.</td>
-                  <td>루트 A: 체인지 스크롤 변환 / 루트 B: 직변 후 해방 시작</td>
-                </tr>
-                <tr>
-                  <td><strong>보조무기</strong></td>
-                  <td class="t-danger">과투자 절대 금지</td>
-                  <td>직업 전용. 단 12/17 아스트라 포함 교가화 패치로 시세·회수 구조 변화 예정.</td>
-                  <td>직변 전 에픽 6~9% 임시 사용 → 직변 후 경매장 완제품 구매</td>
-                </tr>
-                <tr>
-                  <td><strong>엠블렘</strong></td>
-                  <td class="t-danger">과투자 절대 금지</td>
-                  <td>교환 불가. 직변 시 재세팅 비용 손실 위험 큼.</td>
-                  <td>직변 전 에픽~유니크 1~2줄 임시 → 직변 후 레전드리 본격 투자</td>
-                </tr>
-                <tr>
-                  <td><strong>방어구 (7부위)</strong></td>
-                  <td class="t-warn">도전자 장비 유지</td>
-                  <td>직변 후 주스탯(STR/DEX/INT/LUK) 변경 및 쿨감 모자 필요 여부 변동.</td>
-                  <td>도전자 기간 내 운용 후 본캐 주스탯에 맞는 18~22성 교체</td>
-                </tr>
-                <tr>
-                  <td><strong>장신구 (반지/펜/얼/눈/귀/벨)</strong></td>
-                  <td class="t-ok">드메 · 이벤트 링 위주</td>
-                  <td>드메(메획/아획) 잠재는 전 직업 공용. 보스용 주스탯 잠재는 직업군 변경 시 비효율.</td>
-                  <td>드메 템 그대로 유지, 보스용 장신구만 직변 후 본캐 스탯으로 구매</td>
-                </tr>
-                <tr>
-                  <td><strong>심볼 (ARC / AUT)</strong></td>
-                  <td class="t-ok">최우선 집중 투자</td>
-                  <td>자유 전직 시 신규 직업 주스탯에 맞춰 자동 변환.</td>
-                  <td>일퀘/주간퀘/선택권 중단 없이 지속 투자 (ARC 20 / AUT 11)</td>
-                </tr>
-                <tr>
-                  <td><strong>HEXA 매트릭스</strong></td>
-                  <td class="t-warn">조각 비축 + 핵심 최소</td>
-                  <td>전 직업 자유 전직 시 코어 레벨/조각 변환 비율은 1/21 패치 규정 확인 필수.</td>
-                  <td>1/21 이후 신규 6차·어셈블 스킬 포함 최적 트리 투자</td>
-                </tr>
-                <tr>
-                  <td><strong>외형 (뷰티)</strong></td>
-                  <td class="t-ok">12/17 무료 이전</td>
-                  <td>성별 다른 직업 선택 시 <strong>외형 초기화</strong>. 남캐 고정(미하일) 절대 제외.</td>
-                  <td>여캐 선택 가능 직업으로 전직 → 설아/랑드/뽀송 100% 유지</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: 캐릭터 · API 연동 -->
-      <section class="tab-pane" id="tab-roster">
-        <div class="sub-tabs" id="charSubTabs"></div>
-        <div id="rosterContent"></div>
-      </section>
-
-      <!-- TAB 4: 보스 · 해방 · 숙제 -->
-      <section class="tab-pane" id="tab-boss">
-        <div class="grid-2">
-          <div class="section">
-            <div class="sec-head">
-              <span class="sec-title">제네시스 해방 시뮬레이터 (1/21 전 완제품 판정)</span>
-              <span class="sec-sub">어둠의 흔적 주간 수급 계산</span>
-            </div>
-            <div class="panel panel-pad" style="margin-bottom:10px;">
-              <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
-                <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:700;">
-                  <input type="checkbox" id="chkGenPass" style="width:15px;height:15px;accent-color:var(--accent);" />
-                  제네시스 패스 적용 (어둠의 흔적 ×3)
-                </label>
-                <label style="display:flex; align-items:center; gap:6px;">
-                  <span class="t-dim">필요 흔적(잔여):</span>
-                  <input type="number" id="inpNeedTraces" value="6500" min="500" max="6500" step="500" style="width:82px;" class="num" />
-                </label>
-                <label style="display:flex; align-items:center; gap:6px;">
-                  <span class="t-dim">1/21까지 가용 주차:</span>
-                  <input type="number" id="inpAvailWeeks" value="5" min="1" max="12" style="width:54px;" class="num" />
-                </label>
-              </div>
-              <div id="libSimResult" class="callout" style="margin-bottom:0;"></div>
-            </div>
-            <div class="panel">
-              <table>
-                <thead>
-                  <tr>
-                    <th style="width:28px" class="c">선택</th>
-                    <th>보스 (난이도)</th>
-                    <th class="r" style="width:72px">기본 흔적</th>
-                    <th class="c" style="width:74px">파티 인원</th>
-                    <th class="r" style="width:78px">주간 획득</th>
-                  </tr>
-                </thead>
-                <tbody id="bossTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="section">
-            <div class="sec-head">
-              <span class="sec-title">목요일 리셋 주간 숙제 · 시즌 보스 체크</span>
-              <button id="btnResetWeekly" style="padding:2px 8px; font-size:11.5px;">목요일 리셋 초기화</button>
-            </div>
-            <div class="panel" id="weeklyTodoList" style="margin-bottom:14px;"></div>
-
-            <div class="sec-head">
-              <span class="sec-title">시즌 보스 '힐데' (12/17 오픈)</span>
-              <span class="sec-sub">입장 레벨 기준</span>
-            </div>
-            <div class="panel">
-              <table>
-                <thead>
-                  <tr>
-                    <th>난이도</th>
-                    <th class="c">입장 레벨</th>
-                    <th>내 캐릭터 기준 적합</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>노말 힐데</strong></td><td class="c num">Lv.270</td><td>설아델루(270), 챌섭 아델(270 달성 시)</td></tr>
-                  <tr><td><strong>하드 힐데</strong></td><td class="c num">Lv.280</td><td>른웽(285), 레테의잔(287), 챌섭 버닝 BEYOND</td></tr>
-                  <tr><td><strong>익스트림 힐데</strong></td><td class="c num">Lv.285</td><td>른웽(285), 레테의잔(287)</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 5: 쇼케이스 규칙 -->
-      <section class="tab-pane" id="tab-rules">
-        <div class="section">
-          <div class="sec-head">
-            <span class="sec-title">2026 겨울 쇼케이스 '셀렉션(SELECTION)' 전체 일정표</span>
-            <span class="sec-sub">12/12 발표 기준 · D-Day 실시간 계산</span>
-          </div>
-          <div class="panel">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:140px">일정</th>
-                  <th style="width:72px" class="c">D-Day</th>
-                  <th style="width:110px">구분</th>
+                  <th style="width:155px">일정</th>
+                  <th style="width:84px" class="c">D-Day</th>
+                  <th style="width:115px">구분</th>
                   <th>핵심 내용</th>
                 </tr>
               </thead>
@@ -825,223 +927,163 @@
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="section">
-            <div class="sec-head">
-              <span class="sec-title">에메랄드 30,000점 달성 루트 비교</span>
-              <span class="sec-sub">목표: 챌린저스 직업 변경 세트</span>
-            </div>
-            <div class="panel">
-              <table>
-                <thead>
-                  <tr>
-                    <th>루트 유형</th>
-                    <th>레벨/사냥 비중</th>
-                    <th>보스 비중</th>
-                    <th>특징</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>사냥 중심형</strong></td>
-                    <td>275~280+ + 일일/주간 출석 풀참</td>
-                    <td>노말 스데~루윌 수준</td>
-                    <td>직변 전 과투자 없이 안정적 달성 가능 (추천)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>보스 병행형</strong></td>
-                    <td>270~275 + 출석</td>
-                    <td>하드 스데/루윌/진힐라</td>
-                    <td>도전자 장비 + HEXA 투자로 빠른 3만점 돌파</td>
-                  </tr>
-                  <tr>
-                    <td><strong>패스 가속형</strong></td>
-                    <td>버닝 BEYOND MAX 285 활용</td>
-                    <td>제네시스 패스 병행(루트 A)</td>
-                    <td>최단기간 에메랄드 + 1/21 전 해방 동시 노림</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="section">
+          <div class="sec-head">
+            <span class="sec-title">에메랄드 30,000점 달성 루트 비교</span>
+            <span class="sec-sub">목표: 챌린저스 직업 변경 세트</span>
           </div>
-
-          <div class="section">
-            <div class="sec-head">
-              <span class="sec-title">뷰티 익스프레스 · 자유 전직 제약 요약</span>
-              <span class="sec-sub">위반 시 복구 불가 주의</span>
-            </div>
-            <div class="panel">
-              <table>
-                <thead>
-                  <tr>
-                    <th style="width:110px">항목</th>
-                    <th>규칙 및 주의사항</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>뷰티 익스프레스</strong></td>
-                    <td>~2027-01-20 마감. 일반→챌섭 <strong>무료</strong>. <strong>같은 직업 + 같은 성별 신규 캐릭터</strong>만 가능. 이전 후 기존 캐릭(설아델루) 외형 초기화.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>전 직업 자유 전직</strong></td>
-                    <td>2027-01-21 ~ 03-17. <strong>260레벨 + 6차 전직 필수</strong>. 성별 다르면 외형 초기화 → 여캐 가능 직업만 선택 (<strong>미하일 제외</strong>).</td>
-                  </tr>
-                  <tr>
-                    <td><strong>제네시스 해방</strong></td>
-                    <td><strong>해방 진행 중 자유 전직 시 진행도 전부 초기화</strong>. 완제품 해방 완료 후 변환(루트 A) 또는 미진행 후 직변(루트 B) 택일.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>보조무기 교가화</strong></td>
-                    <td>12/17 아스트라 포함 교가화 적용. 직변 전 매몰 비용 방지를 위해 1/21 직변 후 구매 원칙.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+          <div class="surface">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:130px">루트 유형</th>
+                  <th>레벨 · 사냥 비중</th>
+                  <th>보스 비중</th>
+                  <th>특징</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>사냥 중심형</strong></td>
+                  <td>Lv.275~280+ · 일일/주간 출석 풀참</td>
+                  <td>노말 스데~루윌 수준</td>
+                  <td>직변 전 과투자 없이 안정적 달성 (추천)</td>
+                </tr>
+                <tr>
+                  <td><strong>보스 병행형</strong></td>
+                  <td>Lv.270~275 · 출석</td>
+                  <td>하드 스데/루윌/진힐라</td>
+                  <td>도전자 장비 + HEXA 투자로 빠른 3만점 돌파</td>
+                </tr>
+                <tr>
+                  <td><strong>패스 가속형</strong></td>
+                  <td>버닝 BEYOND MAX 285 활용</td>
+                  <td>제네시스 패스 병행 (루트 A)</td>
+                  <td>최단기간 에메랄드 + 1/21 전 해방 동시 노림</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
         <div class="section">
           <div class="sec-head">
-            <span class="sec-title">@메이플스토리맑음 유튜브 모니터링 로그</span>
-            <span class="sec-sub">매일 20:00 KST 자동 점검 (신규 영상 있을 때만 반영)</span>
+            <span class="sec-title">뷰티 익스프레스 · 자유 전직 핵심 제약</span>
           </div>
-          <div class="panel panel-pad" id="malgeumLogBox">
-            <!-- __MALGEUM_LOG_START__ -->
-            <div style="font-size:12.5px; color:var(--text-dim);">
-              <strong style="color:var(--text);">[2026-12-14 초기 세팅]</strong> 2026 겨울 쇼케이스 '셀렉션' 기준 전략 세팅 완료. 매일 오후 8시(KST) 새 영상 확인 시 핵심 요약이 이 영역과 <code>maple/04_malgeum_youtube_log.md</code>에 자동 누적됩니다.
-            </div>
-            <!-- __MALGEUM_LOG_END__ -->
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 6: 내 설정 · 메모 -->
-      <section class="tab-pane" id="tab-settings">
-        <div class="grid-2">
-          <div class="section">
-            <div class="sec-head">
-              <span class="sec-title">내 챌섭 시즌5 계획 설정</span>
-              <span class="sec-sub">브라우저 localStorage 자동 저장</span>
-            </div>
-            <div class="panel panel-pad">
-              <div class="form-row">
-                <label>본섭 외형 원본 캐릭터 / 성별</label>
-                <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
-                  <input type="text" id="cfgMainNick" value="설아델루" />
-                  <select id="cfgGender">
-                    <option value="여" selected>여캐 (미하일 제외)</option>
-                    <option value="남">남캐</option>
-                  </select>
-                </div>
-              </div>
-              <div class="form-row">
-                <label>챌섭 신규 아델 닉네임 (예정)</label>
-                <input type="text" id="cfgChallNick" placeholder="예: 설아델루챌" />
-              </div>
-              <div class="form-row">
-                <label>1/21 자유 전직 후보 직업 (1순위 / 2순위 / 3순위)</label>
-                <input type="text" id="cfgCandidates" placeholder="예: 렌 / 아크메이지(불,독) / 비숍 (여캐 가능 직업)" />
-              </div>
-              <div class="form-row">
-                <label>목표 티어 &amp; 레벨</label>
-                <input type="text" id="cfgGoal" value="에메랄드 30,000점 (직변 세트) / Lv.285 버닝 BEYOND MAX" />
-              </div>
-              <div class="form-row">
-                <label>예산 계획 (현금 / 메소)</label>
-                <input type="text" id="cfgBudget" placeholder="예: 제네시스 패스 여부, 특별 보급 패스, 직변 후 보조/엠블 예산" />
-              </div>
-              <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-                <button class="primary" id="btnCopySummary">요약 복사</button>
-                <button id="btnExportJson">설정 백업(JSON)</button>
-                <button id="btnImportJson">설정 불러오기</button>
-                <button class="danger-btn" id="btnResetAll">전체 초기화</button>
-              </div>
-              <div id="cfgFeedback" style="margin-top:8px; font-size:12px; color:var(--ok); min-height:18px;"></div>
-            </div>
-          </div>
-
-          <div class="section">
-            <div class="sec-head">
-              <span class="sec-title">자유 메모장</span>
-              <span class="sec-sub">패치노트 메모 · 매물 시세 · 개인 일정</span>
-            </div>
-            <div class="panel panel-pad">
-              <textarea id="cfgMemo" rows="16" placeholder="자유롭게 메모하세요. 입력 즉시 자동 저장됩니다."></textarea>
-            </div>
+          <div class="surface">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:150px">항목</th>
+                  <th>규칙 및 주의사항</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>뷰티 익스프레스</strong></td>
+                  <td>~2027-01-20 마감. 일반→챌섭 <strong>무료</strong>. <strong>같은 직업 + 같은 성별 신규 캐릭터</strong>만 가능. 이전 후 기존 캐릭(설아델루) 외형 초기화.</td>
+                </tr>
+                <tr>
+                  <td><strong>전 직업 자유 전직</strong></td>
+                  <td>2027-01-21 ~ 03-17. <strong>260레벨 + 6차 전직 필수</strong>. 성별 다르면 외형 초기화 → 여캐 가능 직업만 선택 (<strong>미하일 제외</strong>).</td>
+                </tr>
+                <tr>
+                  <td><strong>제네시스 해방</strong></td>
+                  <td><strong>해방 진행 중 자유 전직 시 진행도 전부 초기화</strong>. 완제품 해방 완료 후 변환(루트 A) 또는 미진행 후 직변(루트 B) 택일.</td>
+                </tr>
+                <tr>
+                  <td><strong>보조무기 교가화</strong></td>
+                  <td>12/17 아스트라 포함 교가화 적용. 직변 전 매몰 비용 방지를 위해 1/21 직변 후 구매 원칙.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
-      </section>
-    </main>
-
-    <!-- RIGHT FIXED/STICKY SUMMARY RAIL -->
-    <aside class="rail-col">
-      <div class="rail-block">
-        <div class="rail-title">
-          <span>핵심 일정 D-Day</span>
-          <span class="num t-muted" id="railToday"></span>
-        </div>
-        <div id="railDdays"></div>
       </div>
 
-      <div class="rail-block">
-        <div class="rail-title">
-          <span>현재 전략 루트</span>
-          <button id="railToggleRoute" style="padding:1px 6px; font-size:11px;">전환</button>
+      <div id="rulesSubMalgeum" style="display:none;">
+        <div class="surface pad" id="malgeumLogBox">
+          <!-- __MALGEUM_LOG_START__ -->
+          <div style="font-size:13.5px; color:var(--text-dim);">
+            <strong style="color:var(--text);">[2026-12-14 초기 세팅]</strong> 2026 겨울 쇼케이스 '셀렉션' 기준 전략 세팅 완료. 매일 오후 8시(KST) 새 영상 확인 시 핵심 요약이 이 영역과 <code>maple/04_malgeum_youtube_log.md</code>에 자동 누적됩니다.
+          </div>
+          <!-- __MALGEUM_LOG_END__ -->
         </div>
-        <div id="railRouteSummary" style="font-size:12px;"></div>
       </div>
 
-      <div class="rail-block">
-        <div class="rail-title">
-          <span>Phase 실행 진행률</span>
-          <span class="num" id="railProgressPct">0%</span>
+      <div id="rulesSubSettings" style="display:none;">
+        <div class="surface pad" style="margin-bottom:24px;">
+          <div class="form-grid">
+            <div class="form-row">
+              <label>본섭 외형 원본 캐릭터</label>
+              <input type="text" id="cfgMainNick" value="설아델루" />
+            </div>
+            <div class="form-row">
+              <label>성별 기준</label>
+              <select id="cfgGender">
+                <option value="여" selected>여캐 (미하일 제외)</option>
+                <option value="남">남캐</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>챌섭 신규 아델 닉네임 (예정)</label>
+              <input type="text" id="cfgChallNick" placeholder="예: 설아델루챌" />
+            </div>
+            <div class="form-row">
+              <label>1/21 자유 전직 후보 직업</label>
+              <input type="text" id="cfgCandidates" placeholder="예: 렌 / 아크메이지(불,독) / 비숍" />
+            </div>
+            <div class="form-row">
+              <label>목표 티어 &amp; 레벨</label>
+              <input type="text" id="cfgGoal" value="에메랄드 30,000점 (직변 세트) / Lv.285 버닝 BEYOND MAX" />
+            </div>
+            <div class="form-row">
+              <label>예산 계획 (현금 / 메소)</label>
+              <input type="text" id="cfgBudget" placeholder="예: 제네시스 패스 여부, 특별 보급 패스, 직변 후 예산" />
+            </div>
+          </div>
+          <div class="form-row" style="margin-top:8px;">
+            <label>자유 메모장 (자동 저장)</label>
+            <textarea id="cfgMemo" rows="7" placeholder="패치노트 메모, 매물 시세, 개인 일정을 자유롭게 기록하세요."></textarea>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <button class="primary" id="btnCopySummary">요약 복사</button>
+            <button id="btnExportJson">설정 백업(JSON)</button>
+            <button id="btnImportJson">설정 불러오기</button>
+            <button class="danger-btn" id="btnResetAll">전체 초기화</button>
+          </div>
+          <div id="cfgFeedback" style="margin-top:10px; font-size:13px; color:var(--ok); min-height:20px;"></div>
         </div>
-        <div class="bar-wrap" style="margin-bottom:6px;"><div class="bar-fill ok" id="railProgressBar" style="width:0%"></div></div>
-        <div id="railPhaseBreakdown" style="font-size:11.5px; color:var(--text-dim);"></div>
       </div>
+    </section>
 
-      <div class="rail-block">
-        <div class="rail-title">
-          <span>내 4캐릭 전투력 (엘리시움)</span>
-          <span class="t-muted">클릭 이동</span>
-        </div>
-        <div id="railRosterList"></div>
-      </div>
-
-      <div class="rail-block">
-        <div class="rail-title"><span>절대 주의 3원칙</span></div>
-        <div style="font-size:11.5px; color:var(--text-dim); display:flex; flex-direction:column; gap:5px;">
-          <div><span class="t-danger">[1]</span> 직변 전 보조무기·엠블렘 과투자 금지</div>
-          <div><span class="t-danger">[2]</span> 제네시스 해방 진행 중 직변 금지 (초기화)</div>
-          <div><span class="t-warn">[3]</span> 여캐 외형 유지: 남캐 고정 <strong>미하일</strong> 제외</div>
-        </div>
-      </div>
-    </aside>
-  </div>
+    <footer class="footer-meta">
+      <span id="syncMeta">API 동기화 대기</span>
+      <span>절대 주의: 직변 전 보조/엠블 과투자 금지 · 해방 진행 중 직변 금지 · 남캐 고정 미하일 제외</span>
+    </footer>
+  </main>
 
   <!-- LIVE API SYNC MODAL -->
   <div class="modal-backdrop" id="syncModal">
     <div class="modal-box">
-      <div class="sec-head">
-        <span class="sec-title">Nexon Open API 즉시 동기화 (4캐릭 실시간 조회)</span>
-        <button id="btnCloseSync" style="padding:2px 8px;">닫기</button>
+      <div class="sec-head" style="margin-bottom:14px;">
+        <span class="sec-title">Nexon Open API 즉시 동기화</span>
+        <button class="ghost" id="btnCloseSync">닫기</button>
       </div>
-      <p style="font-size:12px; color:var(--text-dim); margin-bottom:10px;">
+      <p style="font-size:13px; color:var(--text-dim); margin-bottom:16px;">
         브라우저에서 직접 <code>open.api.nexon.com</code>을 호출해 4캐릭(<code>설아델루</code>, <code>레테의잔</code>, <code>큔랄</code>, <code>른웽</code>)의 최신 정보를 갱신합니다.
-        API 키는 원격 서버로 전송되지 않으며, 체크 시에만 이 브라우저의 <code>localStorage</code>에 보관됩니다.
       </p>
       <div class="form-row">
         <label>Nexon Open API Key (<code>x-nxopen-api-key</code>)</label>
         <input type="password" id="inpApiKey" placeholder="live_... 또는 test_..." autocomplete="off" />
       </div>
-      <div style="margin-bottom:10px;">
-        <label style="display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+      <div style="margin-bottom:14px;">
+        <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; color:var(--text-dim);">
           <input type="checkbox" id="chkRememberKey" /> 이 브라우저에 API 키 기억하기 (개인 PC 전용)
         </label>
       </div>
-      <div id="syncProgressLog" style="font-family:var(--font-mono); font-size:11.5px; color:var(--text-dim); background:var(--bg-sub); border:1px solid var(--border); padding:8px; min-height:54px; max-height:140px; overflow-y:auto; margin-bottom:10px;">대기 중...</div>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <div id="syncProgressLog" style="font-family:var(--font-mono); font-size:12px; color:var(--text-dim); background:var(--surface-2); border:1px solid var(--border); padding:12px; min-height:64px; max-height:150px; overflow-y:auto; margin-bottom:16px;">대기 중...</div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
         <button id="btnCancelSync">취소</button>
         <button class="primary" id="btnRunSync">4캐릭 조회 시작</button>
       </div>
@@ -1060,10 +1102,10 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
 
     const SCHEDULE_ITEMS = [
       { id: "pre", date: "2026-12-16", label: "12/16(수) 23:59", short: "12/16 사전 마감", cat: "사전 마감", desc: "블루아카이브 이벤트·칭호 마무리, VIP 사우나·몬파 핸즈 소진, 자석펫·특별 보급 패스 점검" },
-      { id: "p1", date: "2026-12-17", label: "12/17(목)", short: "12/17 챌섭 시즌5", cat: "1차 업데이트", desc: "최고레벨 350, 울티마 폴리스, 시즌보스 힐데(N270/H280/E285), 챌섭 시즌5(하버MAX·블링크·BEYOND 285·아버PLUS·HEXA버닝·자석펫 공유·경매장 통합), 보조 교가화, 뷰티 익스프레스 오픈" },
-      { id: "gift", date: "2026-12-30", label: "12/30(수) 23:59", short: "12/30 쇼케 선물", cat: "선물 마감", desc: "쇼케이스 기념 선물 수령 마감 (솔 에르다 / 조각 선택권 3개 등)" },
-      { id: "beauty", date: "2027-01-20", label: "2027-01-20(수)", short: "01/20 뷰티 마감", cat: "뷰티 마감", desc: "뷰티 익스프레스 적용 마감 (일반→챌섭 무료, 동일 직업+성별 신규 캐릭만 가능, 기존 캐릭 외형 초기화)" },
-      { id: "job", date: "2027-01-21", label: "2027-01-21(목)", short: "01/21 자유 전직", cat: "2차 업데이트", desc: "전 직업 자유 전직(~03/17, 260+6차 필수, 성별 다르면 외형 초기화), 신규 6차·어셈블 스킬, 전문 기술 개편" }
+      { id: "p1", date: "2026-12-17", label: "12/17(목)", short: "12/17 챌섭 시즌5 오픈", cat: "1차 업데이트", desc: "최고레벨 350, 울티마 폴리스, 시즌보스 힐데(N270/H280/E285), 챌섭 시즌5(하버MAX·블링크·BEYOND 285·아버PLUS·HEXA버닝·자석펫 공유·경매장 통합), 보조 교가화, 뷰티 익스프레스 오픈" },
+      { id: "gift", date: "2026-12-30", label: "12/30(수) 23:59", short: "12/30 쇼케이스 선물 마감", cat: "선물 마감", desc: "쇼케이스 기념 선물 수령 마감 (솔 에르다 / 조각 선택권 3개 등)" },
+      { id: "beauty", date: "2027-01-20", label: "2027-01-20(수)", short: "01/20 뷰티 익스프레스 마감", cat: "뷰티 마감", desc: "뷰티 익스프레스 적용 마감 (일반→챌섭 무료, 동일 직업+성별 신규 캐릭만 가능, 기존 캐릭 외형 초기화)" },
+      { id: "job", date: "2027-01-21", label: "2027-01-21(목)", short: "01/21 전 직업 자유 전직", cat: "2차 업데이트", desc: "전 직업 자유 전직(~03/17, 260+6차 필수, 성별 다르면 외형 초기화), 신규 6차·어셈블 스킬, 전문 기술 개편" }
     ];
 
     const PHASE_DATA = [
@@ -1139,14 +1181,19 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
       { id: "w_4", text: "아즈모스 협곡", tag: "주간" },
       { id: "w_5", text: "길드 지하 수로 & 플래그 레이스", tag: "길드" },
       { id: "w_6", text: "챌린저스 월드 주간 미션 / 서플라이 코인 수급", tag: "챌섭 점수" },
-      { id: "w_7", text: "아케인리버 주간 퀘스트 (에르다 스펙트럼 등) & 심볼 일퀘", tag: "심볼" },
+      { id: "w_7", text: "아케인리버 주간 퀘스트 & 심볼 일퀘", tag: "심볼" },
       { id: "w_8", text: "시즌 보스 힐데 (N270/H280/E285) 주간 클리어", tag: "시즌 보스" }
     ];
 
     const defaultState = () => ({
       theme: "dark",
-      activeTab: "plan",
-      activeCharTab: "설아델루",
+      activePage: "home",
+      rosterView: "list",     // "list" | "compare" | character name
+      charSubTab: "overview", // "overview" | "equip" | "hexa"
+      planSub: "phases",
+      specSub: "rec",
+      bossSub: "lib",
+      rulesSub: "schedule",
       route: "B",
       checks: {},
       patchChecks: {},
@@ -1175,6 +1222,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
         return {
           ...def,
           ...parsed,
+          activePage: ["home","plan","spec","roster","boss","rules"].includes(parsed.activePage) ? parsed.activePage : "home",
           cfg: { ...def.cfg, ...(parsed.cfg || {}) },
           bossSel: { ...def.bossSel, ...(parsed.bossSel || {}) }
         };
@@ -1194,9 +1242,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
         if (cached) {
           const parsed = JSON.parse(cached);
           if (parsed && Array.isArray(parsed.characters) && parsed.characters.length > 0) {
-            if (!INITIAL_ROSTER_DATA.synced_at || parsed.synced_at > INITIAL_ROSTER_DATA.synced_at) {
-              return parsed;
-            }
+            if (!INITIAL_ROSTER_DATA.synced_at || parsed.synced_at > INITIAL_ROSTER_DATA.synced_at) return parsed;
           }
         }
       } catch {}
@@ -1206,20 +1252,11 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
     let rosterData = loadRoster();
 
     // Helpers
-    function fmtNum(n) {
-      const v = Number(n || 0);
-      return isNaN(v) ? "0" : v.toLocaleString("ko-KR");
-    }
+    function fmtNum(n) { const v = Number(n || 0); return isNaN(v) ? "0" : v.toLocaleString("ko-KR"); }
     function fmtKoreanCP(n) {
       const v = Math.floor(Number(n || 0));
-      if (v >= 100000000) {
-        const eok = Math.floor(v / 100000000);
-        const man = Math.floor((v % 100000000) / 10000);
-        return `${eok}억 ${man.toLocaleString("ko-KR")}만`;
-      }
-      if (v >= 10000) {
-        return `${Math.floor(v / 10000).toLocaleString("ko-KR")}만`;
-      }
+      if (v >= 100000000) return `${Math.floor(v / 100000000)}억 ${Math.floor((v % 100000000) / 10000).toLocaleString("ko-KR")}만`;
+      if (v >= 10000) return `${Math.floor(v / 10000).toLocaleString("ko-KR")}만`;
       return fmtNum(v);
     }
     function calcDday(dateStr) {
@@ -1247,134 +1284,82 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
     // Theme
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
-      document.getElementById("btnThemeToggle").textContent = state.theme === "dark" ? "라이트 모드" : "다크 모드";
+      document.getElementById("btnThemeToggle").textContent = state.theme === "dark" ? "라이트" : "다크";
     }
     document.getElementById("btnThemeToggle").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
-      saveState();
-      applyTheme();
+      saveState(); applyTheme();
     });
 
-    // Main Tabs
-    function activateTab(tabId) {
-      state.activeTab = tabId;
-      saveState();
-      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
-      document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
-    }
-    document.getElementById("mainNav").addEventListener("click", e => {
-      const btn = e.target.closest(".nav-tab");
-      if (btn) activateTab(btn.dataset.tab);
-    });
-
-    // Route Selector
-    function renderRoute() {
-      document.querySelectorAll(".route-box").forEach(box => {
-        const isSel = box.dataset.route === state.route;
-        box.classList.toggle("selected", isSel);
-      });
-      document.getElementById("routeTagA").textContent = state.route === "A" ? "선택됨" : "";
-      document.getElementById("routeTagB").textContent = state.route === "B" ? "선택됨" : "";
-
-      const callout = document.getElementById("routeCallout");
-      if (state.route === "A") {
-        callout.className = "callout warn";
-        callout.innerHTML = `<strong>현재 선택: 루트 A (선 해방 완제품 → 1/21 직변)</strong> — 12/17 패치노트에서 제네시스 패스(×3)로 5주 내 완제품 해방 가능 여부 및 체인지 스크롤 지원 여부를 반드시 확인하세요. 1/20까지 해방 미완료 시 직변을 미루거나 루트 B로 전환해야 합니다.`;
-      } else {
-        callout.className = "callout ok";
-        callout.innerHTML = `<strong>현재 선택: 루트 B (해방 미진행 → 1/21 직변 → 후 해방)</strong> — 해방 진행도 초기화 리스크가 0%입니다. 12/17~1/20은 260+6차 완료와 에메랄드 30,000점(직변 세트) 확보에만 집중하고, 1/21 본캐 직변 직후 해방을 시작하세요.`;
+    // Navigation
+    function goPage(pageId, opts = {}) {
+      state.activePage = pageId;
+      if (pageId === "roster") {
+        if (opts.char) { state.rosterView = opts.char; state.charSubTab = opts.charSub || "overview"; }
+        else if (opts.sub === "compare") { state.rosterView = "compare"; }
+        else if (!opts.keepView) { state.rosterView = "list"; }
       }
+      if (pageId === "plan" && opts.sub) state.planSub = opts.sub;
+      if (pageId === "spec" && opts.sub) state.specSub = opts.sub;
+      if (pageId === "boss" && opts.sub) state.bossSub = opts.sub;
+      if (pageId === "rules" && opts.sub) state.rulesSub = opts.sub;
+      saveState();
 
-      const railEl = document.getElementById("railRouteSummary");
-      railEl.innerHTML = state.route === "A"
-        ? `<div class="t-warn" style="margin-bottom:3px;">루트 A · 선 해방 후 직변</div><div class="t-dim">제네시스 패스(×3)로 1/20 전 완제품 목표 → 1/21 직변+스크롤 변환</div>`
-        : `<div class="t-ok" style="margin-bottom:3px;">루트 B · 선 직변 후 해방</div><div class="t-dim">해방 미진행 유지 → 1/21 본캐 직변 → 직변 후 제네시스 해방 시작</div>`;
+      document.querySelectorAll(".nav-link").forEach(b => b.classList.toggle("active", b.dataset.go === pageId));
+      document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + pageId));
+      applySubNavs();
+      if (pageId === "home") renderHome();
+      if (pageId === "roster") renderRoster();
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    document.getElementById("routeSelector").addEventListener("click", e => {
-      const box = e.target.closest(".route-box");
-      if (!box) return;
-      state.route = box.dataset.route;
-      saveState();
-      renderRoute();
-    });
-    document.getElementById("railToggleRoute").addEventListener("click", () => {
-      state.route = state.route === "A" ? "B" : "A";
-      saveState();
-      renderRoute();
-    });
+    function applySubNavs() {
+      document.querySelectorAll("[data-plansub]").forEach(b => b.classList.toggle("active", b.dataset.plansub === state.planSub));
+      document.getElementById("planSubPhases").style.display = state.planSub === "phases" ? "block" : "none";
+      document.getElementById("planSubPatch").style.display = state.planSub === "patch" ? "block" : "none";
 
-    // Phase Checklists
-    function renderPhases() {
-      const container = document.getElementById("phaseChecklists");
-      let total = 0, done = 0;
-      const breakdown = [];
-      container.innerHTML = PHASE_DATA.map(phase => {
-        let pDone = 0;
-        phase.items.forEach(it => { total++; if (state.checks[it.id]) { done++; pDone++; } });
-        const pct = Math.round((pDone / phase.items.length) * 100);
-        breakdown.push(`${phase.title.split("·")[0].trim()}: ${pDone}/${phase.items.length}`);
-        return `
-          <div class="panel" style="margin-bottom:10px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 10px; background:var(--bg-sub); border-bottom:1px solid var(--border);">
-              <strong style="font-size:12.5px;">${esc(phase.title)}</strong>
-              <span class="num t-dim" style="font-size:11.5px;">${pDone}/${phase.items.length} (${pct}%)</span>
-            </div>
-            <div class="bar-wrap"><div class="bar-fill ${pct===100?'ok':''}" style="width:${pct}%"></div></div>
-            <div>
-              ${phase.items.map(it => {
-                const isDone = !!state.checks[it.id];
-                return `
-                  <label class="check-row ${isDone ? 'done' : ''}">
-                    <input type="checkbox" data-check="${it.id}" ${isDone ? 'checked' : ''} />
-                    <span class="check-text">${esc(it.text)}</span>
-                    <span class="check-meta">${esc(it.tag)}</span>
-                  </label>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        `;
-      }).join("");
+      document.querySelectorAll("[data-specsub]").forEach(b => b.classList.toggle("active", b.dataset.specsub === state.specSub));
+      document.getElementById("specSubRec").style.display = state.specSub === "rec" ? "block" : "none";
+      document.getElementById("specSubRoadmap").style.display = state.specSub === "roadmap" ? "block" : "none";
+      document.getElementById("specSubParts").style.display = state.specSub === "parts" ? "block" : "none";
 
-      const allPct = total ? Math.round((done / total) * 100) : 0;
-      document.getElementById("phaseSummaryText").textContent = `${done} / ${total} 완료 (${allPct}%)`;
-      document.getElementById("railProgressPct").textContent = `${allPct}%`;
-      document.getElementById("railProgressBar").style.width = `${allPct}%`;
-      document.getElementById("railPhaseBreakdown").textContent = breakdown.join(" · ");
+      document.querySelectorAll("[data-bosssub]").forEach(b => b.classList.toggle("active", b.dataset.bosssub === state.bossSub));
+      document.getElementById("bossSubLib").style.display = state.bossSub === "lib" ? "block" : "none";
+      document.getElementById("bossSubWeekly").style.display = state.bossSub === "weekly" ? "block" : "none";
+      document.getElementById("bossSubHilde").style.display = state.bossSub === "hilde" ? "block" : "none";
+
+      document.querySelectorAll("[data-rulessub]").forEach(b => b.classList.toggle("active", b.dataset.rulessub === state.rulesSub));
+      document.getElementById("rulesSubSchedule").style.display = state.rulesSub === "schedule" ? "block" : "none";
+      document.getElementById("rulesSubMalgeum").style.display = state.rulesSub === "malgeum" ? "block" : "none";
+      document.getElementById("rulesSubSettings").style.display = state.rulesSub === "settings" ? "block" : "none";
     }
 
-    document.getElementById("phaseChecklists").addEventListener("change", e => {
-      const id = e.target.dataset.check;
-      if (!id) return;
-      state.checks[id] = e.target.checked;
-      saveState();
-      renderPhases();
+    document.body.addEventListener("click", e => {
+      const goEl = e.target.closest("[data-go]");
+      if (goEl) {
+        goPage(goEl.dataset.go, { sub: goEl.dataset.sub });
+        return;
+      }
+      const jumpChar = e.target.closest("[data-jump-char]");
+      if (jumpChar) {
+        goPage("roster", { char: jumpChar.dataset.jumpChar, charSub: "overview" });
+        return;
+      }
+      const pSub = e.target.closest("[data-plansub]");
+      if (pSub) { state.planSub = pSub.dataset.plansub; saveState(); applySubNavs(); return; }
+      const sSub = e.target.closest("[data-specsub]");
+      if (sSub) { state.specSub = sSub.dataset.specsub; saveState(); applySubNavs(); return; }
+      const bSub = e.target.closest("[data-bosssub]");
+      if (bSub) { state.bossSub = bSub.dataset.bosssub; saveState(); applySubNavs(); return; }
+      const rSub = e.target.closest("[data-rulessub]");
+      if (rSub) { state.rulesSub = rSub.dataset.rulessub; saveState(); applySubNavs(); return; }
+      const cSub = e.target.closest("[data-charsub]");
+      if (cSub) { state.charSubTab = cSub.dataset.charsub; saveState(); renderRoster(); return; }
+      const rView = e.target.closest("[data-rview]");
+      if (rView) { state.rosterView = rView.dataset.rview; saveState(); renderRoster(); return; }
     });
 
-    // Patch Verify List
-    function renderPatchVerify() {
-      const el = document.getElementById("patchVerifyList");
-      el.innerHTML = PATCH_VERIFY_ITEMS.map(it => {
-        const isDone = !!state.patchChecks[it.id];
-        return `
-          <label class="check-row ${isDone ? 'done' : ''}">
-            <input type="checkbox" data-pv="${it.id}" ${isDone ? 'checked' : ''} />
-            <span class="check-text">${esc(it.text)}</span>
-            <span class="check-meta ${isDone ? 't-ok' : 't-warn'}">${isDone ? '검증완료' : '12/17 확인'}</span>
-          </label>
-        `;
-      }).join("");
-    }
-    document.getElementById("patchVerifyList").addEventListener("change", e => {
-      const id = e.target.dataset.pv;
-      if (!id) return;
-      state.patchChecks[id] = e.target.checked;
-      saveState();
-      renderPatchVerify();
-    });
-
-    // Equipment Diagnostics Engine
+    // Diagnosis & Spec-up Recommendation Engine
     const NON_STARFORCE_SLOTS = new Set(["보조무기", "엠블렘", "뱃지", "훈장", "포켓 아이템", "안드로이드", "기계 심장"]);
     const NON_POTENTIAL_SLOTS = new Set(["뱃지", "훈장", "포켓 아이템", "안드로이드"]);
 
@@ -1391,20 +1376,15 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
       const targetSf = charCP >= 50000000 ? 18 : 17;
 
       if (isSpecialRing) {
-        if (item.special_ring_level < 4) {
-          issues.push(`시드링 Lv.${item.special_ring_level}`);
-          score += 20;
-        }
+        if (item.special_ring_level < 4) { issues.push(`시드링 Lv.${item.special_ring_level}`); score += 20; }
         return { score, summary: issues.length ? issues.join(", ") : "양호", level: issues.length ? "warn" : "ok" };
       }
-
       if (!NON_STARFORCE_SLOTS.has(slot) && !isEventRing && !name.includes("칠흑") && slot !== "반지4") {
         if (sf < 12) { issues.push(`스타포스 ${sf}성 (매우 낮음)`); score += 55; }
         else if (sf < targetSf) { issues.push(`스타포스 ${sf}성 (<${targetSf}성)`); score += 32; }
       } else if (!NON_STARFORCE_SLOTS.has(slot) && !isEventRing && sf < targetSf && sf > 0) {
         issues.push(`스타포스 ${sf}성 (<${targetSf}성)`); score += 28;
       }
-
       if (!NON_POTENTIAL_SLOTS.has(slot)) {
         if (!pGrade) { issues.push("잠재 미부여"); score += 50; }
         else if (pGrade === "레어") { issues.push("잠재 레어"); score += 45; }
@@ -1418,24 +1398,20 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
           issues.push("에디 미부여"); score += 18;
         }
       }
-
       if (slot === "무기" && !name.includes("제네시스") && charCP >= 60000000) {
-        issues.push("비제네시스 무기");
-        score += 25;
+        issues.push("비제네시스 무기"); score += 25;
       }
-
       const level = score >= 45 ? "danger" : score >= 20 ? "warn" : "ok";
       return { score, summary: issues.length ? issues.join(" · ") : "양호", level };
     }
 
     function getTopWeaknesses(charObj) {
       const cp = Number(charObj.combat_power || 0);
-      const list = (charObj.equipment || []).map(it => {
-        const diag = diagnoseItem(it, cp);
-        return { ...it, diag };
-      }).filter(x => x.diag.score > 0);
-      list.sort((a, b) => b.diag.score - a.diag.score);
-      return list.slice(0, 5);
+      return (charObj.equipment || [])
+        .map(it => ({ ...it, diag: diagnoseItem(it, cp) }))
+        .filter(x => x.diag.score > 0)
+        .sort((a, b) => b.diag.score - a.diag.score)
+        .slice(0, 5);
     }
 
     function buildSpecUpRecommendations(charObj) {
@@ -1451,130 +1427,97 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
 
       if (isBeautySource) {
         recs.push({
-          priority: 100,
-          category: "챌섭 전략",
+          priority: 100, category: "챌섭 전략",
           target: "본섭 설아델루 (12/17 뷰티 이전 원본)",
-          action: "본섭 장비·보조·엠블렘 메소 투자 중단 → 12/17 챌섭 신규 여캐 아델에 자금·조각 집중",
-          reason: "외형 무료 이전 후 챌섭 캐릭터가 본캐 후보. 본섭 아델 과투자 시 매몰 비용 발생",
-          tone: "warn"
+          action: "본섭 장비·보조·엠블렘 메소 투자 중단 → 12/17 챌섭 신규 여캐 아델에 집중",
+          reason: "외형 무료 이전 후 챌섭 캐릭터가 본캐 후보이므로 본섭 과투자 방지", tone: "warn"
         });
       }
-
-      // 1. Symbols (ARC < 20, AUT < 11)
       const lowArc = syms.filter(s => s.kind === "ARC" && s.level < 20);
       if (lowArc.length) {
         const minArc = [...lowArc].sort((a, b) => a.level - b.level)[0];
         recs.push({
-          priority: 92,
-          category: "아케인심볼",
+          priority: 92, category: "아케인심볼",
           target: `${minArc.name.replace(/^아케인심볼\s*:\s*/, "")} 외 ${lowArc.length}종 (최저 Lv.${minArc.level}/20)`,
-          action: "아케인리버 주간퀘·일퀘 및 이벤트 선택권으로 전 부위 Lv.20 만렙 마감",
-          reason: "확정 주스탯 + 아케인포스 확보, 메소 대비 효율 최상",
-          tone: "ok"
+          action: "주간퀘·일퀘 및 이벤트 선택권으로 전 부위 Lv.20 만렙 마감",
+          reason: "확정 주스탯 + 아케인포스 확보, 메소 대비 효율 최상", tone: "ok"
         });
       }
-
       const lowAut = syms.filter(s => s.kind === "AUT" && s.level < 11);
       if (lowAut.length) {
         const avgAut = (lowAut.reduce((a, b) => a + b.level, 0) / lowAut.length).toFixed(1);
         const minAut = [...lowAut].sort((a, b) => a.level - b.level)[0];
         recs.push({
-          priority: 90,
-          category: "어센틱심볼",
+          priority: 90, category: "어센틱심볼",
           target: `${minAut.name.replace(/^어센틱심볼\s*:\s*/, "")} 등 ${lowAut.length}종 (평균 Lv.${avgAut}/11)`,
-          action: "그란디스 일퀘 + 이벤트 어센틱 선택권 집중 투자 (포스 뻥튀기 구간 우선)",
-          reason: "상위 보스(칼로스/카링/힐데) 포스 1.25배 최종뎀 + 확정 주스탯 상승",
-          tone: "ok"
+          action: "그란디스 일퀘 + 이벤트 어센틱 선택권 집중 투자",
+          reason: "상위 보스(칼로스/카링/힐데) 포스 1.25배 최종뎀 + 확정 주스탯", tone: "ok"
         });
       }
-
-      // 2. HEXA Cores & HEXA Stats
       const lowCores = cores.filter(c => c.level > 0 && c.level < 10);
       const midCores = cores.filter(c => c.level >= 10 && c.level < 20);
       const highCores = cores.filter(c => c.level >= 20 && c.level < 30);
       if (lowCores.length) {
         const pick = [...lowCores].sort((a, b) => a.level - b.level)[0];
         recs.push({
-          priority: 88,
-          category: "HEXA 코어",
+          priority: 88, category: "HEXA 코어",
           target: `${pick.name} 등 저레벨 ${lowCores.length}개 (Lv.${pick.level}/30)`,
-          action: "주력 마스터리·스킬 코어 Lv.9~10 1차 구간 돌파 (12/30 쇼케이스 조각 선택권 활용)",
-          reason: "HEXA 1~9레벨 구간은 조각 대비 최종 딜 상승률이 가장 높은 가성비 구간",
-          tone: "accent"
+          action: "주력 마스터리·스킬 코어 Lv.9~10 구간 돌파 (12/30 쇼케이스 조각 활용)",
+          reason: "HEXA 1~9레벨 구간은 조각 대비 딜 상승률 최고 효율", tone: "accent"
         });
       } else if (midCores.length) {
         const pick = [...midCores].sort((a, b) => a.level - b.level)[0];
         recs.push({
-          priority: 82,
-          category: "HEXA 코어",
+          priority: 82, category: "HEXA 코어",
           target: `${pick.name} 등 중레벨 ${midCores.length}개 (Lv.${pick.level}/30)`,
           action: "주력 마스터리·오리진 코어 Lv.19~20 구간 돌파",
-          reason: "중반 스펙업 구간에서 스타포스 22성보다 안정적인 확정 딜 상승",
-          tone: "accent"
+          reason: "22성 도전보다 안정적인 확정 딜 상승 구간", tone: "accent"
         });
       } else if (highCores.length) {
         const pick = [...highCores].sort((a, b) => a.level - b.level)[0];
         recs.push({
-          priority: 72,
-          category: "HEXA 코어",
+          priority: 72, category: "HEXA 코어",
           target: `${pick.name} 외 ${highCores.length}개 (Lv.${pick.level}/30)`,
-          action: "주력 코어 Lv.30 만렙 마감 및 1/21 신규 6차·어셈블 스킬 조각 비축",
-          reason: "엔드 스펙 구간 핵심 최종뎀 확보",
-          tone: "accent"
+          action: "주력 코어 Lv.30 만렙 마감 및 1/21 신규 6차·어셈블 조각 비축",
+          reason: "엔드 스펙 구간 핵심 최종뎀 확보", tone: "accent"
         });
       }
-
       if (lv >= 260 && hStats.length < 3) {
         recs.push({
-          priority: 80,
-          category: "HEXA 스탯",
-          target: `현재 ${hStats.length}개 슬롯 개방 (12/17 헥사스탯 4 추가 예정)`,
-          action: "미개방 HEXA 스탯 슬롯 개방 및 메인 Lv.6+ 이상 유효 옵션 세팅",
-          reason: "적은 조각으로 크뎀·보공·공/마·주스탯을 동시 확보하는 고효율 구간",
-          tone: "accent"
+          priority: 80, category: "HEXA 스탯",
+          target: `현재 ${hStats.length}개 슬롯 개방 (12/17 헥사스탯 4 추가)`,
+          action: "미개방 HEXA 스탯 슬롯 개방 및 메인 Lv.6+ 유효 옵션 세팅",
+          reason: "적은 조각으로 크뎀·보공·공/마·주스탯 동시 확보", tone: "accent"
         });
       }
-
-      // 3. Stat Balance (IED / Crit Rate)
       const ied = parseFloat(st["방어율 무시"] || "0");
       const crit = parseFloat(st["크리티컬 확률"] || "0");
       if (crit > 0 && crit < 100) {
         recs.push({
-          priority: 87,
-          category: "스탯 밸런스",
+          priority: 87, category: "스탯 밸런스",
           target: `크리티컬 확률 ${crit}% (100% 미달)`,
-          action: "하이퍼스탯·유니온 점령·링크(팬텀/궁수)로 크확 100% 즉시 보정",
-          reason: "크확 100% 미달 시 크뎀 효율 급감, 무자본으로 즉시 해결 가능",
-          tone: "danger"
+          action: "하이퍼스탯·유니온·링크로 크확 100% 즉시 보정",
+          reason: "크확 100% 미달 시 크뎀 효율 급감, 무자본 즉시 해결", tone: "danger"
         });
       }
       if (ied > 0 && ied < 93) {
         recs.push({
-          priority: 84,
-          category: "스탯 밸런스",
-          target: `방어율 무시 ${ied}% (상위 보스 권장 93~95%+)`,
-          action: "유니온 점령·아티팩트·칠흑/여명 세트 또는 엠블렘 방무 1줄로 93%+ 확보",
-          reason: "방어율 300~380% 보스(검마/세렌/칼로스/힐데) 실전 딜 손실 직결",
-          tone: "warn"
+          priority: 84, category: "스탯 밸런스",
+          target: `방어율 무시 ${ied}% (권장 93~95%+)`,
+          action: "유니온 점령·아티팩트·칠흑/여명 또는 엠블렘 방무 1줄 확보",
+          reason: "상위 보스(검마/세렌/칼로스/힐데) 실전 딜 손실 직결", tone: "warn"
         });
       }
-
-      // 4. Equipment: WSE (무보엠), Starforce, Seed Ring, Genesis
       const wseWeak = eq.filter(it => (it.slot === "무기" || it.slot === "보조무기" || it.slot === "엠블렘") && (it.potential_grade !== "레전드리" || !it.additional_grade || it.additional_grade === "레어"));
       if (wseWeak.length) {
         const w = wseWeak[0];
         recs.push({
-          priority: isBeautySource ? 55 : 86,
-          category: "무보엠 잠재",
-          target: `${w.slot} · ${w.name} (잠재 ${w.potential_grade||"없음"} / 에디 ${w.additional_grade||"없음"})`,
-          action: isBeautySource
-            ? "12/17 교가화 패치 및 1/21 직변 이후 최종 본캐에 투자 (지금은 보류)"
-            : "무보엠 레전드리 2~3줄 + 에디 에픽/유니크 공(마) 2줄 이상 우선 확보",
-          reason: "무보엠 공/마·보공·방무 잠재는 전 부위 중 딜 기여도 1순위",
-          tone: isBeautySource ? "warn" : "danger"
+          priority: isBeautySource ? 55 : 86, category: "무보엠 잠재",
+          target: `${w.slot} · ${w.name} (${w.potential_grade||"없음"} / 에디 ${w.additional_grade||"없음"})`,
+          action: isBeautySource ? "12/17 교가화 및 1/21 직변 이후 최종 본캐에 투자 (보류)" : "무보엠 레전드리 2~3줄 + 에디 에픽/유니크 공(마) 2줄 확보",
+          reason: "전 부위 중 딜 기여도 1순위", tone: isBeautySource ? "warn" : "danger"
         });
       }
-
       const targetSf = cp >= 70000000 ? 22 : cp >= 40000000 ? 18 : 17;
       const sfCandidates = eq.filter(it => {
         const slot = it.slot || "";
@@ -1582,139 +1525,326 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
         const isEv = /테네브리스|어웨이크|글로리온|딥다크|어드벤처|카오스 링|이터널 플레임|시드|리스트레인트|컨티뉴어스|웨폰퍼프/.test(name);
         return !NON_STARFORCE_SLOTS.has(slot) && !isEv && Number(it.special_ring_level || 0) === 0 && Number(it.starforce || 0) < targetSf;
       }).sort((a, b) => Number(a.starforce || 0) - Number(b.starforce || 0));
-
       if (sfCandidates.length) {
         const lowest = sfCandidates[0];
         const nextMilestone = Number(lowest.starforce || 0) < 17 ? "17성" : Number(lowest.starforce || 0) < 18 ? "18성" : "22성";
         recs.push({
-          priority: isBeautySource ? 50 : (Number(lowest.starforce || 0) < 17 ? 85 : 76),
-          category: "스타포스",
+          priority: isBeautySource ? 50 : (Number(lowest.starforce || 0) < 17 ? 85 : 76), category: "스타포스",
           target: `${lowest.slot} · ${lowest.name} (${lowest.starforce}★, 미달 ${sfCandidates.length}부위)`,
           action: `샤타포스/썬데이 이벤트 시 ${nextMilestone} 강화 또는 완제품 교체`,
-          reason: `${nextMilestone} 구간 돌파 시 공/마·주스탯 대폭 상승 (전투력 직결)`,
-          tone: Number(lowest.starforce || 0) < 17 ? "danger" : "warn"
+          reason: `${nextMilestone} 돌파 시 공/마·주스탯 대폭 상승`, tone: Number(lowest.starforce || 0) < 17 ? "danger" : "warn"
         });
       }
-
       const seedRings = eq.filter(it => Number(it.special_ring_level || 0) > 0);
       if (cp >= 40000000 && (!seedRings.length || seedRings.every(r => Number(r.special_ring_level) < 4))) {
         const curSeed = seedRings[0];
         recs.push({
-          priority: 79,
-          category: "시드링",
+          priority: 79, category: "시드링",
           target: curSeed ? `${curSeed.name} Lv.${curSeed.special_ring_level}` : "특수 스킬 반지 미착용",
-          action: "직업 극딜/평딜 구조에 맞춰 리스트레인트 또는 컨티뉴어스 4레벨 확보",
-          reason: "상위 보스(하드 루윌~세렌/칼로스/힐데) 실전 딜 압축률 최상",
-          tone: "accent"
+          action: "리스트레인트 또는 컨티뉴어스 4레벨 확보",
+          reason: "상위 보스 실전 딜 압축률 최상", tone: "accent"
         });
       }
-
       const weapon = eq.find(it => it.slot === "무기");
       if (weapon && !weapon.name.includes("제네시스") && cp >= 50000000) {
         recs.push({
-          priority: 81,
-          category: "제네시스 해방",
+          priority: 81, category: "제네시스 해방",
           target: `현재 무기: ${weapon.name}`,
-          action: "주간 보스 어둠의 흔적 수급 (또는 제네시스 패스 ×3)으로 해방 완제품 최우선 확보",
-          reason: "최종뎀 10% + 파괴의 얄다바오트 + 기본 공/마 압도적 격차",
-          tone: "accent"
+          action: "어둠의 흔적 수급(또는 제네시스 패스 ×3)으로 해방 완제품 확보",
+          reason: "최종뎀 10% + 기본 공/마 압도적 격차", tone: "accent"
         });
       }
-
       const artLv = Number(charObj.union?.artifact_level || 0);
       if (artLv > 0 && artLv < 50) {
         recs.push({
-          priority: 65,
-          category: "유니온 아티팩트",
-          target: `아티팩트 Lv.${artLv} / 50`,
-          action: "주간 미션·보스 스페셜 미션으로 아티팩트 Lv.50 달성 (계정 전체 적용)",
-          reason: "보공·방무·크뎀·공/마·벞지·드메 전 캐릭터 공용 영구 스펙",
-          tone: "ok"
+          priority: 65, category: "아티팩트",
+          target: `유니온 아티팩트 Lv.${artLv} / 50`,
+          action: "주간·보스 스페셜 미션으로 Lv.50 달성 (계정 전체 적용)",
+          reason: "전 캐릭터 공용 영구 스펙", tone: "ok"
         });
       }
-
-      recs.sort((a, b) => b.priority - a.priority);
-      return recs.slice(0, 5);
+      return recs.sort((a, b) => b.priority - a.priority).slice(0, 5);
     }
 
-    // Roster Rendering
+    // PAGE 0: Home Hub
+    function renderHome() {
+      const now = new Date();
+      document.getElementById("homeDateMeta").textContent = now.toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric", weekday: "short" });
+
+      const totalPhase = PHASE_DATA.reduce((a, p) => a + p.items.length, 0);
+      const donePhase = PHASE_DATA.reduce((a, p) => a + p.items.filter(i => state.checks[i.id]).length, 0);
+      const phasePct = totalPhase ? Math.round((donePhase / totalPhase) * 100) : 0;
+
+      const totalWk = WEEKLY_TODOS.length;
+      const doneWk = WEEKLY_TODOS.filter(w => state.weeklyChecks[w.id]).length;
+
+      const nextEvent = SCHEDULE_ITEMS.find(s => calcDday(s.date).diff >= 0) || SCHEDULE_ITEMS[SCHEDULE_ITEMS.length - 1];
+      const nextDd = calcDday(nextEvent.date);
+
+      document.getElementById("homeHubGrid").innerHTML = `
+        <div class="hub-item" data-go="plan">
+          <div class="hub-top">
+            <span class="hub-label">실행 계획 · 체크리스트</span>
+            <span class="hub-arrow">들어가기 →</span>
+          </div>
+          <div>
+            <div class="hub-main">루트 ${state.route} · ${phasePct}% 완료</div>
+            <div class="hub-sub">${state.route === "A" ? "선 해방 완제품 → 1/21 직변" : "해방 미진행 → 1/21 직변 → 후 해방"} (${donePhase}/${totalPhase})</div>
+          </div>
+          <div class="bar-wrap"><div class="bar-fill ok" style="width:${phasePct}%"></div></div>
+        </div>
+
+        <div class="hub-item" data-go="spec">
+          <div class="hub-top">
+            <span class="hub-label">스펙업 · 다음 스펙업 추천</span>
+            <span class="hub-arrow">들어가기 →</span>
+          </div>
+          <div>
+            <div class="hub-main">4캐릭 맞춤 추천 &amp; 투자 기준</div>
+            <div class="hub-sub">직변 전 보조·엠블렘 과투자 금지 · 부위별 처리표</div>
+          </div>
+        </div>
+
+        <div class="hub-item" data-go="boss">
+          <div class="hub-top">
+            <span class="hub-label">보스 · 해방 · 주간 숙제</span>
+            <span class="hub-arrow">들어가기 →</span>
+          </div>
+          <div>
+            <div class="hub-main">제네시스 시뮬 · 주간 숙제 ${doneWk}/${totalWk}</div>
+            <div class="hub-sub">${state.genPass ? "제네시스 패스(×3) 적용 중" : "기본 해방 기준"} · 시즌 보스 힐데</div>
+          </div>
+        </div>
+
+        <div class="hub-item" data-go="rules">
+          <div class="hub-top">
+            <span class="hub-label">쇼케이스 · 일정 · 내 메모</span>
+            <span class="hub-arrow">들어가기 →</span>
+          </div>
+          <div>
+            <div class="hub-main"><span class="${nextDd.cls} num">${nextDd.text}</span> ${esc(nextEvent.short)}</div>
+            <div class="hub-sub">에메랄드 3만점 · 뷰티/직변 규칙 · @메이플스토리맑음 로그</div>
+          </div>
+        </div>
+      `;
+
+      const chars = rosterData.characters || [];
+      const homeRoster = document.getElementById("homeRosterList");
+      if (!chars.length) {
+        homeRoster.innerHTML = `<div class="pad t-muted">캐릭터 데이터가 없습니다. 상단 '동기화' 버튼으로 4캐릭을 불러오세요.</div>`;
+      } else {
+        homeRoster.innerHTML = chars.map(c => {
+          const r1 = buildSpecUpRecommendations(c)[0];
+          return `
+            <div class="list-row" data-jump-char="${esc(c.name)}">
+              <div style="display:flex; align-items:center; gap:14px; min-width:0;">
+                ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" style="width:44px; height:44px; object-fit:contain;" />` : ""}
+                <div style="min-width:0;">
+                  <div><strong>${esc(c.name)}</strong> <span class="t-muted" style="font-size:12.5px;">Lv.${c.level} · ${esc(c.class)}</span></div>
+                  <div class="t-dim" style="font-size:12.5px; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                    ${r1 ? `<span class="t-${r1.tone}">[${esc(r1.category)}]</span> ${esc(r1.action)}` : ""}
+                  </div>
+                </div>
+              </div>
+              <div style="text-align:right; white-space:nowrap;">
+                <div class="num t-accent" style="font-weight:700;">${fmtKoreanCP(c.combat_power)}</div>
+                <div class="t-muted" style="font-size:12px;">상세 보기 →</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("homeScheduleList").innerHTML = SCHEDULE_ITEMS.map(it => {
+        const dd = calcDday(it.date);
+        return `
+          <div class="list-row" data-go="rules" data-sub="schedule">
+            <div>
+              <strong>${esc(it.short)}</strong>
+              <span class="t-muted num" style="margin-left:8px; font-size:12.5px;">${esc(it.label)}</span>
+            </div>
+            <span class="num ${dd.cls}" style="font-weight:700;">${dd.text}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // PAGE 1: Plan & Route
+    function renderRoute() {
+      document.querySelectorAll(".route-box").forEach(box => box.classList.toggle("selected", box.dataset.route === state.route));
+      document.getElementById("routeTagA").textContent = state.route === "A" ? "선택됨" : "";
+      document.getElementById("routeTagB").textContent = state.route === "B" ? "선택됨" : "";
+      const callout = document.getElementById("routeCallout");
+      if (state.route === "A") {
+        callout.className = "notice warn";
+        callout.innerHTML = `<strong>루트 A 선택 중:</strong> 12/17 패치노트에서 제네시스 패스(×3)로 5주 내 완제품 해방 및 체인지 스크롤 지원 여부를 반드시 확인하세요.`;
+      } else {
+        callout.className = "notice ok";
+        callout.innerHTML = `<strong>루트 B 선택 중:</strong> 해방 초기화 리스크 0%. 12/17~1/20은 260+6차와 에메랄드 30,000점 확보에 집중하고, 1/21 본캐 직변 직후 해방을 시작합니다.`;
+      }
+    }
+    document.getElementById("routeSelector").addEventListener("click", e => {
+      const box = e.target.closest(".route-box");
+      if (!box) return;
+      state.route = box.dataset.route;
+      saveState(); renderRoute(); renderHome();
+    });
+
+    function renderPhases() {
+      const container = document.getElementById("phaseChecklists");
+      let total = 0, done = 0;
+      container.innerHTML = PHASE_DATA.map(phase => {
+        let pDone = 0;
+        phase.items.forEach(it => { total++; if (state.checks[it.id]) { done++; pDone++; } });
+        const pct = Math.round((pDone / phase.items.length) * 100);
+        return `
+          <div class="section">
+            <div class="sec-head">
+              <span class="sec-title">${esc(phase.title)}</span>
+              <span class="num t-muted">${pDone} / ${phase.items.length} (${pct}%)</span>
+            </div>
+            <div class="surface">
+              <div class="bar-wrap"><div class="bar-fill ${pct===100?'ok':''}" style="width:${pct}%"></div></div>
+              ${phase.items.map(it => {
+                const isDone = !!state.checks[it.id];
+                return `
+                  <label class="check-row ${isDone ? 'done' : ''}">
+                    <input type="checkbox" data-check="${it.id}" ${isDone ? 'checked' : ''} />
+                    <span class="check-text">${esc(it.text)}</span>
+                    <span class="check-meta">${esc(it.tag)}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+      const allPct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("phaseSummaryText").textContent = `${done} / ${total} 완료 (${allPct}%)`;
+    }
+    document.getElementById("phaseChecklists").addEventListener("change", e => {
+      const id = e.target.dataset.check;
+      if (!id) return;
+      state.checks[id] = e.target.checked;
+      saveState(); renderPhases(); renderHome();
+    });
+
+    function renderPatchVerify() {
+      document.getElementById("patchVerifyList").innerHTML = PATCH_VERIFY_ITEMS.map(it => {
+        const isDone = !!state.patchChecks[it.id];
+        return `
+          <label class="check-row ${isDone ? 'done' : ''}">
+            <input type="checkbox" data-pv="${it.id}" ${isDone ? 'checked' : ''} />
+            <span class="check-text">${esc(it.text)}</span>
+            <span class="check-meta ${isDone ? 't-ok' : 't-warn'}">${isDone ? '검증완료' : '12/17 확인'}</span>
+          </label>
+        `;
+      }).join("");
+    }
+    document.getElementById("patchVerifyList").addEventListener("change", e => {
+      const id = e.target.dataset.pv;
+      if (!id) return;
+      state.patchChecks[id] = e.target.checked;
+      saveState(); renderPatchVerify();
+    });
+
+    // PAGE 2 & 3: Spec Summary + Roster (Directory / Compare / Dedicated Character Page)
+    function renderSpecSummary() {
+      const chars = rosterData.characters || [];
+      const el = document.getElementById("specRecSummaryBody");
+      if (!chars.length) {
+        el.innerHTML = `<div class="pad t-muted">캐릭터 데이터가 없습니다. 상단 '동기화' 버튼으로 불러오세요.</div>`;
+        return;
+      }
+      el.innerHTML = chars.map(c => {
+        const recs = buildSpecUpRecommendations(c);
+        const r1 = recs[0];
+        const r2 = recs[1];
+        return `
+          <div class="list-row" data-jump-char="${esc(c.name)}">
+            <div style="min-width:0; flex:1;">
+              <div style="margin-bottom:4px;">
+                <strong>${esc(c.name)}</strong>
+                <span class="t-muted" style="margin-left:6px; font-size:12.5px;">Lv.${c.level} ${esc(c.class)} · <span class="num t-accent">${fmtKoreanCP(c.combat_power)}</span></span>
+              </div>
+              <div style="font-size:13.5px;">
+                ${r1 ? `<span class="t-${r1.tone}">[1순위 · ${esc(r1.category)}]</span> <strong>${esc(r1.action)}</strong>` : "-"}
+              </div>
+              ${r2 ? `<div class="t-dim" style="font-size:12.5px; margin-top:2px;">[2순위 · ${esc(r2.category)}] ${esc(r2.action)}</div>` : ""}
+            </div>
+            <span class="t-muted" style="white-space:nowrap; font-size:12.5px;">TOP 5 보기 →</span>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderRoster() {
       const chars = rosterData.characters || [];
-      document.getElementById("syncMeta").textContent = `동기화: ${rosterData.synced_at || "-"}`;
-
-      // Spec-up Tab 4-Char Recommendation Summary
-      const specRecEl = document.getElementById("specRecSummaryBody");
-      if (specRecEl) {
-        if (!chars.length) {
-          specRecEl.innerHTML = `<div class="panel-pad t-muted">캐릭터 데이터가 없습니다. 상단 '즉시 동기화'로 불러오세요.</div>`;
-        } else {
-          specRecEl.innerHTML = `
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:92px">닉네임</th>
-                  <th style="width:110px">레벨 · 전투력</th>
-                  <th style="width:96px">1순위 분야</th>
-                  <th>다음 스펙업 1순위 추천</th>
-                  <th>2순위 추천</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${chars.map(c => {
-                  const recs = buildSpecUpRecommendations(c);
-                  const r1 = recs[0];
-                  const r2 = recs[1];
-                  return `
-                    <tr style="cursor:pointer;" data-jump-char="${esc(c.name)}">
-                      <td><strong>${esc(c.name)}</strong><div class="t-muted" style="font-size:11px;">${esc(c.class)}</div></td>
-                      <td class="num">Lv.${c.level}<div class="t-accent">${fmtKoreanCP(c.combat_power)}</div></td>
-                      <td class="${r1 ? 't-' + r1.tone : 't-muted'}">${r1 ? esc(r1.category) : "-"}</td>
-                      <td>${r1 ? `<strong>${esc(r1.action)}</strong><div class="t-dim" style="font-size:11.5px;">${esc(r1.target)}</div>` : "-"}</td>
-                      <td class="t-dim" style="font-size:11.5px;">${r2 ? `[${esc(r2.category)}] ${esc(r2.action)}` : "-"}</td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
-            </table>
-          `;
-        }
-      }
-
-      // Rail Roster
-      const railRoster = document.getElementById("railRosterList");
-      if (!chars.length) {
-        railRoster.innerHTML = `<div class="t-muted" style="font-size:12px;">데이터 없음 (즉시 동기화 필요)</div>`;
-      } else {
-        railRoster.innerHTML = chars.map(c => `
-          <div class="dday-row" style="cursor:pointer;" data-jump-char="${esc(c.name)}">
-            <span><strong>${esc(c.name)}</strong> <span class="t-muted">Lv.${c.level}</span></span>
-            <span class="num t-accent">${fmtKoreanCP(c.combat_power)}</span>
-          </div>
-        `).join("");
-      }
-
-      // Sub-tabs
-      const subTabs = document.getElementById("charSubTabs");
-      const tabNames = [...chars.map(c => c.name), "__COMPARE__"];
-      if (!tabNames.includes(state.activeCharTab) && chars.length) state.activeCharTab = chars[0].name;
-      subTabs.innerHTML = tabNames.map(t => {
-        const label = t === "__COMPARE__" ? "캐릭터 비교 (4인)" : t;
-        return `<button class="sub-tab ${state.activeCharTab === t ? 'active' : ''}" data-ctab="${esc(t)}">${esc(label)}</button>`;
-      }).join("");
+      document.getElementById("syncMeta").textContent = `마지막 API 동기화: ${rosterData.synced_at || "-"}`;
+      renderSpecSummary();
 
       const container = document.getElementById("rosterContent");
       if (!chars.length) {
-        container.innerHTML = `<div class="callout warn">불러온 캐릭터 데이터가 없습니다. 상단 우측 <strong>즉시 동기화</strong> 버튼으로 4캐릭을 조회하세요.</div>`;
+        container.innerHTML = `
+          <button class="back-link" data-go="home">← 홈으로</button>
+          <div class="notice warn">불러온 캐릭터 데이터가 없습니다. 상단 <strong>동기화</strong> 버튼으로 4캐릭을 조회하세요.</div>
+        `;
         return;
       }
 
-      if (state.activeCharTab === "__COMPARE__") {
+      // Directory View (List of 4 characters)
+      if (state.rosterView === "list") {
         container.innerHTML = `
-          <div class="sec-head">
-            <span class="sec-title">엘리시움 4캐릭 스펙 · 외형 · 다음 스펙업 통합 비교</span>
-            <span class="sec-sub">행 클릭 시 해당 캐릭터 상세 진단으로 이동</span>
+          <button class="back-link" data-go="home">← 홈으로</button>
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">내 캐릭터 (엘리시움 4인)</h1>
+              <p class="page-desc">캐릭터를 클릭하면 해당 캐릭터의 스펙·외형·스펙업 추천·장비·HEXA 페이지로 들어갑니다.</p>
+            </div>
+            <button data-rview="compare">4캐릭 한눈에 비교</button>
           </div>
-          <div class="panel">
+          <div class="surface">
+            ${chars.map(c => {
+              const r1 = buildSpecUpRecommendations(c)[0];
+              const b = c.beauty || {};
+              return `
+                <div class="list-row" data-jump-char="${esc(c.name)}">
+                  <div style="display:flex; align-items:center; gap:18px; min-width:0;">
+                    ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" style="width:56px; height:56px; object-fit:contain;" />` : ""}
+                    <div style="min-width:0;">
+                      <div style="font-size:15.5px;">
+                        <strong>${esc(c.name)}</strong>
+                        <span class="t-dim" style="font-size:13px; margin-left:8px;">Lv.${c.level} · ${esc(c.class)}</span>
+                      </div>
+                      <div class="t-muted" style="font-size:12.5px; margin-top:2px;">
+                        외형: ${esc(b.hair?.name || "-")} / ${esc(b.face?.name || "-")} / ${esc(b.skin?.name || "-")}
+                      </div>
+                      ${r1 ? `<div style="font-size:13px; margin-top:4px;"><span class="t-${r1.tone}">[${esc(r1.category)}]</span> ${esc(r1.action)}</div>` : ""}
+                    </div>
+                  </div>
+                  <div style="text-align:right; white-space:nowrap;">
+                    <div class="num t-accent" style="font-size:15px; font-weight:700;">${fmtKoreanCP(c.combat_power)}</div>
+                    <div class="t-muted" style="font-size:12px; margin-top:2px;">페이지 열기 →</div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      // Compare View
+      if (state.rosterView === "compare") {
+        container.innerHTML = `
+          <button class="back-link" data-rview="list">← 캐릭터 목록으로</button>
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">4캐릭 스펙 비교</h1>
+              <p class="page-desc">행을 클릭하면 해당 캐릭터 상세 페이지로 이동합니다.</p>
+            </div>
+          </div>
+          <div class="surface">
             <table>
               <thead>
                 <tr>
@@ -1727,15 +1857,12 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
                   <th class="r">크뎀</th>
                   <th class="r">HEXA 총Lv</th>
                   <th>다음 스펙업 1순위</th>
-                  <th>현재 외형</th>
                 </tr>
               </thead>
               <tbody>
                 ${chars.map(c => {
                   const st = c.stats || {};
                   const hexaSum = (c.hexa?.cores || []).reduce((a, b) => a + Number(b.level || 0), 0);
-                  const b = c.beauty || {};
-                  const beautyStr = `${b.hair?.name || "-"} / ${b.face?.name || "-"}`;
                   const r1 = buildSpecUpRecommendations(c)[0];
                   return `
                     <tr style="cursor:pointer;" data-jump-char="${esc(c.name)}">
@@ -1747,8 +1874,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
                       <td class="r num">${esc(st["방어율 무시"] || "0")}%</td>
                       <td class="r num">${esc(st["크리티컬 데미지"] || "0")}%</td>
                       <td class="r num">${hexaSum}</td>
-                      <td style="font-size:11.5px;">${r1 ? `<span class="t-${r1.tone}">[${esc(r1.category)}]</span> ${esc(r1.target)}` : "-"}</td>
-                      <td class="t-dim" style="font-size:11.5px;">${esc(beautyStr)}</td>
+                      <td style="font-size:12.5px;">${r1 ? `<span class="t-${r1.tone}">[${esc(r1.category)}]</span> ${esc(r1.target)}` : "-"}</td>
                     </tr>
                   `;
                 }).join("")}
@@ -1759,7 +1885,8 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
         return;
       }
 
-      const c = chars.find(x => x.name === state.activeCharTab) || chars[0];
+      // Dedicated Single Character Page
+      const c = chars.find(x => x.name === state.rosterView) || chars[0];
       const st = c.stats || {};
       const b = c.beauty || {};
       const hairMix = b.hair?.mix_color && Number(b.hair?.mix_rate) > 0 ? ` (${b.hair.base_color}/${b.hair.mix_color} ${b.hair.mix_rate}%)` : "";
@@ -1767,129 +1894,142 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
       const weaknesses = getTopWeaknesses(c);
       const specRecs = buildSpecUpRecommendations(c);
       const isBeautySource = c.name === "설아델루";
-
       const symbols = c.symbols || [];
       const arcSyms = symbols.filter(s => s.kind === "ARC");
       const autSyms = symbols.filter(s => s.kind === "AUT");
       const hexaCores = c.hexa?.cores || [];
       const hexaStats = c.hexa?.stats || [];
 
-      container.innerHTML = `
-        <div class="char-hero">
-          <div class="char-sprite">
-            ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" />` : `<span class="t-muted">이미지 없음</span>`}
-          </div>
-          <div class="char-info">
-            <div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-              <div>
-                <strong style="font-size:16px;">${esc(c.name)}</strong>
-                <span class="t-dim" style="margin-left:6px;">${esc(c.world)} · ${esc(c.gender)} · ${esc(c.class)} · Lv.${c.level} (${esc(c.exp_rate)}%)</span>
-              </div>
-              <div class="num" style="font-size:15px; font-weight:700; color:var(--accent);">전투력 ${fmtKoreanCP(c.combat_power)} <span class="t-muted" style="font-size:11.5px;">(${fmtNum(c.combat_power)})</span></div>
+      let bodyHtml = "";
+      if (state.charSubTab === "overview") {
+        bodyHtml = `
+          <div class="section">
+            <div class="sec-head">
+              <span class="sec-title">다음 스펙업 추천 TOP 5</span>
+              <span class="sec-sub">가성비 · 우선순위 기준</span>
             </div>
-            <div class="kv-grid">
-              <div class="kv-item"><span class="kv-k">보스 데미지 / 방무</span><span class="kv-v">${esc(st["보스 몬스터 데미지"]||0)}% / ${esc(st["방어율 무시"]||0)}%</span></div>
-              <div class="kv-item"><span class="kv-k">크확 / 크뎀</span><span class="kv-v">${esc(st["크리티컬 확률"]||0)}% / ${esc(st["크리티컬 데미지"]||0)}%</span></div>
-              <div class="kv-item"><span class="kv-k">유니온 / 아티팩트</span><span class="kv-v">${fmtNum(c.union?.level)} / Lv.${c.union?.artifact_level||0}</span></div>
-              <div class="kv-item"><span class="kv-k">드롭 / 메획 / 쿨감</span><span class="kv-v">${esc(st["아이템 드롭률"]||0)}% / ${esc(st["메소 획득량"]||0)}% / -${esc(st["재사용 대기시간 감소 (초)"]||0)}초</span></div>
-              <div class="kv-item"><span class="kv-k">STR / DEX / INT / LUK</span><span class="kv-v">${fmtNum(st.STR)} / ${fmtNum(st.DEX)} / ${fmtNum(st.INT)} / ${fmtNum(st.LUK)}</span></div>
-              <div class="kv-item"><span class="kv-k">공격력 / 마력</span><span class="kv-v">${fmtNum(st["공격력"])} / ${fmtNum(st["마력"])}</span></div>
-              <div class="kv-item"><span class="kv-k">아케인 / 어센틱 포스</span><span class="kv-v">${esc(st["아케인포스"]||0)} / ${esc(st["어센틱포스"]||0)}</span></div>
-              <div class="kv-item"><span class="kv-k">스타포스 / 무릉 / 길드</span><span class="kv-v">${esc(st["스타포스"]||0)}성 / ${c.dojang_best_floor||"-"}층 / ${esc(c.guild||"-")}</span></div>
+            <div class="surface">
+              ${specRecs.length ? `
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:68px" class="c">순위</th>
+                      <th style="width:115px">분야</th>
+                      <th>다음 추천 액션 &amp; 현재 상태</th>
+                      <th style="width:260px">효율 · 근거</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${specRecs.map((r, idx) => `
+                      <tr>
+                        <td class="c num"><strong>${idx + 1}순위</strong></td>
+                        <td class="t-${r.tone}">${esc(r.category)}</td>
+                        <td>
+                          <div><strong>${esc(r.action)}</strong></div>
+                          <div class="t-muted" style="font-size:12.5px; margin-top:2px;">${esc(r.target)}</div>
+                        </td>
+                        <td class="t-dim" style="font-size:12.5px;">${esc(r.reason)}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              ` : `<div class="pad t-ok">주요 스펙업 항목이 대부분 완료되었습니다.</div>`}
             </div>
           </div>
-          <div class="char-beauty">
-            <div style="font-weight:700; margin-bottom:6px; border-bottom:1px solid var(--border); padding-bottom:4px;">
-              현재 외형 (Beauty) ${isBeautySource ? '<span class="t-ok">· 12/17 이전 원본</span>' : ''}
-            </div>
-            <div style="margin-bottom:4px;"><span class="t-muted">헤어:</span> <strong>${esc(b.hair?.name || "-")}</strong><span class="t-dim">${esc(hairMix)}</span></div>
-            <div style="margin-bottom:4px;"><span class="t-muted">성형:</span> <strong>${esc(b.face?.name || "-")}</strong><span class="t-dim">${esc(faceMix)}</span></div>
-            <div><span class="t-muted">피부:</span> <strong>${esc(b.skin?.name || "-")}</strong></div>
-            ${isBeautySource ? `<div style="margin-top:8px; padding-top:6px; border-top:1px dotted var(--border); font-size:11.5px; color:var(--warn);">12/17 뷰티 익스프레스로 챌섭 신규 여캐 아델 무료 이전 대상</div>` : ''}
-          </div>
-        </div>
 
-        <div class="section">
-          <div class="sec-head">
-            <span class="sec-title">다음 스펙업 추천 TOP 5 (가성비 · 우선순위)</span>
-            <span class="sec-sub">심볼·HEXA·스탯 밸런스·스타포스·잠재·시드링·해방 종합 분석</span>
+          <div class="section">
+            <div class="sec-head">
+              <span class="sec-title">자동 장비 진단 · 약점 TOP 5</span>
+              <button class="ghost" data-charsub="equip">전체 장비 보기 →</button>
+            </div>
+            <div class="surface">
+              ${weaknesses.length ? `
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:56px" class="c">순위</th>
+                      <th style="width:110px">부위</th>
+                      <th>장착 아이템</th>
+                      <th>진단 사유</th>
+                      <th style="width:185px">권장 조치</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${weaknesses.map((w, idx) => `
+                      <tr>
+                        <td class="c num"><strong>#${idx + 1}</strong></td>
+                        <td>${esc(w.slot)}</td>
+                        <td><strong>${esc(w.name)}</strong> ${w.starforce ? `<span class="num t-dim">(${w.starforce}★)</span>` : ""}</td>
+                        <td class="${w.diag.level === 'danger' ? 't-danger' : 't-warn'}">${esc(w.diag.summary)}</td>
+                        <td class="t-dim">${(w.slot === "보조무기" || w.slot === "엠블렘") && isBeautySource ? "챌섭 직변 후 투자" : w.starforce < 17 && !NON_STARFORCE_SLOTS.has(w.slot) ? "샤타포스 17~18성" : "잠재/에디 업그레이드"}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              ` : `<div class="pad t-ok">주요 약점 부위가 발견되지 않았습니다.</div>`}
+            </div>
           </div>
-          <div class="panel">
-            ${specRecs.length ? `
+        `;
+      } else if (state.charSubTab === "equip") {
+        bodyHtml = `
+          <div class="section">
+            <div class="sec-head">
+              <span class="sec-title">장착 장비 전체 (${(c.equipment||[]).length}부위)</span>
+              <span class="sec-sub">[L] 레전드리 · [U] 유니크 · [E] 에픽 · [R] 레어</span>
+            </div>
+            <div class="surface">
               <table>
                 <thead>
                   <tr>
-                    <th style="width:52px" class="c">우선</th>
-                    <th style="width:105px">분야</th>
-                    <th style="width:220px">현재 상태</th>
-                    <th>다음 추천 액션</th>
-                    <th style="width:240px">효율 · 근거</th>
+                    <th style="width:96px">부위</th>
+                    <th>아이템명</th>
+                    <th class="c" style="width:62px">스타</th>
+                    <th>잠재능력</th>
+                    <th>에디셔널</th>
+                    <th style="width:160px">진단</th>
                   </tr>
                 </thead>
                 <tbody>
-                  ${specRecs.map((r, idx) => `
-                    <tr>
-                      <td class="c num"><strong>${idx + 1}순위</strong></td>
-                      <td class="t-${r.tone}">${esc(r.category)}</td>
-                      <td>${esc(r.target)}</td>
-                      <td><strong>${esc(r.action)}</strong></td>
-                      <td class="t-dim" style="font-size:11.5px;">${esc(r.reason)}</td>
-                    </tr>
-                  `).join("")}
+                  ${(c.equipment || []).map(it => {
+                    const diag = diagnoseItem(it, c.combat_power);
+                    const diagCls = diag.level === "danger" ? "t-danger" : diag.level === "warn" ? "t-warn" : "t-ok";
+                    const pStr = it.potential?.length ? `${gradeShort(it.potential_grade)} ${esc(it.potential.join(" / "))}` : `<span class="t-muted">-</span>`;
+                    const aStr = it.additional?.length ? `${gradeShort(it.additional_grade)} ${esc(it.additional.join(" / "))}` : `<span class="t-muted">-</span>`;
+                    return `
+                      <tr>
+                        <td class="t-dim">${esc(it.slot)}</td>
+                        <td>
+                          <strong>${esc(it.name)}</strong>
+                          ${it.soul_name ? `<div style="font-size:12px; color:var(--text-muted);">${esc(it.soul_name)} (${esc(it.soul_option)})</div>` : ""}
+                        </td>
+                        <td class="c num">${it.starforce ? it.starforce + "★" : "-"}</td>
+                        <td style="font-size:12.5px;">${pStr}</td>
+                        <td style="font-size:12.5px;">${aStr}</td>
+                        <td class="${diagCls}" style="font-size:12.5px;">${esc(diag.summary)}</td>
+                      </tr>
+                    `;
+                  }).join("")}
                 </tbody>
               </table>
-            ` : `<div class="panel-pad t-ok">현재 기준 주요 스펙업 항목이 대부분 완료되었습니다.</div>`}
+            </div>
           </div>
-        </div>
-
-        <div class="section">
-          <div class="sec-head">
-            <span class="sec-title">자동 장비 진단 · 약점 TOP 5</span>
-            <span class="sec-sub">스타포스·잠재·에디잠재·시드링 기준 자동 스코어링</span>
-          </div>
-          <div class="panel">
-            ${weaknesses.length ? `
-              <table>
-                <thead>
-                  <tr>
-                    <th style="width:48px" class="c">순위</th>
-                    <th style="width:110px">부위</th>
-                    <th>장착 아이템</th>
-                    <th>진단 사유</th>
-                    <th style="width:180px">권장 조치</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${weaknesses.map((w, idx) => `
-                    <tr>
-                      <td class="c num"><strong>#${idx + 1}</strong></td>
-                      <td>${esc(w.slot)}</td>
-                      <td><strong>${esc(w.name)}</strong> ${w.starforce ? `<span class="num t-dim">(${w.starforce}★)</span>` : ""}</td>
-                      <td class="${w.diag.level === 'danger' ? 't-danger' : 't-warn'}">${esc(w.diag.summary)}</td>
-                      <td class="t-dim">${(w.slot === "보조무기" || w.slot === "엠블렘") && isBeautySource ? "챌섭 이전 후 직변 뒤 투자" : w.starforce < 17 && !NON_STARFORCE_SLOTS.has(w.slot) ? "샤타포스 17~18성 우선" : "잠재/에디 등급 업그레이드"}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            ` : `<div class="panel-pad t-ok">주요 약점 부위가 발견되지 않았습니다.</div>`}
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-bottom:18px;">
-          <div class="section" style="margin-bottom:0;">
+        `;
+      } else {
+        bodyHtml = `
+          <div class="section">
             <div class="sec-head">
               <span class="sec-title">HEXA 코어 진행률 (Lv / 30)</span>
               <span class="sec-sub num">총 ${hexaCores.reduce((a,b)=>a+b.level,0)} / ${hexaCores.length * 30}</span>
             </div>
-            <div class="panel">
+            <div class="surface">
               ${hexaCores.length ? `
                 <table>
                   <thead>
                     <tr>
                       <th>코어명</th>
-                      <th style="width:76px">구분</th>
-                      <th style="width:110px">진행률</th>
-                      <th class="r" style="width:52px">Lv</th>
+                      <th style="width:90px">구분</th>
+                      <th style="width:180px">진행률</th>
+                      <th class="r" style="width:72px">Lv</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1897,39 +2037,39 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
                       const pct = Math.min(100, Math.round((hc.level / 30) * 100));
                       return `
                         <tr>
-                          <td>${esc(hc.name)}</td>
-                          <td class="t-dim" style="font-size:11.5px;">${esc(hc.type.replace(" 코어",""))}</td>
-                          <td style="vertical-align:middle;"><div class="bar-wrap"><div class="bar-fill ${pct===100?'ok':''}" style="width:${pct}%"></div></div></td>
-                          <td class="r num">${hc.level}/30</td>
+                          <td><strong>${esc(hc.name)}</strong></td>
+                          <td class="t-dim">${esc(hc.type.replace(" 코어",""))}</td>
+                          <td><div class="bar-wrap"><div class="bar-fill ${pct===100?'ok':''}" style="width:${pct}%"></div></div></td>
+                          <td class="r num">${hc.level} / 30</td>
                         </tr>
                       `;
                     }).join("")}
                   </tbody>
                 </table>
-              ` : `<div class="panel-pad t-muted">6차 HEXA 코어 정보 없음</div>`}
+              ` : `<div class="pad t-muted">HEXA 코어 정보 없음</div>`}
               ${hexaStats.length ? `
-                <div style="padding:8px 10px; border-top:1px solid var(--border); background:var(--bg-sub); font-size:11.5px;">
+                <div style="padding:14px 18px; border-top:1px solid var(--border); background:var(--surface-2); font-size:13px;">
                   <strong>HEXA 스탯:</strong>
-                  ${hexaStats.map((hs, i) => `<span style="margin-left:8px;" class="num">[${i+1}] ${esc(hs.main)} Lv.${hs.main_lv} / ${esc(hs.sub1)} Lv.${hs.sub1_lv} / ${esc(hs.sub2)} Lv.${hs.sub2_lv}</span>`).join("")}
+                  ${hexaStats.map((hs, i) => `<span style="margin-left:12px;" class="num">[${i+1}] ${esc(hs.main)} Lv.${hs.main_lv} / ${esc(hs.sub1)} Lv.${hs.sub1_lv} / ${esc(hs.sub2)} Lv.${hs.sub2_lv}</span>`).join("")}
                 </div>
               ` : ""}
             </div>
           </div>
 
-          <div class="section" style="margin-bottom:0;">
+          <div class="section">
             <div class="sec-head">
               <span class="sec-title">심볼 진행률 (ARC Lv/20 · AUT Lv/11)</span>
               <span class="sec-sub num">ARC ${arcSyms.reduce((a,b)=>a+b.force,0)} · AUT ${autSyms.reduce((a,b)=>a+b.force,0)}</span>
             </div>
-            <div class="panel">
+            <div class="surface">
               ${symbols.length ? `
                 <table>
                   <thead>
                     <tr>
-                      <th style="width:46px">구분</th>
+                      <th style="width:68px">구분</th>
                       <th>심볼명</th>
-                      <th style="width:110px">진행률</th>
-                      <th class="r" style="width:56px">Lv</th>
+                      <th style="width:180px">진행률</th>
+                      <th class="r" style="width:78px">Lv</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1939,102 +2079,83 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
                       return `
                         <tr>
                           <td class="num ${sy.kind === 'AUT' ? 't-accent' : 't-dim'}">${sy.kind}</td>
-                          <td>${esc(shortName)}</td>
-                          <td style="vertical-align:middle;"><div class="bar-wrap"><div class="bar-fill ${pct===100?'ok':''}" style="width:${pct}%"></div></div></td>
-                          <td class="r num">${sy.level}/${sy.max_level}</td>
+                          <td><strong>${esc(shortName)}</strong></td>
+                          <td><div class="bar-wrap"><div class="bar-fill ${pct===100?'ok':''}" style="width:${pct}%"></div></div></td>
+                          <td class="r num">${sy.level} / ${sy.max_level}</td>
                         </tr>
                       `;
                     }).join("")}
                   </tbody>
                 </table>
-              ` : `<div class="panel-pad t-muted">심볼 정보 없음</div>`}
+              ` : `<div class="pad t-muted">심볼 정보 없음</div>`}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <button class="back-link" style="margin-bottom:0;" data-rview="list">← 캐릭터 목록으로</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            ${chars.map(x => `<button class="${x.name === c.name ? 'primary' : ''}" style="padding:4px 10px; font-size:12.5px;" data-jump-char="${esc(x.name)}">${esc(x.name)}</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="char-header">
+          <div class="char-avatar">
+            ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" />` : `<span class="t-muted">이미지 없음</span>`}
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:12px;">
+              <div>
+                <h1 style="font-size:21px; font-weight:700; display:inline;">${esc(c.name)}</h1>
+                <span class="t-dim" style="margin-left:10px;">${esc(c.world)} · ${esc(c.gender)} · ${esc(c.class)} · Lv.${c.level} (${esc(c.exp_rate)}%)</span>
+              </div>
+              <div class="num t-accent" style="font-size:18px; font-weight:700;">전투력 ${fmtKoreanCP(c.combat_power)}</div>
+            </div>
+            <div class="t-dim" style="font-size:13px; margin-top:8px;">
+              외형: <strong>${esc(b.hair?.name || "-")}</strong>${esc(hairMix)} · <strong>${esc(b.face?.name || "-")}</strong>${esc(faceMix)} · <strong>${esc(b.skin?.name || "-")}</strong>
+              ${isBeautySource ? ` <span class="t-warn">(12/17 챌섭 무료 이전 원본)</span>` : ""}
+            </div>
+            <div class="stat-strip">
+              <div><div class="stat-k">보공 / 방무</div><div class="stat-v">${esc(st["보스 몬스터 데미지"]||0)}% / ${esc(st["방어율 무시"]||0)}%</div></div>
+              <div><div class="stat-k">크확 / 크뎀</div><div class="stat-v">${esc(st["크리티컬 확률"]||0)}% / ${esc(st["크리티컬 데미지"]||0)}%</div></div>
+              <div><div class="stat-k">유니온 / 아티팩트</div><div class="stat-v">${fmtNum(c.union?.level)} / Lv.${c.union?.artifact_level||0}</div></div>
+              <div><div class="stat-k">아케인 / 어센틱</div><div class="stat-v">${esc(st["아케인포스"]||0)} / ${esc(st["어센틱포스"]||0)}</div></div>
             </div>
           </div>
         </div>
 
-        <div class="section">
-          <div class="sec-head">
-            <span class="sec-title">장착 장비 전체 목록 &amp; 자동 진단 (${(c.equipment||[]).length}부위)</span>
-            <span class="sec-sub">[L] 레전드리 · [U] 유니크 · [E] 에픽 · [R] 레어</span>
-          </div>
-          <div class="panel">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:92px">부위</th>
-                  <th>아이템명</th>
-                  <th class="c" style="width:50px">스타</th>
-                  <th>잠재능력</th>
-                  <th>에디셔널</th>
-                  <th style="width:160px">진단</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${(c.equipment || []).map(it => {
-                  const diag = diagnoseItem(it, c.combat_power);
-                  const diagCls = diag.level === "danger" ? "t-danger" : diag.level === "warn" ? "t-warn" : "t-ok";
-                  const pStr = it.potential?.length ? `${gradeShort(it.potential_grade)} ${esc(it.potential.join(" / "))}` : `<span class="t-muted">-</span>`;
-                  const aStr = it.additional?.length ? `${gradeShort(it.additional_grade)} ${esc(it.additional.join(" / "))}` : `<span class="t-muted">-</span>`;
-                  return `
-                    <tr>
-                      <td class="t-dim">${esc(it.slot)}</td>
-                      <td>
-                        <strong>${esc(it.name)}</strong>
-                        ${it.soul_name ? `<div style="font-size:11px; color:var(--text-muted);">${esc(it.soul_name)} (${esc(it.soul_option)})</div>` : ""}
-                      </td>
-                      <td class="c num">${it.starforce ? it.starforce + "★" : "-"}</td>
-                      <td style="font-size:11.5px;">${pStr}</td>
-                      <td style="font-size:11.5px;">${aStr}</td>
-                      <td class="${diagCls}" style="font-size:11.5px;">${esc(diag.summary)}</td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
-            </table>
-          </div>
+        <div class="sub-nav">
+          <button class="sub-btn ${state.charSubTab === 'overview' ? 'active' : ''}" data-charsub="overview">스펙업 추천 · 약점 진단</button>
+          <button class="sub-btn ${state.charSubTab === 'equip' ? 'active' : ''}" data-charsub="equip">장착 장비 (${(c.equipment||[]).length})</button>
+          <button class="sub-btn ${state.charSubTab === 'hexa' ? 'active' : ''}" data-charsub="hexa">HEXA · 심볼</button>
         </div>
+
+        ${bodyHtml}
       `;
     }
 
-    document.getElementById("charSubTabs").addEventListener("click", e => {
-      const btn = e.target.closest(".sub-tab");
-      if (!btn) return;
-      state.activeCharTab = btn.dataset.ctab;
-      saveState();
-      renderRoster();
-    });
-    document.body.addEventListener("click", e => {
-      const jump = e.target.closest("[data-jump-char]");
-      if (!jump) return;
-      state.activeCharTab = jump.dataset.jumpChar;
-      activateTab("roster");
-      renderRoster();
-    });
-
-    // Boss & Liberation Simulator
+    // PAGE 4: Boss & Liberation
     function renderBossSim() {
-      const chkGenPass = document.getElementById("chkGenPass");
-      const inpNeed = document.getElementById("inpNeedTraces");
-      const inpWeeks = document.getElementById("inpAvailWeeks");
-      chkGenPass.checked = !!state.genPass;
-      inpNeed.value = state.needTraces;
-      inpWeeks.value = state.availWeeks;
+      document.getElementById("chkGenPass").checked = !!state.genPass;
+      document.getElementById("inpNeedTraces").value = state.needTraces;
+      document.getElementById("inpAvailWeeks").value = state.availWeeks;
 
       const mult = state.genPass ? 3 : 1;
       let weeklyTraces = 0;
 
-      const tbody = document.getElementById("bossTableBody");
-      tbody.innerHTML = BOSS_LIST.map(b => {
+      document.getElementById("bossTableBody").innerHTML = BOSS_LIST.map(b => {
         const sel = state.bossSel[b.id] || { on: b.defaultOn, party: 1 };
         const gained = sel.on ? Math.floor((b.traces / sel.party) * mult) : 0;
         weeklyTraces += gained;
         return `
           <tr>
-            <td class="c"><input type="checkbox" data-boss-on="${b.id}" ${sel.on ? "checked" : ""} /></td>
-            <td>${esc(b.name)}</td>
+            <td class="c"><input type="checkbox" data-boss-on="${b.id}" ${sel.on ? "checked" : ""} style="width:16px;height:16px;accent-color:var(--accent);" /></td>
+            <td><strong>${esc(b.name)}</strong></td>
             <td class="r num">${b.traces}</td>
             <td class="c">
-              <select data-boss-party="${b.id}" style="padding:2px 4px; width:56px;">
+              <select data-boss-party="${b.id}" style="padding:4px 8px; width:68px;">
                 ${[1,2,3,4,5,6].map(p => `<option value="${p}" ${sel.party===p?'selected':''}>${p}인</option>`).join("")}
               </select>
             </td>
@@ -2050,23 +2171,17 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
 
       const resBox = document.getElementById("libSimResult");
       if (weeklyTraces === 0) {
-        resBox.className = "callout warn";
+        resBox.className = "notice warn";
         resBox.innerHTML = `주간 보스를 1개 이상 선택하세요.`;
       } else {
-        resBox.className = canFinish ? "callout ok" : "callout danger";
+        resBox.className = canFinish ? "notice ok" : "notice danger";
         resBox.innerHTML = `
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-            <span>주간 획득 흔적: <strong class="num">${fmtNum(weeklyTraces)}</strong> ${state.genPass ? '(패스 ×3 적용)' : '(기본 ×1)'}</span>
-            <span>예상 소요: <strong class="num">${reqWeeks}주</strong> (1/21 전 가용 ${avail}주)</span>
-          </div>
-          <div style="margin-top:4px;">
-            판정: <strong>${canFinish ? "1/21 전 완제품 해방 가능 → 루트 A 검토 가능" : "1/21 전 완제품 해방 불가/부족 → 루트 B (선 직변 후 해방) 권장"}</strong>
-          </div>
+          <div>주간 획득 흔적: <strong class="num">${fmtNum(weeklyTraces)}</strong> ${state.genPass ? '(패스 ×3 적용)' : '(기본 ×1)'} · 예상 소요: <strong class="num">${reqWeeks}주</strong> (1/21 전 가용 ${avail}주)</div>
+          <div style="margin-top:4px;">판정: <strong>${canFinish ? "1/21 전 완제품 해방 가능 → 루트 A 검토 가능" : "1/21 전 완제품 해방 불가/부족 → 루트 B (선 직변 후 해방) 권장"}</strong></div>
         `;
       }
     }
-
-    document.getElementById("chkGenPass").addEventListener("change", e => { state.genPass = e.target.checked; saveState(); renderBossSim(); });
+    document.getElementById("chkGenPass").addEventListener("change", e => { state.genPass = e.target.checked; saveState(); renderBossSim(); renderHome(); });
     document.getElementById("inpNeedTraces").addEventListener("input", e => { state.needTraces = Number(e.target.value) || 6500; saveState(); renderBossSim(); });
     document.getElementById("inpAvailWeeks").addEventListener("input", e => { state.availWeeks = Number(e.target.value) || 5; saveState(); renderBossSim(); });
     document.getElementById("bossTableBody").addEventListener("change", e => {
@@ -2082,10 +2197,8 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
       }
     });
 
-    // Weekly Todo List
     function renderWeeklyTodos() {
-      const el = document.getElementById("weeklyTodoList");
-      el.innerHTML = WEEKLY_TODOS.map(it => {
+      document.getElementById("weeklyTodoList").innerHTML = WEEKLY_TODOS.map(it => {
         const isDone = !!state.weeklyChecks[it.id];
         return `
           <label class="check-row ${isDone ? 'done' : ''}">
@@ -2100,31 +2213,14 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
       const id = e.target.dataset.wk;
       if (!id) return;
       state.weeklyChecks[id] = e.target.checked;
-      saveState();
-      renderWeeklyTodos();
+      saveState(); renderWeeklyTodos(); renderHome();
     });
     document.getElementById("btnResetWeekly").addEventListener("click", () => {
-      state.weeklyChecks = {};
-      saveState();
-      renderWeeklyTodos();
+      state.weeklyChecks = {}; saveState(); renderWeeklyTodos(); renderHome();
     });
 
-    // Schedule & Rail D-Day
+    // PAGE 5: Schedules & Settings
     function renderSchedules() {
-      const now = new Date();
-      const kstStr = now.toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
-      document.getElementById("railToday").textContent = kstStr;
-
-      document.getElementById("railDdays").innerHTML = SCHEDULE_ITEMS.map(item => {
-        const dd = calcDday(item.date);
-        return `
-          <div class="dday-row">
-            <span>${esc(item.short)}</span>
-            <span class="dday-val ${dd.cls}">${dd.text}</span>
-          </div>
-        `;
-      }).join("");
-
       document.getElementById("showcaseScheduleBody").innerHTML = SCHEDULE_ITEMS.map(item => {
         const dd = calcDday(item.date);
         return `
@@ -2132,30 +2228,17 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
             <td class="num"><strong>${esc(item.label)}</strong></td>
             <td class="c num ${dd.cls}"><strong>${dd.text}</strong></td>
             <td>${esc(item.cat)}</td>
-            <td>${esc(item.desc)}</td>
+            <td class="t-dim">${esc(item.desc)}</td>
           </tr>
         `;
       }).join("");
     }
 
-    // Settings & Memo
     function bindSettings() {
-      const fields = [
-        ["cfgMainNick", "mainNick"],
-        ["cfgGender", "gender"],
-        ["cfgChallNick", "challNick"],
-        ["cfgCandidates", "candidates"],
-        ["cfgGoal", "goal"],
-        ["cfgBudget", "budget"],
-        ["cfgMemo", "memo"]
-      ];
-      fields.forEach(([elId, key]) => {
+      [["cfgMainNick","mainNick"],["cfgGender","gender"],["cfgChallNick","challNick"],["cfgCandidates","candidates"],["cfgGoal","goal"],["cfgBudget","budget"],["cfgMemo","memo"]].forEach(([elId, key]) => {
         const el = document.getElementById(elId);
         el.value = state.cfg[key] || "";
-        el.addEventListener("input", () => {
-          state.cfg[key] = el.value;
-          saveState();
-        });
+        el.addEventListener("input", () => { state.cfg[key] = el.value; saveState(); });
       });
     }
 
@@ -2182,7 +2265,6 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
         document.getElementById("cfgFeedback").textContent = "클립보드 복사 실패 (브라우저 권한 확인).";
       }
     });
-
     document.getElementById("btnExportJson").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
@@ -2190,19 +2272,15 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
       a.download = "maple_challengers_s5_backup.json";
       a.click();
     });
-
     document.getElementById("btnImportJson").addEventListener("click", () => {
       const inp = document.createElement("input");
-      inp.type = "file";
-      inp.accept = ".json";
+      inp.type = "file"; inp.accept = ".json";
       inp.onchange = async () => {
         const file = inp.files[0];
         if (!file) return;
         try {
-          const txt = await file.text();
-          state = { ...defaultState(), ...JSON.parse(txt) };
-          saveState();
-          initAll();
+          state = { ...defaultState(), ...JSON.parse(await file.text()) };
+          saveState(); initAll();
           document.getElementById("cfgFeedback").textContent = "설정 백업을 복원했습니다.";
         } catch {
           document.getElementById("cfgFeedback").textContent = "JSON 형식이 올바르지 않습니다.";
@@ -2210,16 +2288,13 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
       };
       inp.click();
     });
-
     document.getElementById("btnResetAll").addEventListener("click", () => {
       if (!confirm("체크리스트와 개인 설정을 모두 초기화할까요?")) return;
-      state = defaultState();
-      saveState();
-      initAll();
+      state = defaultState(); saveState(); initAll();
       document.getElementById("cfgFeedback").textContent = "초기화되었습니다.";
     });
 
-    // Live Nexon Open API Sync in Browser
+    // Live Nexon API Sync Modal
     const syncModal = document.getElementById("syncModal");
     const syncLog = document.getElementById("syncProgressLog");
     const inpApiKey = document.getElementById("inpApiKey");
@@ -2238,16 +2313,10 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
 
     async function nxGet(path, params, apiKey) {
       const qs = new URLSearchParams(params).toString();
-      const resp = await fetch(`https://open.api.nexon.com/maplestory/v1${path}?${qs}`, {
-        headers: { "x-nxopen-api-key": apiKey }
-      });
-      if (!resp.ok) {
-        if (resp.status === 400 || resp.status === 404) return null;
-        throw new Error(`HTTP ${resp.status} (${path})`);
-      }
+      const resp = await fetch(`https://open.api.nexon.com/maplestory/v1${path}?${qs}`, { headers: { "x-nxopen-api-key": apiKey } });
+      if (!resp.ok) { if (resp.status === 400 || resp.status === 404) return null; throw new Error(`HTTP ${resp.status} (${path})`); }
       return resp.json();
     }
-
     function appendLog(msg) {
       syncLog.textContent += (syncLog.textContent ? "\n" : "") + msg;
       syncLog.scrollTop = syncLog.scrollHeight;
@@ -2260,16 +2329,14 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
       else localStorage.removeItem(API_KEY_STORE);
 
       const btn = document.getElementById("btnRunSync");
-      btn.disabled = true;
-      syncLog.textContent = "";
+      btn.disabled = true; syncLog.textContent = "";
       appendLog("4캐릭 실시간 동기화 시작...");
-
       try {
         const fetched = [];
         for (const name of TARGET_CHARS) {
-          appendLog(`[${name}] OCID 조회 중...`);
+          appendLog(`[${name}] 조회 중...`);
           const idRes = await nxGet("/id", { character_name: name }, apiKey);
-          if (!idRes?.ocid) { appendLog(`  -> 실패`); continue; }
+          if (!idRes?.ocid) { appendLog("  -> 실패"); continue; }
           const ocid = idRes.ocid;
           const [basic, statRes, eqRes, beautyRes, symRes, hexaRes, hexaStatRes, unionRes, dojangRes] = await Promise.all([
             nxGet("/character/basic", { ocid }, apiKey),
@@ -2288,77 +2355,45 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
           const hair = beautyRes?.character_hair || {};
           const face = beautyRes?.character_face || {};
           const skin = beautyRes?.character_skin || {};
-
           const hexaStats = [];
           ["character_hexa_stat_core", "character_hexa_stat_core_2", "character_hexa_stat_core_3"].forEach(k => {
             (hexaStatRes?.[k] || []).forEach(st => {
-              if (st.main_stat_name) {
-                hexaStats.push({
-                  slot: st.slot_id || k,
-                  main: st.main_stat_name, main_lv: Number(st.main_stat_level || 0),
-                  sub1: st.sub_stat_name_1, sub1_lv: Number(st.sub_stat_level_1 || 0),
-                  sub2: st.sub_stat_name_2, sub2_lv: Number(st.sub_stat_level_2 || 0),
-                  grade: Number(st.stat_grade || 0)
-                });
-              }
+              if (st.main_stat_name) hexaStats.push({ slot: st.slot_id || k, main: st.main_stat_name, main_lv: Number(st.main_stat_level||0), sub1: st.sub_stat_name_1, sub1_lv: Number(st.sub_stat_level_1||0), sub2: st.sub_stat_name_2, sub2_lv: Number(st.sub_stat_level_2||0), grade: Number(st.stat_grade||0) });
             });
           });
-
           fetched.push({
-            name: basic?.character_name || name,
-            ocid,
-            world: basic?.world_name || "",
-            gender: basic?.character_gender || "",
-            class: basic?.character_class || "",
-            level: Number(basic?.character_level || 0),
-            exp_rate: basic?.character_exp_rate || "0",
-            guild: basic?.character_guild_name || "",
-            image: basic?.character_image || "",
-            combat_power: cp,
-            stats: statMap,
+            name: basic?.character_name || name, ocid, world: basic?.world_name || "", gender: basic?.character_gender || "",
+            class: basic?.character_class || "", level: Number(basic?.character_level || 0), exp_rate: basic?.character_exp_rate || "0",
+            guild: basic?.character_guild_name || "", image: basic?.character_image || "", combat_power: cp, stats: statMap,
             beauty: {
               hair: { name: hair.hair_name || "", base_color: hair.base_color || "", mix_color: hair.mix_color || "", mix_rate: hair.mix_rate || "" },
               face: { name: face.face_name || "", base_color: face.base_color || "", mix_color: face.mix_color || "", mix_rate: face.mix_rate || "" },
               skin: { name: skin.skin_name || beautyRes?.character_skin_name || "", color_style: skin.color_style || "" }
             },
             equipment: (eqRes?.item_equipment || []).map(it => ({
-              part: it.item_equipment_part || "",
-              slot: it.item_equipment_slot || "",
-              name: it.item_name || "",
-              starforce: Number(it.starforce || 0),
-              potential_grade: it.potential_option_grade || "",
+              part: it.item_equipment_part || "", slot: it.item_equipment_slot || "", name: it.item_name || "",
+              starforce: Number(it.starforce || 0), potential_grade: it.potential_option_grade || "",
               potential: [it.potential_option_1, it.potential_option_2, it.potential_option_3].filter(Boolean),
               additional_grade: it.additional_potential_option_grade || "",
               additional: [it.additional_potential_option_1, it.additional_potential_option_2, it.additional_potential_option_3].filter(Boolean),
-              soul_name: it.soul_name || "",
-              soul_option: it.soul_option || "",
-              special_ring_level: Number(it.special_ring_level || 0)
+              soul_name: it.soul_name || "", soul_option: it.soul_option || "", special_ring_level: Number(it.special_ring_level || 0)
             })),
             symbols: (symRes?.symbol || []).map(s => {
               const kind = (s.symbol_name || "").includes("어센틱") ? "AUT" : "ARC";
               return { name: s.symbol_name || "", kind, level: Number(s.symbol_level || 0), max_level: kind === "AUT" ? 11 : 20, force: Number(s.symbol_force || 0) };
             }),
-            hexa: {
-              cores: (hexaRes?.character_hexa_core_equipment || []).map(hc => ({ name: hc.hexa_core_name || "", level: Number(hc.hexa_core_level || 0), type: hc.hexa_core_type || "" })),
-              stats: hexaStats
-            },
-            union: {
-              level: Number(unionRes?.union_level || 0),
-              grade: unionRes?.union_grade || "",
-              artifact_level: Number(unionRes?.union_artifact_level || 0)
-            },
+            hexa: { cores: (hexaRes?.character_hexa_core_equipment || []).map(hc => ({ name: hc.hexa_core_name || "", level: Number(hc.hexa_core_level || 0), type: hc.hexa_core_type || "" })), stats: hexaStats },
+            union: { level: Number(unionRes?.union_level || 0), grade: unionRes?.union_grade || "", artifact_level: Number(unionRes?.union_artifact_level || 0) },
             dojang_best_floor: Number(dojangRes?.dojang_best_floor || 0)
           });
-          appendLog(`  -> 완료: Lv.${basic?.character_level || 0} ${basic?.character_class || ""} / 전투력 ${fmtKoreanCP(cp)}`);
+          appendLog(`  -> 완료: Lv.${basic?.character_level || 0} ${basic?.character_class || ""} / ${fmtKoreanCP(cp)}`);
         }
-
         const now = new Date();
         const kst = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
         const pad = n => String(n).padStart(2, "0");
-        const syncedAt = `${kst.getFullYear()}-${pad(kst.getMonth()+1)}-${pad(kst.getDate())} ${pad(kst.getHours())}:${pad(kst.getMinutes())} KST`;
-        rosterData = { synced_at: syncedAt, source: "Browser Live Sync", characters: fetched };
+        rosterData = { synced_at: `${kst.getFullYear()}-${pad(kst.getMonth()+1)}-${pad(kst.getDate())} ${pad(kst.getHours())}:${pad(kst.getMinutes())} KST`, source: "Browser Live Sync", characters: fetched };
         localStorage.setItem(ROSTER_CACHE_KEY, JSON.stringify(rosterData));
-        renderRoster();
+        renderHome(); renderRoster();
         appendLog("전체 동기화 완료!");
       } catch (err) {
         appendLog("오류 발생: " + (err.message || err));
@@ -2369,15 +2404,16 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
 
     function initAll() {
       applyTheme();
-      activateTab(state.activeTab);
       renderRoute();
       renderPhases();
       renderPatchVerify();
-      renderRoster();
       renderBossSim();
       renderWeeklyTodos();
       renderSchedules();
       bindSettings();
+      renderHome();
+      renderRoster();
+      goPage(state.activePage, { keepView: true });
     }
 
     initAll();
