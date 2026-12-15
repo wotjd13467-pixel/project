@@ -907,7 +907,7 @@
           </div>
 
           <div class="tabs">
-            <button class="tab-btn active" data-specsub="rec">내 4캐릭 맞춤 추천</button>
+            <button class="tab-btn active" data-specsub="rec">내 본섭 3캐릭 맞춤 추천</button>
             <button class="tab-btn" data-specsub="ucham">유챔 스펙업 계단</button>
             <button class="tab-btn" data-specsub="bossguide">보스별 스펙업 가이드</button>
             <button class="tab-btn" data-specsub="roadmap">직변 전/후 3단계 순서</button>
@@ -915,10 +915,10 @@
           </div>
 
           <div id="specSubRec">
-            <div class="banner danger">
-              <strong>절대 원칙:</strong> 자유 전직 전까지 <strong>보조무기 · 엠블렘 과투자 금지</strong>. 캐릭터를 클릭하면 TOP 5 상세 추천으로 이동합니다.
+            <div class="banner ok" style="margin-bottom:16px;">
+              <strong>본섭(엘리시움) 3캐릭 맞춤 추천:</strong> 환산 보스 프리셋 · 2026 본섭 메타(에테 17성 · 아케인 18성 · AUT/레벨 페널티 제거 · HEXA 저렙 꿀구간) 기준으로 자동 진단합니다. 캐릭터 카드를 클릭하면 상세 화면으로 이동합니다.
             </div>
-            <div class="card" id="specRecSummaryBody"></div>
+            <div id="specRecSummaryBody"></div>
           </div>
 
           <div id="specSubRoadmap" style="display:none;">
@@ -1028,21 +1028,9 @@
             <div class="section">
               <div class="sec-head">
                 <span class="sec-title">유니온 챔피언 등급별 평가전 &amp; 스펙업 계단 (B → SSS)</span>
-                <span class="sec-sub" id="uchamTableModeSub">회수 빌드 기준</span>
+                <span class="sec-sub" id="uchamTableModeSub">등급을 클릭하면 상세 세팅 · 체크리스트 화면으로 이동합니다</span>
               </div>
-              <div class="card">
-                <table>
-                  <thead>
-                    <tr>
-                      <th style="width:115px">등급 · 평가전</th>
-                      <th style="width:155px">실전 컷 · 패널티</th>
-                      <th style="width:165px">레벨 · 심볼 · HEXA</th>
-                      <th>선택 빌드별 상세 세팅 (무보엠 · 방어구 · 장신구 · 회수/효율 팁)</th>
-                    </tr>
-                  </thead>
-                  <tbody id="uchamLadderTableBody"></tbody>
-                </table>
-              </div>
+              <div id="uchamLadderContainer"></div>
             </div>
 
             <div class="grid-2">
@@ -1906,6 +1894,8 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       uchamSimChar: "큔랄",
       uchamSimChecks: {},
       uchamSimExtraFd: {},
+      uchamGrade: null,
+      uchamLadderChecks: {},
       bestCP: {},
       cfg: {
         mainNick: "설아델루", gender: "여", challNick: "",
@@ -1933,6 +1923,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
           bossStageChecks: { ...(parsed.bossStageChecks || {}) },
           uchamSimChecks: { ...(parsed.uchamSimChecks || {}) },
           uchamSimExtraFd: { ...(parsed.uchamSimExtraFd || {}) },
+          uchamLadderChecks: { ...(parsed.uchamLadderChecks || {}) },
           bestCP: { ...(parsed.bestCP || {}) }
         };
       } catch { return defaultState(); }
@@ -2209,36 +2200,50 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       const recs = [], cp = getDisplayCP(charObj), lv = Number(charObj.level || 0);
       const st = charObj.stats || {}, eq = getCharEquipment(charObj), syms = charObj.symbols || [];
       const cores = charObj.hexa?.cores || [], hStats = charObj.hexa?.stats || [];
+      const autTotal = Number(st["어센틱포스"] || 0);
       const isBeautySource = charObj.name === "설아델루";
       if (isBeautySource) recs.push({ priority: 100, category: "챌섭 전략", target: "본섭 설아델루 (12/17 뷰티 이전 원본)", action: "본섭 장비·보조·엠블렘 메소 투자 중단 → 12/17 챌섭 신규 여캐 아델에 집중", reason: "외형 무료 이전 후 챌섭 캐릭터 육성 우선", tone: "maple" });
+      if (!isBeautySource && lv < 280 && autTotal < 250) {
+        recs.push({ priority: 99, category: "레벨 · 포스", target: `현재 Lv.${lv} · AUT ${autTotal} (하세렌 LV·F 페널티)`, action: "Lv.280(아르테리아) + AUT 250 달성 (포스 1.25배)", reason: "어센틱 11렙 과투자 없이 최종뎀 약 +25% 즉시 확보", tone: "danger" });
+      }
+      if (!isBeautySource) {
+        const lowArcane = eq.filter(it => (it.name || "").includes("아케인셰이드") && !NON_STARFORCE_SLOTS.has(it.slot || "") && it.slot !== "무기" && Number(it.starforce || 0) < 17);
+        if (lowArcane.length) {
+          recs.push({ priority: 97, category: "아케인 18성", target: `${lowArcane.map(x => `${x.slot}(${x.starforce}★)`).join(" · ")}`, action: "챌섭 마스터 18성권 3장(리프 후) 또는 샤타 18성 마감", reason: "10성 아케인 → 18성 직행 시 최종뎀 약 +9.5%", tone: "danger" });
+        }
+        const lowEternel = eq.filter(it => (it.name || "").includes("에테르넬") && Number(it.starforce || 0) < 17);
+        if (lowEternel.length) {
+          recs.push({ priority: 95, category: "에테르넬 17성", target: `${lowEternel.map(x => `${x.slot}(${x.starforce}★)`).join(" · ")}`, action: `샤타포스 시 에테르넬 ${lowEternel.length}부위 17성 업글`, reason: "10~12성 에테 → 17성 돌파가 본섭 가성비 최상 (회수 가능)", tone: "primary" });
+        }
+      }
       const lowArc = syms.filter(s => s.kind === "ARC" && s.level < 20);
       if (lowArc.length) {
         const minArc = [...lowArc].sort((a, b) => a.level - b.level)[0];
-        recs.push({ priority: 92, category: "아케인심볼", target: `${minArc.name.replace(/^아케인심볼\s*:\s*/,"")} 외 ${lowArc.length}종 (최저 Lv.${minArc.level}/20)`, action: "주간퀘·일퀘 및 선택권으로 전 부위 Lv.20 만렙 마감", reason: "확정 주스탯 + 아케인포스, 메소 대비 효율 최상", tone: "ok" });
+        recs.push({ priority: 91, category: "아케인심볼", target: `${minArc.name.replace(/^아케인심볼\s*:\s*/,"")} 외 ${lowArc.length}종 (최저 Lv.${minArc.level}/20)`, action: "주간퀘·일퀘 및 선택권으로 전 부위 Lv.20 만렙 마감", reason: "확정 주스탯 + 아케인포스, 메소 대비 효율 최상", tone: "ok" });
       }
       const lowAut = syms.filter(s => s.kind === "AUT" && s.level < 11);
-      if (lowAut.length) {
+      if (lowAut.length && autTotal < 350 && !(lv < 280 && autTotal < 250)) {
         const avgAut = (lowAut.reduce((a, b) => a + b.level, 0) / lowAut.length).toFixed(1);
         const minAut = [...lowAut].sort((a, b) => a.level - b.level)[0];
-        recs.push({ priority: 90, category: "어센틱심볼", target: `${minAut.name.replace(/^어센틱심볼\s*:\s*/,"")} 등 ${lowAut.length}종 (평균 Lv.${avgAut}/11)`, action: "그란디스 일퀘 + 이벤트 어센틱 선택권 집중 투자", reason: "상위 보스(칼로스/카링/힐데) 포스 1.25배 최종뎀", tone: "ok" });
+        recs.push({ priority: 89, category: "어센틱심볼", target: `AUT ${autTotal} → 목표 350 (${minAut.name.replace(/^어센틱심볼\s*:\s*/,"")} 등 평균 Lv.${avgAut})`, action: "일퀘·이벤트 선택권으로 보스 요구치 +50(1.25배)까지 성장", reason: "11렙 세금 금지 · 포스 1.25배 컷까지만 가성비 투자", tone: "ok" });
       }
       const lowCores = cores.filter(c => c.level > 0 && c.level < 10);
       const midCores = cores.filter(c => c.level >= 10 && c.level < 20);
       const highCores = cores.filter(c => c.level >= 20 && c.level < 30);
       if (lowCores.length) {
         const pick = [...lowCores].sort((a, b) => a.level - b.level)[0];
-        recs.push({ priority: 88, category: "HEXA 코어", target: `${pick.name} 등 저레벨 ${lowCores.length}개 (Lv.${pick.level}/30)`, action: "주력 마스터리·스킬 코어 Lv.9~10 구간 돌파", reason: "조각 대비 딜 상승률 최고 가성비 구간", tone: "primary" });
+        recs.push({ priority: 93, category: "HEXA 코어", target: `${pick.name} 등 저레벨 ${lowCores.length}개 (Lv.${pick.level}/30)`, action: "공짜·이벤트 조각으로 주력 마스터리·강화코어 Lv.9~10 돌파", reason: "조각 대비 딜 상승률 최고 가성비 구간 (+14% 최종뎀)", tone: "primary" });
       } else if (midCores.length) {
         const pick = [...midCores].sort((a, b) => a.level - b.level)[0];
-        recs.push({ priority: 82, category: "HEXA 코어", target: `${pick.name} 등 중레벨 ${midCores.length}개 (Lv.${pick.level}/30)`, action: "주력 마스터리·오리진 코어 Lv.19~20 구간 돌파", reason: "22성 도전보다 안정적인 확정 딜 상승", tone: "primary" });
+        recs.push({ priority: 86, category: "HEXA 코어", target: `${pick.name} 등 중레벨 ${midCores.length}개 (Lv.${pick.level}/30)`, action: "주력 마스터리·오리진 코어 Lv.19~20 구간 돌파", reason: "22성 도전보다 안정적인 확정 딜 상승", tone: "primary" });
       } else if (highCores.length) {
         const pick = [...highCores].sort((a, b) => a.level - b.level)[0];
-        recs.push({ priority: 72, category: "HEXA 코어", target: `${pick.name} 외 ${highCores.length}개 (Lv.${pick.level}/30)`, action: "주력 코어 Lv.30 만렙 및 신규 어셈블 조각 비축", reason: "엔드 구간 핵심 최종뎀 확보", tone: "primary" });
+        recs.push({ priority: 72, category: "HEXA 코어", target: `${pick.name} 외 ${highCores.length}개 (Lv.${pick.level}/30)`, action: "주력 코어 Lv.30 만렙 및 1/21 신규 어셈블 조각 비축", reason: "엔드 구간 핵심 최종뎀 확보", tone: "primary" });
       }
       if (lv >= 260 && hStats.length < 3) recs.push({ priority: 80, category: "HEXA 스탯", target: `현재 ${hStats.length}개 슬롯 개방 (12/17 헥사4 추가)`, action: "미개방 HEXA 스탯 개방 및 메인 Lv.6+ 세팅", reason: "적은 조각으로 크뎀·보공·공/마 동시 확보", tone: "primary" });
       const ied = parseFloat(st["방어율 무시"] || "0"), crit = parseFloat(st["크리티컬 확률"] || "0");
       if (crit > 0 && crit < 100) recs.push({ priority: 87, category: "스탯 밸런스", target: `크리티컬 확률 ${crit}%`, action: "하이퍼스탯·유니온·링크로 크확 100% 보정", reason: "무자본 즉시 해결 가능", tone: "danger" });
-      if (ied > 0 && ied < 93) recs.push({ priority: 84, category: "스탯 밸런스", target: `방어율 무시 ${ied}% (권장 93~95%+)`, action: "유니온·아티팩트·엠블렘 방무 1줄로 93%+ 확보", reason: "상위 보스 실전 딜 손실 방지", tone: "warn" });
+      if (ied > 0 && ied < 93) recs.push({ priority: 90, category: "방무 · 보약", target: `방어율 무시 ${ied}% (권장 93~95%+)`, action: "겨울 이벤트 보약(방무·보공) + 유니온/아티팩트로 94%+ 확보", reason: "하세렌/노칼 380% 방어율 실전 딜 손실 방지", tone: "warn" });
       const wseWeak = eq.filter(it => (it.slot === "무기" || it.slot === "보조무기" || it.slot === "엠블렘") && (it.potential_grade !== "레전드리" || !it.additional_grade || it.additional_grade === "레어"));
       if (wseWeak.length) {
         const w = wseWeak[0];
@@ -2478,24 +2483,53 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
     function renderSpecSummary() {
       const chars = rosterData.characters || [];
       const el = document.getElementById("specRecSummaryBody");
-      if (!chars.length) { el.innerHTML = `<div class="card-pad t-3">데이터 없음</div>`; return; }
+      if (!chars.length) { el.innerHTML = `<div class="card card-pad t-3">데이터 없음</div>`; return; }
+      const mainChars = chars.filter(c => c.name !== "설아델루");
+      const beautySrc = chars.find(c => c.name === "설아델루");
       el.innerHTML = `
-        <table>
-          <thead><tr><th style="width:130px">캐릭터</th><th style="width:110px">전투력</th><th>다음 스펙업 1순위</th><th>2순위</th></tr></thead>
-          <tbody>
-            ${chars.map(c => {
-              const recs = buildSpecUpRecommendations(c), r1 = recs[0], r2 = recs[1];
-              return `
-                <tr style="cursor:pointer;" data-jump-char="${esc(c.name)}">
-                  <td><strong>${esc(c.name)}</strong><div class="t-3" style="font-size:11.5px;">Lv.${c.level} ${esc(c.class)}</div></td>
-                  <td class="num t-primary"><strong>${fmtKoreanCP(c.combat_power)}</strong></td>
-                  <td>${r1 ? `<span class="t-${r1.tone}">[${esc(r1.category)}]</span> <strong>${esc(r1.action)}</strong><div class="t-3" style="font-size:12px;">${esc(r1.target)}</div>` : "-"}</td>
-                  <td class="t-2" style="font-size:12.5px;">${r2 ? `[${esc(r2.category)}] ${esc(r2.action)}` : "-"}</td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          ${mainChars.map(c => {
+            const recs = buildSpecUpRecommendations(c);
+            const sc = getScouter(c);
+            const dcp = getDisplayCP(c);
+            return `
+              <div class="card" data-jump-char="${esc(c.name)}" style="padding:20px 24px; cursor:pointer;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+                  <div>
+                    <strong style="font-size:17px;">${esc(c.name)}</strong>
+                    <span class="t-2" style="margin-left:8px; font-size:13px;">Lv.${c.level} ${esc(c.class)} · AUT ${esc(c.stats?.["어센틱포스"]||0)}</span>
+                    ${sc ? `<span class="t-primary" style="margin-left:8px; font-size:12.5px; font-weight:700;">${esc(sc.curGrade)}</span>` : ""}
+                  </div>
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <div style="text-align:right;">
+                      <div class="num t-primary" style="font-size:16px; font-weight:800;">${fmtKoreanCP(dcp)}</div>
+                      ${sc ? `<div class="t-3 num" style="font-size:11.5px;">헥환 ${fmtNum(sc.hexa380)}</div>` : ""}
+                    </div>
+                    <span class="t-primary" style="font-size:12.5px; font-weight:700;">상세 진단 →</span>
+                  </div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  ${recs.slice(0, 3).map((r, i) => `
+                    <div style="display:flex; gap:10px; align-items:baseline; font-size:13.5px; line-height:1.5;">
+                      <span class="num t-3" style="font-weight:800; width:18px;">${i + 1}.</span>
+                      <span class="t-${r.tone}" style="font-weight:700; min-width:84px;">[${esc(r.category)}]</span>
+                      <span><strong>${esc(r.action)}</strong> <span class="t-3" style="font-size:12px;">— ${esc(r.target)}</span></span>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+          ${beautySrc ? `
+            <div class="card" data-jump-char="${esc(beautySrc.name)}" style="padding:14px 20px; cursor:pointer; background:var(--surface-2); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <span class="t-maple" style="font-weight:700; font-size:12px; margin-right:6px;">[챌섭 뷰티 원본]</span>
+                <strong>${esc(beautySrc.name)}</strong> <span class="t-3" style="font-size:12.5px;">(Lv.${beautySrc.level} ${esc(beautySrc.class)}) — 12/17 챌섭 외형 무료 이전용 · 본섭 메소 투자 보류</span>
+              </div>
+              <span class="t-2" style="font-size:12px;">보기 →</span>
+            </div>
+          ` : ""}
+        </div>
       `;
     }
 
@@ -3893,25 +3927,197 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       if (detailCard) {
         const rows = UCHAM_BUILD_DETAIL[mode] || [];
         detailCard.innerHTML = `
-          <table>
-            <thead><tr><th style="width:150px">구분</th><th>${mode === "refund" ? "1. 회수 빌드 세부 원칙" : "2. 교환불가 빌드 세부 원칙"}</th></tr></thead>
-            <tbody>
-              ${rows.map(r => `<tr><td><strong>${esc(r.part)}</strong></td><td style="font-size:12.5px;line-height:1.6;">${r.rule}</td></tr>`).join("")}
-            </tbody>
-          </table>`;
+          <details>
+            <summary style="padding:12px 16px; cursor:pointer; font-weight:700; font-size:13.5px; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+              <span>${mode === "refund" ? "1. 회수 빌드 5대 세부 원칙 보기" : "2. 교환불가 빌드 5대 세부 원칙 보기"}</span>
+              <span class="t-primary" style="font-size:12px;">펼치기 / 접기 ▾</span>
+            </summary>
+            <table style="border-top:1px solid var(--border);">
+              <tbody>
+                ${rows.map(r => `<tr><td style="width:150px"><strong>${esc(r.part)}</strong></td><td style="font-size:12.5px;line-height:1.6;">${r.rule}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </details>`;
       }
 
       const sub = document.getElementById("uchamTableModeSub");
-      if (sub) sub.textContent = mode === "refund" ? "1. 회수 빌드 (부캐 · 유챔용) 상세 계단" : "2. 교환불가 빌드 (본캐 · 평생 유챔용) 상세 계단";
+      if (sub) sub.textContent = mode === "refund" ? "1. 회수 빌드 · 등급을 클릭해 체크리스트를 여세요" : "2. 교환불가 빌드 · 등급을 클릭해 체크리스트를 여세요";
 
-      const tbody = document.getElementById("uchamLadderTableBody");
-      if (tbody) {
-        tbody.innerHTML = UCHAM_LADDER.map(r => `<tr>
-          <td><strong class="t-primary">${esc(r.grade)}</strong><div style="font-weight:700;margin-top:3px;">${esc(r.boss)}</div></td>
-          <td class="num" style="font-size:12.5px;line-height:1.55;">${r.cut}<div class="t-3" style="font-size:11px;margin-top:2px;">${esc(r.penalty)}</div></td>
-          <td style="font-size:12.5px;line-height:1.55;">${r.req}</td>
-          <td style="font-size:12.5px;line-height:1.65;">${mode === "refund" ? r.refund : r.untrade}</td>
-        </tr>`).join("");
+      const getGradeItems = (r, m) => {
+        const rawHtml = m === "refund" ? r.refund : r.untrade;
+        const parts = [...rawHtml.matchAll(/<div[^>]*>([\s\S]*?)<\/div>/g)].map(x => x[1].trim());
+        const tags = ["무보엠", "방어구", "장신구", m === "refund" ? "회수 팁" : "효율 팁"];
+        return [
+          ...parts.map((html, i) => ({ id: `${r.grade}_${m}_${i}`, html: html.replace(/^<strong>·\s*/, "<strong>"), tag: tags[i] || `항목 ${i+1}` })),
+          { id: `${r.grade}_${m}_clear`, html: `<strong>${esc(r.grade)} 평가전 (${esc(r.boss)})</strong> 격파 완료`, tag: "평가전 클리어" }
+        ];
+      };
+
+      const ladderBox = document.getElementById("uchamLadderContainer");
+      if (ladderBox) {
+        if (!state.uchamLadderChecks) state.uchamLadderChecks = {};
+        if (!state.uchamLadderChecks[mode]) state.uchamLadderChecks[mode] = {};
+        const checks = state.uchamLadderChecks[mode];
+
+        const activeGrade = state.uchamGrade ? UCHAM_LADDER.find(x => x.grade === state.uchamGrade) : null;
+
+        if (!activeGrade) {
+          let totalAll = 0, doneAll = 0;
+          UCHAM_LADDER.forEach(r => {
+            const items = getGradeItems(r, mode);
+            totalAll += items.length;
+            doneAll += items.filter(it => !!checks[it.id]).length;
+          });
+          const allPct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+
+          ladderBox.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding:14px 18px; background:var(--surface); border:1px solid var(--border); gap:16px; flex-wrap:wrap;">
+              <div>
+                <div style="font-size:14px; font-weight:700;">유챔 등급을 클릭하면 상세 세팅 · 체크리스트 화면으로 이동합니다</div>
+                <div class="t-3" style="font-size:12.5px; margin-top:2px;">선택 빌드(${mode === "refund" ? "1. 회수 빌드" : "2. 교환불가 빌드"}) 기준으로 체크 진행률이 자동 저장됩니다.</div>
+              </div>
+              <div style="min-width:180px;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;">
+                  <span class="t-2">유챔 전체 진행률</span>
+                  <strong class="num t-primary">${doneAll} / ${totalAll} (${allPct}%)</strong>
+                </div>
+                <div class="prog-track" style="height:8px;"><div class="prog-fill" style="width:${allPct}%;"></div></div>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px;">
+              ${UCHAM_LADDER.map(r => {
+                const items = getGradeItems(r, mode);
+                const doneCnt = items.filter(it => !!checks[it.id]).length;
+                const pct = Math.round((doneCnt / items.length) * 100);
+                const isAllDone = doneCnt === items.length;
+                const cutOneLine = r.cut.replace(/<br\s*\/?>/gi, " · ");
+                return `
+                  <div class="card" data-open-ucham="${esc(r.grade)}" style="padding:20px 22px; cursor:pointer; ${isAllDone ? 'border-color:var(--ok);' : ''}">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                      <span class="${isAllDone ? 't-ok' : 't-primary'}" style="font-size:13px; font-weight:800;">${isAllDone ? `✓ ${esc(r.grade)} 완료` : esc(r.grade)}</span>
+                      <span class="t-3" style="font-size:11.5px;">${esc(r.penalty)}</span>
+                    </div>
+                    <div style="font-size:18px; font-weight:800; margin-bottom:8px;">${esc(r.boss)}</div>
+                    <div class="t-2 num" style="font-size:12.5px; margin-bottom:16px; line-height:1.5;">${cutOneLine}</div>
+                    <div style="margin-bottom:12px;">
+                      <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;">
+                        <span class="t-3">스펙업 체크</span>
+                        <span class="num ${isAllDone ? 't-ok' : 't-2'}" style="font-weight:700;">${doneCnt} / ${items.length} (${pct}%)</span>
+                      </div>
+                      <div class="prog-track" style="height:6px;"><div class="prog-fill" style="width:${pct}%;${isAllDone ? 'background:var(--ok);' : ''}"></div></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--border); font-size:12.5px;">
+                      <span class="t-3">${mode === "refund" ? "회수 빌드" : "교환불가 빌드"}</span>
+                      <span class="t-primary" style="font-weight:700;">열어서 체크하기 →</span>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        } else {
+          const r = activeGrade;
+          const idx = UCHAM_LADDER.findIndex(x => x.grade === r.grade);
+          const prevG = idx > 0 ? UCHAM_LADDER[idx - 1].grade : null;
+          const nextG = idx < UCHAM_LADDER.length - 1 ? UCHAM_LADDER[idx + 1].grade : null;
+          const items = getGradeItems(r, mode);
+          const doneCnt = items.filter(it => !!checks[it.id]).length;
+          const pct = Math.round((doneCnt / items.length) * 100);
+          const isAllDone = doneCnt === items.length;
+
+          ladderBox.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+              <button data-close-ucham="1" style="padding:8px 14px; font-weight:700;">← 전체 유챔 등급 목록</button>
+              <div style="display:flex; gap:8px;">
+                ${prevG ? `<button data-open-ucham="${esc(prevG)}" style="padding:8px 14px;">← ${esc(prevG)}</button>` : ""}
+                ${nextG ? `<button data-open-ucham="${esc(nextG)}" class="btn-primary" style="padding:8px 14px;">${esc(nextG)} →</button>` : ""}
+              </div>
+            </div>
+
+            <div class="card" style="padding:26px 28px; margin-bottom:20px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                <div>
+                  <div class="t-primary" style="font-size:13px; font-weight:800; margin-bottom:4px;">${esc(r.grade)} · ${mode === "refund" ? "1. 회수 빌드" : "2. 교환불가 빌드"}</div>
+                  <h2 style="font-size:22px; font-weight:800; margin:0;">${esc(r.boss)} 평가전</h2>
+                </div>
+                <div style="text-align:right;">
+                  <div class="num ${isAllDone ? 't-ok' : 't-primary'}" style="font-size:20px; font-weight:800;">${doneCnt} / ${items.length} 완료 (${pct}%)</div>
+                  <div class="t-3" style="font-size:12px;">${isAllDone ? "이 등급 스펙업·평가전 완료!" : "완료한 항목을 체크하며 진행하세요"}</div>
+                </div>
+              </div>
+              <div class="prog-track" style="height:10px; margin-bottom:20px;"><div class="prog-fill" style="width:${pct}%;${isAllDone ? 'background:var(--ok);' : ''}"></div></div>
+              <div class="kpi-grid">
+                <div class="kpi-box"><div class="kpi-k">실전 컷</div><div class="kpi-v" style="font-size:13.5px; line-height:1.4;">${r.cut}</div></div>
+                <div class="kpi-box"><div class="kpi-k">평가전 패널티</div><div class="kpi-v" style="font-size:13.5px;">${esc(r.penalty)}</div></div>
+                <div class="kpi-box"><div class="kpi-k">레벨 · 심볼 · HEXA</div><div class="kpi-v" style="font-size:13px; line-height:1.4;">${r.req}</div></div>
+                <div class="kpi-box"><div class="kpi-k">진행 상태</div><div class="kpi-v ${isAllDone ? 't-ok' : 't-primary'}">${isAllDone ? "✓ 완료" : `${pct}% 진행 중`}</div></div>
+              </div>
+            </div>
+
+            <div class="card" style="padding:24px 28px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:10px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:16px; font-weight:800;">${esc(r.grade)} (${esc(r.boss)}) 스펙업 체크리스트</div>
+                  <div class="t-3" style="font-size:12.5px; margin-top:2px;">클릭해 체크하면 자동 저장되며 등급 카드에 진행률이 반영됩니다.</div>
+                </div>
+                <button data-toggle-all-ucham="${esc(r.grade)}" style="padding:6px 12px; font-size:12.5px;">${isAllDone ? "전체 체크 해제" : "이 등급 전체 체크"}</button>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                ${items.map(it => {
+                  const isChecked = !!checks[it.id];
+                  return `
+                    <label class="check-row ${isChecked ? 'done' : ''}" style="padding:14px 16px; border:1px solid ${isChecked ? 'var(--ok)' : 'var(--border)'}; background:${isChecked ? 'var(--surface-2)' : 'var(--surface)'}; cursor:pointer;">
+                      <input type="checkbox" data-uchamcheck="${esc(it.id)}" ${isChecked ? "checked" : ""} style="width:18px; height:18px; accent-color:var(--primary); flex-shrink:0;" />
+                      <span class="check-text" style="font-size:14px; line-height:1.6;">${it.html}</span>
+                      <span class="check-meta" style="font-size:12px;">${esc(it.tag)}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        if (!ladderBox.dataset.bound) {
+          ladderBox.dataset.bound = "1";
+          ladderBox.addEventListener("click", e => {
+            const openBtn = e.target.closest("[data-open-ucham]");
+            if (openBtn) {
+              state.uchamGrade = openBtn.dataset.openUcham;
+              saveState(); renderUchamLadder();
+              ladderBox.scrollIntoView({ behavior: "smooth", block: "start" });
+              return;
+            }
+            if (e.target.closest("[data-close-ucham]")) {
+              state.uchamGrade = null;
+              saveState(); renderUchamLadder();
+              return;
+            }
+            const toggleAll = e.target.closest("[data-toggle-all-ucham]");
+            if (toggleAll) {
+              const gName = toggleAll.dataset.toggleAllUcham;
+              const m = state.uchamBuild === "untrade" ? "untrade" : "refund";
+              const rObj = UCHAM_LADDER.find(x => x.grade === gName);
+              if (rObj) {
+                if (!state.uchamLadderChecks[m]) state.uchamLadderChecks[m] = {};
+                const rawHtml = m === "refund" ? rObj.refund : rObj.untrade;
+                const cnt = [...rawHtml.matchAll(/<div[^>]*>([\s\S]*?)<\/div>/g)].length;
+                const ids = [...Array.from({ length: cnt }, (_, i) => `${gName}_${m}_${i}`), `${gName}_${m}_clear`];
+                const allOn = ids.every(id => !!state.uchamLadderChecks[m][id]);
+                ids.forEach(id => { state.uchamLadderChecks[m][id] = !allOn; });
+                saveState(); renderUchamLadder();
+              }
+            }
+          });
+          ladderBox.addEventListener("change", e => {
+            const chk = e.target.closest("[data-uchamcheck]");
+            if (!chk) return;
+            const m = state.uchamBuild === "untrade" ? "untrade" : "refund";
+            if (!state.uchamLadderChecks[m]) state.uchamLadderChecks[m] = {};
+            state.uchamLadderChecks[m][chk.dataset.uchamcheck] = chk.checked;
+            saveState(); renderUchamLadder();
+          });
+        }
       }
 
       const myBody = document.getElementById("uchamMyCharsBody");
