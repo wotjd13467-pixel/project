@@ -676,8 +676,8 @@
       <button class="side-item active" data-go="home"><span>홈 · 전체 요약</span></button>
 
       <div class="nav-group">
-        <div class="nav-group-title">캐릭터 분석</div>
-        <button class="side-item" data-go="roster"><span>내 캐릭터 (4인)</span><span class="side-tag">API</span></button>
+        <div class="nav-group-title">본섭 캐릭터 (챌섭 무관)</div>
+        <button class="side-item" data-go="roster"><span>본섭 3캐릭 (레테·른웽·큔랄)</span><span class="side-tag">API</span></button>
         <button class="side-item" data-go="spec" data-sub="rec"><span>다음 스펙업 추천</span><span class="side-tag">TOP5</span></button>
         <button class="side-item" data-go="spec" data-sub="ucham"><span>유챔 스펙업 계단</span><span class="side-tag">회수/본캐</span></button>
         <button class="side-item" data-go="spec" data-sub="bossguide"><span>보스별 스펙업 가이드</span><span class="side-tag">7단계</span></button>
@@ -688,7 +688,8 @@
         <button class="side-item" data-go="rewards"><span>도전과제 · 포인트 · 보상</span><span class="side-tag" id="sideTierTag">시뮬</span></button>
         <button class="side-item" data-go="weekly"><span>주차별 육성 (지명)</span><span class="side-tag" id="sideWeekTag">1주</span></button>
         <button class="side-item" data-go="plan"><span>실행 계획 · 루트</span><span class="side-tag" id="sideRouteTag">루트A</span></button>
-        <button class="side-item" data-go="spec" data-sub="roadmap"><span>스펙업 · 투자 기준</span></button>
+        <button class="side-item" data-jump-char="설아델루"><span>설아델루 (뷰티 원본)</span><span class="side-tag">12/17</span></button>
+        <button class="side-item" data-go="spec" data-sub="roadmap"><span>직변 전/후 투자 기준</span></button>
       </div>
 
       <div class="nav-group">
@@ -731,8 +732,8 @@
         <section class="page active" id="page-home">
           <div class="page-head">
             <div>
-              <h1 class="page-title">2026 겨울 챌린저스 시즌5</h1>
-              <p class="page-sub">엘리시움 4캐릭 실시간 스펙 분석 및 챌섭 육성 로드맵</p>
+              <h1 class="page-title">메이플스토리 관리 · 챌린저스 시즌5</h1>
+              <p class="page-sub">본섭 엘리시움 3캐릭(챌섭 무관) 스펙 관리 및 챌섭 시즌5 육성 로드맵</p>
             </div>
             <div class="num t-3" style="font-size:13px;" id="homeDateMeta"></div>
           </div>
@@ -741,10 +742,11 @@
 
           <div class="section">
             <div class="sec-head">
-              <span class="sec-title">내 캐릭터 한눈에</span>
-              <button class="btn-ghost" data-go="roster" data-sub="compare" style="padding:4px 8px; font-size:12.5px;">4캐릭 스펙 비교 →</button>
+              <span class="sec-title">본섭 주력 캐릭터 (엘리시움 3인 · 챌섭 무관)</span>
+              <button class="btn-ghost" data-go="roster" data-sub="compare" style="padding:4px 8px; font-size:12.5px;">스펙 표 비교 →</button>
             </div>
-            <div class="char-grid-4" id="homeCharGrid"></div>
+            <div class="char-grid-4" id="homeCharGrid" style="grid-template-columns: repeat(3, minmax(0, 1fr));"></div>
+            <div id="homeBeautySourceBox" style="margin-top:10px;"></div>
           </div>
 
           <div class="grid-2">
@@ -1031,6 +1033,7 @@
                 </div>
               </div>
               <div class="banner" id="uchamBuildBanner"></div>
+              <div class="card" id="uchamBuildDetailCard" style="margin-top:12px;"></div>
             </div>
 
             <div class="section">
@@ -1045,7 +1048,7 @@
                       <th style="width:115px">등급 · 평가전</th>
                       <th style="width:155px">실전 컷 · 패널티</th>
                       <th style="width:165px">레벨 · 심볼 · HEXA</th>
-                      <th>선택 빌드별 추천 세팅 (장비 · 스펙업 방향)</th>
+                      <th>선택 빌드별 상세 세팅 (무보엠 · 방어구 · 장신구 · 회수/효율 팁)</th>
                     </tr>
                   </thead>
                   <tbody id="uchamLadderTableBody"></tbody>
@@ -1056,8 +1059,8 @@
             <div class="grid-2">
               <div class="section" style="margin-bottom:0;">
                 <div class="sec-head">
-                  <span class="sec-title">내 4캐릭 유챔 현황 · 다음 목표</span>
-                  <span class="sec-sub">API 실시간 투력 · 어센틱포스 기준</span>
+                  <span class="sec-title">내 본섭 3캐릭 유챔 현황 (챌섭 무관)</span>
+                  <span class="sec-sub">레테의잔 · 른웽 · 큔랄 (설아델루 제외)</span>
                 </div>
                 <div class="card">
                   <table>
@@ -2222,10 +2225,15 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
 
     function renderQuickChars() {
       const chars = rosterData.characters || [];
-      document.getElementById("quickCharBar").innerHTML = chars.map(c => {
+      const mainChars = chars.filter(c => c.name !== "설아델루");
+      const beautySrc = chars.find(c => c.name === "설아델루");
+      const mkBtn = (c, tag) => {
         const isAct = state.activePage === "roster" && state.rosterView === c.name;
-        return `<button class="qchar-btn ${isAct ? 'active' : ''}" data-jump-char="${esc(c.name)}">${c.image ? `<span class="qchar-ava"><img src="${esc(c.image)}" alt="" /></span>` : ""}${esc(c.name)}</button>`;
-      }).join("");
+        return `<button class="qchar-btn ${isAct ? 'active' : ''}" data-jump-char="${esc(c.name)}">${c.image ? `<span class="qchar-ava"><img src="${esc(c.image)}" alt="" /></span>` : ""}${esc(c.name)}${tag ? `<span class="t-3" style="font-size:10.5px;margin-left:2px;">(${tag})</span>` : ""}</button>`;
+      };
+      document.getElementById("quickCharBar").innerHTML =
+        mainChars.map(c => mkBtn(c, "")).join("") +
+        (beautySrc ? `<span style="width:1px;height:20px;background:var(--border-strong);margin:0 4px;flex-shrink:0;"></span>` + mkBtn(beautySrc, "챌섭원본") : "");
     }
 
     // PAGE 0: Home
@@ -2248,7 +2256,9 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       }).join("");
 
       const chars = rosterData.characters || [];
-      document.getElementById("homeCharGrid").innerHTML = chars.length ? chars.map(c => {
+      const mainChars = chars.filter(c => c.name !== "설아델루");
+      const beautySrc = chars.find(c => c.name === "설아델루");
+      document.getElementById("homeCharGrid").innerHTML = mainChars.length ? mainChars.map(c => {
         const r1 = buildSpecUpRecommendations(c)[0];
         return `
           <div class="char-card" data-jump-char="${esc(c.name)}">
@@ -2265,7 +2275,23 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
             </div>
           </div>
         `;
-      }).join("") : `<div class="card card-pad t-3">API 동기화를 눌러 4캐릭을 불러오세요.</div>`;
+      }).join("") : `<div class="card card-pad t-3">API 동기화를 눌러 본섭 캐릭터를 불러오세요.</div>`;
+
+      const bBox = document.getElementById("homeBeautySourceBox");
+      if (bBox) {
+        if (beautySrc) {
+          const bb = beautySrc.beauty || {};
+          bBox.innerHTML = `
+            <div class="card" style="padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; cursor:pointer;" data-jump-char="설아델루">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="t-maple" style="font-size:11.5px; font-weight:700;">챌섭 뷰티 이전 원본</span>
+                <strong>${esc(beautySrc.name)}</strong>
+                <span class="t-2" style="font-size:12.5px;">Lv.${beautySrc.level} ${esc(beautySrc.class)} · ${esc(bb.hair?.name||"설아")} / ${esc(bb.face?.name||"랑드")} / ${esc(bb.skin?.name||"뽀송")}</span>
+              </div>
+              <span class="t-3" style="font-size:12px;">12/17 챌섭 신규 여캐 아델 무료 이전용 · 클릭해 확인 →</span>
+            </div>`;
+        } else { bBox.innerHTML = ""; }
+      }
 
       const wObj = WEEKLY_ROADMAP.find(w => w.week === curW) || WEEKLY_ROADMAP[0];
       document.getElementById("homeWeekTitle").textContent = `이번 주 육성 가이드 (${wObj.week}주차 · ${wObj.range})`;
@@ -2445,33 +2471,47 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       }
 
       if (state.rosterView === "list") {
+        const mainChars = chars.filter(c => c.name !== "설아델루");
+        const beautySrc = chars.find(c => c.name === "설아델루");
+        const mkCard = c => {
+          const r1 = buildSpecUpRecommendations(c)[0];
+          const b = c.beauty || {};
+          return `
+            <div class="char-card" data-jump-char="${esc(c.name)}">
+              <div class="char-thumb">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" />` : ""}</div>
+              <div class="char-card-body">
+                <div class="char-card-top">
+                  <span class="char-card-name">${esc(c.name)}</span>
+                  <span class="char-card-cp">${fmtKoreanCP(c.combat_power)}</span>
+                </div>
+                <div class="char-card-meta">Lv.${c.level} · ${esc(c.class)} · ${esc(b.hair?.name||"-")}</div>
+                <div class="char-card-rec">${r1 ? `<span class="t-${r1.tone}">[${esc(r1.category)}]</span> ${esc(r1.action)}` : ""}</div>
+              </div>
+            </div>
+          `;
+        };
         container.innerHTML = `
           <div class="page-head">
             <div>
-              <h1 class="page-title">내 캐릭터 (엘리시움 4인)</h1>
-              <p class="page-sub">캐릭터를 클릭하면 장비 아이콘·HEXA·심볼·코디·스펙업 추천을 확인할 수 있습니다.</p>
+              <h1 class="page-title">본섭 주력 캐릭터 (엘리시움 3인 · 챌섭 무관)</h1>
+              <p class="page-sub">캐릭터 클릭 시 장비 프리셋(1~3) 전환, 약점 진단, HEXA·심볼·코디를 확인할 수 있습니다.</p>
             </div>
-            <button data-rview="compare">4캐릭 표로 비교</button>
+            <button data-rview="compare">스펙 표로 비교</button>
           </div>
-          <div class="char-grid-4">
-            ${chars.map(c => {
-              const r1 = buildSpecUpRecommendations(c)[0];
-              const b = c.beauty || {};
-              return `
-                <div class="char-card" data-jump-char="${esc(c.name)}">
-                  <div class="char-thumb">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" />` : ""}</div>
-                  <div class="char-card-body">
-                    <div class="char-card-top">
-                      <span class="char-card-name">${esc(c.name)}</span>
-                      <span class="char-card-cp">${fmtKoreanCP(c.combat_power)}</span>
-                    </div>
-                    <div class="char-card-meta">Lv.${c.level} · ${esc(c.class)} · ${esc(b.hair?.name||"-")}</div>
-                    <div class="char-card-rec">${r1 ? `<span class="t-${r1.tone}">[${esc(r1.category)}]</span> ${esc(r1.action)}` : ""}</div>
-                  </div>
-                </div>
-              `;
-            }).join("")}
+          <div class="char-grid-4" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom:26px;">
+            ${mainChars.map(mkCard).join("")}
           </div>
+          ${beautySrc ? `
+            <div class="section">
+              <div class="sec-head">
+                <span class="sec-title">챌섭 뷰티 이전 원본 (12/17 무료 이전용)</span>
+                <span class="sec-sub">본섭 투자 보류 · 챌섭 신규 여캐 아델로 외형 이전</span>
+              </div>
+              <div class="char-grid-4" style="grid-template-columns: minmax(0, 380px);">
+                ${mkCard(beautySrc)}
+              </div>
+            </div>
+          ` : ""}
         `;
         return;
       }
@@ -3384,38 +3424,95 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
         grade: "B등급", boss: "하드 스우", penalty: "20분 · 최종뎀 -30%",
         cut: "헥환 ~2.0~2.4만<br>투력 ~2,500~3,500만",
         req: "Lv.260+<br>아케인포스 1.5배<br>HEXA 기본 개방(1렙)",
-        refund: "<strong>교가 17성 카루타·앱솔/아케인 + 교가 장신구</strong>(9/10~15/10) + 3렙 시드링(되팔기 가능). 엠블렘·보조는 에픽~유니크 최소 투자. <span class='t-ok'>(회수율 90%+)</span>",
-        untrade: "<strong>도전자 장비(아버 PLUS)</strong> + 이벤트 링 3~4개 레전드리 + 브론즈 3렙 시드링 + 공짜 카르마 큐브로 엠블렘 2줄 확보."
+        refund: `
+          <div><strong>· 무보엠:</strong> 17성 교가 아케인/앱솔 무기(에픽~유닉) + <strong>교가 보조(유닉~레전 2줄)</strong> · 엠블렘은 공짜 큐브로 에픽~유닉 2줄까지만</div>
+          <div><strong>· 방어구:</strong> <strong>3카루타 + 5앱솔(또는 17성 아케인)</strong> 17성 · 윗잠 9~15% · 에디 공/마 10 (경매장 가위 8회+ 완제품 매수)</div>
+          <div><strong>· 장신구:</strong> 보장 7~9셋(12~17성) + <strong>3렙 리레/컨티</strong> (전부 되팔기 가능)</div>
+          <div class="t-ok"><strong>· 회수 포인트:</strong> 매몰 비용 거의 0 · 회수율 <strong>90%+</strong> (엠블렘·조각에 메소 금지)</div>`,
+        untrade: `
+          <div><strong>· 무보엠:</strong> 도전자 무기(또는 제네 해방 시작) + 엠블렘 공짜 카르마 큐브 레전드리 등업</div>
+          <div><strong>· 방어구:</strong> <strong>도전자 장비(아이템 버닝 PLUS)</strong> 풀활성화 — 방어구 메소 지출 0</div>
+          <div><strong>· 장신구:</strong> 이벤트 링 3~4개(레전 21%+) + 브론즈 3렙 시드링 + 페어리 하트</div>
+          <div class="t-primary"><strong>· 효율 포인트:</strong> 이벤트·챌섭 보상으로 무자본 1~2주차 즉시 통과 구간</div>`
       },
       {
         grade: "A등급", boss: "하드 진 힐라", penalty: "20분 · 최종뎀 -30%",
         cut: "헥환 ~2.8~3.4만<br>투력 ~5,000~6,500만",
-        req: "Lv.265+<br>ARC 1,100+ (1.5배)<br>조각 ~1,000개 (저렙)",
-        refund: "<strong>교가 17~18성 아케인·여명 2셋 + 교가 보조(레전 2줄) + 4렙 리레/컨티</strong>(되팔기 가능). 조각은 공짜/이벤트 수급분으로 5차 강화·마스터리 1~5렙만. <span class='t-ok'>(회수율 85%+)</span>",
-        untrade: "<strong>제네시스 해방 진행</strong> + 챌섭 실버 4렙 시드링 + 엠블렘 레전드리 + 아케인 18성(메멘토 18성권) + HEXA 마스터리 9렙."
+        req: "Lv.265+<br>ARC 1,100+ (1.5배)<br>조각 ~1,000개 (공짜)",
+        refund: `
+          <div><strong>· 무보엠:</strong> 17~18성 교가 아케인 무기(보공/공마 2줄) + <strong>교가 보조 레전 2줄(에디 에픽 2줄)</strong> · 엠블렘 에픽~레전 2줄</div>
+          <div><strong>· 방어구:</strong> <strong>3카루타(18성) + 5아케인(17성)</strong> · 윗잠 유닉 15~21% · 에디 에픽 2줄 (가위 7회+ 인기 매물)</div>
+          <div><strong>· 장신구:</strong> <strong>여명 2셋(트왈마·에스텔라/가엔링 17성)</strong> + 도미 17성 + <strong>4렙 리레/컨티</strong> (환금성 최상)</div>
+          <div class="t-ok"><strong>· 회수 포인트:</strong> 조각은 이벤트 공짜분으로 5차·마스터리 1~5렙만 · 회수율 <strong>85%+</strong></div>`,
+        untrade: `
+          <div><strong>· 무보엠:</strong> <strong>제네시스 해방 진행</strong> + 엠블렘 레전드리(공/방무 2줄) + 에디 유니크 스크롤 준비</div>
+          <div><strong>· 방어구:</strong> 아케인 18성(챌섭 마스터 <strong>메멘토 18성권 3장</strong> 활용) + 윗잠 21%</div>
+          <div><strong>· 장신구:</strong> 이벤트 링 레전 + 여명 2셋 + 실버 4렙 시드링 + 플라즈마 하트 준비</div>
+          <div class="t-primary"><strong>· 효율 포인트:</strong> HEXA 마스터리 9렙 + 5차 핵심 1~5렙이면 20분 여유 클리어</div>`
       },
       {
         grade: "S등급", boss: "하드 검은 마법사", penalty: "20분 · 최종뎀 -25%",
         cut: "헥환 ~3.8~4.3만<br>투력 ~8,000만~1.0억",
-        req: "Lv.275+<br>ARC 1,320 (풀)<br>조각 ~2,000개",
-        refund: "<strong>18성 교가 아케인 + 여명 4셋(트왈마·에스텔라·데브펜·가엔링) + 도미/마이스터링 + 컨티4/리레4</strong>. 방무 93%+ 맞추고 HEXA는 공짜 조각으로 5차 4종+마스터리 9렙. <span class='t-ok'>(회수율 85%)</span>",
-        untrade: "<strong>제네시스 무기 완제품 해방</strong>(최종뎀 10% + 무적기) + 챌섭 카르마 레전/에디 유니크 스크롤 무기·엠블렘 직행 + 플라즈마 하트 + 헥사스탯 I·II."
+        req: "Lv.275+ (레벨뻥)<br>ARC 1,320 (풀)<br>조각 ~2,000개",
+        refund: `
+          <div><strong>· 무보엠:</strong> 제네시스 완제품(해방 시 무료 22성!) 또는 <strong>18~22성 교가 아케인 무기</strong> + 교가 보조 레전 2~3줄(에디 유닉 2줄)</div>
+          <div><strong>· 방어구:</strong> <strong>3카루타(22성 교가) + 4아케인(18성 교가)</strong> · 윗잠 21~27% · 장갑 크뎀 1줄 + 에디 2줄</div>
+          <div><strong>· 장신구:</strong> <strong>여명 4셋(트왈마·에스텔라·데브펜·가엔링 17~18성)</strong> + 도미·마이스터링 18성 + <strong>컨티4/리레4</strong></div>
+          <div class="t-ok"><strong>· 회수 포인트:</strong> 방무는 이벤트 보약+노블로 해결(잠재 낭비 금지) · 회수율 <strong>85%</strong></div>`,
+        untrade: `
+          <div><strong>· 무보엠:</strong> <strong>제네시스 무기 완제품 해방</strong>(카르마 레전/에디 유니크 스크롤 직행 → 보보공/에디 2줄) + 엠블렘 레전 3줄</div>
+          <div><strong>· 방어구:</strong> 3에테르넬(17~18성) 또는 22성 카루타 + 18성 아케인 + 쿨감 모자(직업별 2초)</div>
+          <div><strong>· 장신구:</strong> 여명 4셋 + <strong>플라즈마 하트</strong>(다이아 모듈) + 4렙 시드링 + 칠흑 1~2셋 입문</div>
+          <div class="t-primary"><strong>· 효율 포인트:</strong> HEXA 스탯 I·II 활성화 + 마스터리/5차 9~10렙으로 20분 쾌적</div>`
       },
       {
         grade: "SS등급", boss: "하드 선택받은 세렌", penalty: "20분 · 최종뎀 -30%",
         cut: "헥환 ~4.6~5.2만<br>투력 ~1.0~1.3억",
-        req: "<strong>Lv.280 (레벨뻥 풀)</strong><br><strong>AUT 250 (포스뻥 풀)</strong><br>조각 2,500~4,000개",
-        refund: "<strong>Lv.280(아르테리아 개방) + AUT 250(11렙 금지!)</strong>으로 공짜 최종뎀 확보 → <strong>17~18성 교가 에테르넬/아케인 + 교가 보스 장신구(가엔링·도미·여명) + 컨티4/리레4</strong>로 뚫고 나중에 장신구·에테 회수! <span class='t-ok'>(회수율 80%+)</span>",
-        untrade: "<strong>제네 완제품 3줄 + 미트라/엠블렘 에디 유니크~레전 + 18성 에테르넬/22성 루타·여명</strong> + HEXA 마스터리·5차 19렙 + 헥사스탯 III + 쿨뚝(2~4초)."
+        req: "<strong>Lv.280 (레벨뻥 +20%)</strong><br><strong>AUT 250 (포스뻥 +25%)</strong><br>조각 2,500~4,000개",
+        refund: `
+          <div><strong>· 무보엠:</strong> 제네시스 완제품(윗잠 2~3줄·에디 2줄) + <strong>교가 보조 레전 3줄(에디 유닉 2줄)</strong> · 엠블렘 공짜 카블큐 선에서 스톱</div>
+          <div><strong>· 방어구:</strong> <strong>3에테르넬(17~18성 교가) + 4아케인(18성 교가)</strong> · 윗잠 21~27% · 장갑 크뎀 1~2줄 (12성 에테는 샤타 17성!)</div>
+          <div><strong>· 장신구:</strong> <strong>여명 4셋(18~22성 교가) + 도미/마이스터링 18~22성 + 컨티4/리레4</strong> (드메링·정펜 절대 스왑!)</div>
+          <div class="t-ok"><strong>· 회수 포인트:</strong> <strong>Lv.280(아르테리아) + AUT 250(11렙 절대 금지!)</strong> + 공짜 조각 HEXA(5차 4종+마스터리 9렙)로 매몰 최소화 · 회수율 <strong>80%+</strong></div>`,
+        untrade: `
+          <div><strong>· 무보엠:</strong> 제네 완제품 3줄(에디 21%+) + <strong>미트라의 분노(또는 엠블렘 에디 유닉~레전)</strong> + 아스트라 보조 입문</div>
+          <div><strong>· 방어구:</strong> <strong>3에테르넬 18성 + 4아케인 18~22성</strong> + 직업별 쿨뚝(2~4초) + 장갑 크뎀 2줄</div>
+          <div><strong>· 장신구:</strong> 여명 2~4셋 + <strong>칠흑 2~4셋</strong>(마깃안·루컨마·몽벨·거공 등) + 플라즈마 하트 + 4렙 시드링 스위칭</div>
+          <div class="t-primary"><strong>· 효율 포인트:</strong> HEXA 마스터리·5차 19렙 + 헥사스탯 III + 겨울 보약/노블 조합 시 배율 120%+</div>`
       },
       {
         grade: "SSS등급", boss: "노멀 감시자 칼로스", penalty: "20분 · 최종뎀 -30%",
         cut: "헥환 ~5.8~6.5만<br>투력 ~1.7~2.2억",
-        req: "<strong>Lv.285 (레벨뻥 풀)</strong><br><strong>AUT 350 (포스뻥 풀)</strong><br>조각 5,000~7,000개",
-        refund: "<strong>22성 교가 루타·여명·아케인(또는 18~22성 교가 에테르넬) + 4~5렙 시드링 + 교가 아스트라 보조무기</strong>. 회수 가능한 고스펙 교가템으로 세팅하되 조각 5,000개+는 매몰 감안 필요. <span class='t-warn'>(회수율 70~75%)</span>",
-        untrade: "<strong>제네(데스티니) + 아스트라 보조 + 미트라 엠블렘 + 칠흑 4~5셋 + 18~22성 에테르넬</strong> + HEXA 7,000~10,000조각(주력 29~30렙) + 헥사스탯 IV + 리레/컨티 5렙."
+        req: "<strong>Lv.285 (레벨뻥 +20%)</strong><br><strong>AUT 350 (포스뻥 +25%)</strong><br>조각 5,000~7,000개",
+        refund: `
+          <div><strong>· 무보엠:</strong> 제네 완제품(3줄·에디 21%+) + <strong>교가 아스트라 보조(레전 3줄·에디 유닉~레전)</strong> · 12/17 교가화 활용으로 회수 가능</div>
+          <div><strong>· 방어구:</strong> <strong>3에테르넬 18~22성 교가 + 4아케인 22성 교가</strong> (윗잠 27~30% · 에디 2~3줄 · 가위 여유 매물)</div>
+          <div><strong>· 장신구:</strong> <strong>여명 4셋 22성 교가 + 도미/마이스터링 22성 + 리레/컨티 4~5렙</strong> (칠흑 대신 22성 교가 장신구로 환금성 유지)</div>
+          <div class="t-warn"><strong>· 회수 포인트:</strong> 장비는 75%+ 회수되지만 조각 5,000개+는 매몰 → <strong>AUT 350(Lv.285 카르시온)</strong> 먼저 챙겨 조각 소모 최소화</div>`,
+        untrade: `
+          <div><strong>· 무보엠:</strong> <strong>제네시스(→데스티니) + 아스트라 보조 + 미트라 엠블렘</strong> (무보엠 올 레전 3줄 · 에디 레전/유닉 21~30%)</div>
+          <div><strong>· 방어구:</strong> <strong>3~4에테르넬 18~22성 + 아케인 22성</strong> + 고쿨뚝(4~5초) + 쌍크뎀 장갑</div>
+          <div><strong>· 장신구:</strong> <strong>칠흑 4~6셋 22성</strong>(마깃안·루컨마·몽벨·거공·고근·창뱃·커포링) + 플라즈마/블랙하트 + <strong>리레/컨티 5렙</strong></div>
+          <div class="t-primary"><strong>· 효율 포인트:</strong> HEXA 7,000~10,000조각(주력 29~30렙) + 헥사스탯 IV + 1/21 신규 어셈블로 익스 힐데/노칼 동시 돌파</div>`
       }
     ];
+
+    const UCHAM_BUILD_DETAIL = {
+      refund: [
+        { part: "핵심 철학", rule: "<strong>'되팔 수 있는 교가 템'</strong>에 메소를 싣고, 회수 불가능한 <strong>매몰 비용(조각 구매·교불 잠재 직작·어센틱 11렙 세금)은 최소화</strong>" },
+        { part: "무기 · 보조 · 엠블렘", rule: "무기는 <strong>제네 해방(무료 22성)</strong> 또는 17~18성 교가 아케인 · 보조는 <strong>12/17 교가화 완제품(아스트라/블랙보조 포함)</strong> 매수 · 엠블렘은 공짜 카르마 큐브로 2줄 선에서 스톱" },
+        { part: "방어구 · 장신구", rule: "경매장에서 <strong>가위 횟수 7~9회+ 인기 매물</strong>(17~18성 아케인/에테, 22성 카루타, 여명 4셋, 가엔링/도미/마이스터링, <strong>컨티4/리레4</strong>) 구매 → 정리 시 80~90% 회수" },
+        { part: "심볼 · HEXA 절약", rule: "어센틱심볼 11렙 절대 금지! <strong>보스 요구치 +50(하세렌 250 / 노칼 350) + 레벨뻥(+5렙)</strong>만 맞추고, HEXA는 <strong>이벤트·챌섭 서플라이 공짜 조각</strong>으로 저렙 꿀구간(1~9렙)만 투자" },
+        { part: "감가 · 주의사항", rule: "플래티넘 카르마의 가위 비용 + 경매장 수수료(3~5%)를 줄이려면 <strong>비인기 옵션(잡에디·이상한 추옵) 금지</strong>, 표준 국민 매물(유닉 15~21% / 에디 공마 2줄)만 거래" }
+      ],
+      untrade: [
+        { part: "핵심 철학", rule: "평생 쓸 본캐 · 1군 유챔 전용 — 되팔지 않는 대신 <strong>교불 내실과 챌섭/이벤트 공짜 보상을 몰아줘서 같은 메소로 최대 체급(고점)</strong> 달성" },
+        { part: "무기 · 보조 · 엠블렘", rule: "<strong>제네시스(→데스티니) + 미트라의 분노 + 아스트라 보조</strong> 최우선 투자. 챌섭 <strong>카르마 레전/에디 유니크 스크롤 · 카블큐 60 · 카화에큐 60</strong>을 전부 여기에 집중!" },
+        { part: "방어구 · 장신구", rule: "<strong>3~4에테르넬(18~22성) + 아케인(마스터 메멘토 18성권 3장 활용) + 칠흑 4~5셋 + 플라즈마 하트(다이아 모듈)</strong>. 교불 칠흑·에테 세트효과가 여명/보장 대비 체급 압도" },
+        { part: "심볼 · HEXA 올인", rule: "<strong>HEXA 마스터리·주력기 19~30렙(조각 5,000~10,000개) + HEXA 스탯 I~IV(챌린저 메인 8렙권) + 솔 야누스 22→30렙(그마 강화권)</strong> + 어센틱 Lv.8~11 지속 성장" },
+        { part: "효율 · 주의사항", rule: "교불 직작은 절대 되팔 수 없으므로 <strong>1/21 자유 전직으로 평생 직업 확정 후</strong>에만 엠블렘·칠흑·고레벨 HEXA에 본섭 자본 투입!" }
+      ]
+    };
 
     function renderUchamLadder() {
       const mode = state.uchamBuild === "untrade" ? "untrade" : "refund";
@@ -3431,14 +3528,27 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       if (banner) {
         if (mode === "refund") {
           banner.className = "banner ok";
-          banner.innerHTML = "<strong>1. 회수 빌드 (부캐 · 유챔용):</strong> 나중에 템을 팔아 메소 80~90%+ 회수하는 전략입니다. <strong>레벨뻥(+5렙) · 어센틱 포스뻥(+50 AUT) · 이벤트 공짜 조각 HEXA 저렙</strong>으로 매몰 비용을 최소화하고, 스펙은 <strong>되팔 수 있는 교가 템(에테 17~18성 · 여명 · 가엔링/도미 · 컨티4/리레4 · 교가 보조)</strong>으로 채우세요.";
+          banner.innerHTML = "<strong>1. 회수 빌드 (부캐 · 유챔용 — 큔랄 등 부캐 유챔 추천):</strong> 나중에 템을 팔아 메소 80~90%+ 회수하는 실전 전략입니다. 아래 5대 원칙과 등급별 계단을 확인하세요.";
         } else {
           banner.className = "banner";
-          banner.innerHTML = "<strong>2. 교환불가 빌드 (본캐 · 평생 유챔용):</strong> 평생 키울 본캐/1군 유챔에 추천합니다. <strong>제네시스/데스티니 · 아스트라 보조 · 미트라 · 칠흑/에테 직작 · 챌섭 카르마 레전/에디 스크롤 · 메멘토 18성권 · HEXA 고레벨</strong>에 집중 투자해 같은 메소로 최대 체급을 뽑습니다.";
+          banner.innerHTML = "<strong>2. 교환불가 빌드 (본캐 · 평생 유챔용 — 레테의잔·른웽·챌섭 본캐 추천):</strong> 회수 대신 교불 내실과 이벤트 보상을 몰아줘 최대 체급을 뽑는 전략입니다.";
         }
       }
+
+      const detailCard = document.getElementById("uchamBuildDetailCard");
+      if (detailCard) {
+        const rows = UCHAM_BUILD_DETAIL[mode] || [];
+        detailCard.innerHTML = `
+          <table>
+            <thead><tr><th style="width:150px">구분</th><th>${mode === "refund" ? "1. 회수 빌드 세부 원칙" : "2. 교환불가 빌드 세부 원칙"}</th></tr></thead>
+            <tbody>
+              ${rows.map(r => `<tr><td><strong>${esc(r.part)}</strong></td><td style="font-size:12.5px;line-height:1.6;">${r.rule}</td></tr>`).join("")}
+            </tbody>
+          </table>`;
+      }
+
       const sub = document.getElementById("uchamTableModeSub");
-      if (sub) sub.textContent = mode === "refund" ? "1. 회수 빌드 (부캐 · 유챔용) 기준" : "2. 교환불가 빌드 (본캐 · 평생 유챔용) 기준";
+      if (sub) sub.textContent = mode === "refund" ? "1. 회수 빌드 (부캐 · 유챔용) 상세 계단" : "2. 교환불가 빌드 (본캐 · 평생 유챔용) 상세 계단";
 
       const tbody = document.getElementById("uchamLadderTableBody");
       if (tbody) {
@@ -3446,21 +3556,21 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
           <td><strong class="t-primary">${esc(r.grade)}</strong><div style="font-weight:700;margin-top:3px;">${esc(r.boss)}</div></td>
           <td class="num" style="font-size:12.5px;line-height:1.55;">${r.cut}<div class="t-3" style="font-size:11px;margin-top:2px;">${esc(r.penalty)}</div></td>
           <td style="font-size:12.5px;line-height:1.55;">${r.req}</td>
-          <td style="font-size:12.5px;line-height:1.6;">${mode === "refund" ? r.refund : r.untrade}</td>
+          <td style="font-size:12.5px;line-height:1.65;">${mode === "refund" ? r.refund : r.untrade}</td>
         </tr>`).join("");
       }
 
       const myBody = document.getElementById("uchamMyCharsBody");
       if (myBody) {
-        const chars = rosterData.characters || [];
-        myBody.innerHTML = chars.map(c => {
+        const mainChars = (rosterData.characters || []).filter(c => c.name !== "설아델루");
+        myBody.innerHTML = mainChars.map(c => {
           const cp = c.combat_power || 0;
           const aut = Number(c.stats?.["어센틱포스"] || 0);
           let est = "C등급 (등록)", nextTip = "Lv.270+ & 17성 세팅으로 B/A등급 진입";
           if (cp >= 170000000) { est = "SSS 도전권"; nextTip = "AUT 350+ & HEXA 고레벨로 노멀 칼로스(SSS)"; }
           else if (cp >= 100000000) { est = "SS 도전권"; nextTip = aut < 250 ? `AUT ${aut}→250(+${250-aut}) 달성 시 하세렌(SS) 쾌적` : "하드 세렌(SS) 격파 후 노칼(SSS) 준비"; }
           else if (cp >= 75000000) { est = "S등급권"; nextTip = `Lv.${c.level} · AUT ${aut} → 하세렌(SS) 목표: HEXA + 18~22성 보강`; }
-          else if (cp >= 45000000) { est = "A등급권"; nextTip = `Lv.280(아르테리아) + AUT ${aut}→250 + HEXA 공짜조각 + 보스링 스왑 → SS`; }
+          else if (cp >= 45000000) { est = "A등급권"; nextTip = `Lv.280(아르테리아) + AUT ${aut}→250 + 공짜조각 HEXA + 보스 프리셋1 → SS`; }
           else if (cp >= 25000000) { est = "B등급권"; nextTip = "아케인·여명 17~18성 + HEXA 개방으로 A등급(하드 진힐라)"; }
           return `<tr style="cursor:pointer;" data-jump-char="${esc(c.name)}">
             <td><strong>${esc(c.name)}</strong><div class="t-3" style="font-size:11.5px;">Lv.${c.level} ${esc(c.class)}</div></td>
