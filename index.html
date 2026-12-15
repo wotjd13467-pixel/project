@@ -2144,6 +2144,32 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       return { score, summary: issues.length ? issues.join(" · ") : "양호", level: score >= 45 ? "danger" : score >= 20 ? "warn" : "ok" };
     }
 
+    const SCOUTER_SNAPSHOT = {
+      "레테의잔": {
+        date: "2026-12-15 15:43", cp: 97128536, dps: "5,572억",
+        normal380: 56518, hexa380: 48783,
+        ucham: { A: "525.7%", S: "288.0%", SS: "131.2%", SSS: "74.06%" },
+        curGrade: "SS 완료 (131.2%)", nextTip: "SSS 노멀 칼로스 74.1% (+26% 필요) · HEXA 고레벨 + 에테/22성"
+      },
+      "른웽": {
+        date: "2026-12-15 15:43", cp: 97729848, dps: "5,211억",
+        normal380: 56141, hexa380: 47622,
+        ucham: { A: "495.7%", S: "271.7%", SS: "122.4%", SSS: "67.97%" },
+        curGrade: "SS 완료 (122.4%)", nextTip: "SSS 노멀 칼로스 68.0% (+32% 필요) · HEXA + 22성/칠흑"
+      },
+      "큔랄": {
+        date: "2026-12-15 15:43", cp: 73413737, dps: "3,680억",
+        normal380: 50347, hexa380: 40049,
+        ucham: { A: "323.4%", S: "169.2%", SS: "62.05%", SSS: "-" },
+        curGrade: "S 완료 (169.2%)", nextTip: "SS 하세렌 62.1% (LV·F 손실!) → Lv.280 + AUT 250 + 공짜조각 HEXA + 에테 17성"
+      }
+    };
+    function getScouter(charObj) { return SCOUTER_SNAPSHOT[charObj?.name] || null; }
+    function getDisplayCP(charObj) {
+      const sc = getScouter(charObj);
+      return sc ? Math.max(Number(charObj?.combat_power || 0), sc.cp) : Number(charObj?.combat_power || 0);
+    }
+
     function getCharPresetKey(charObj) {
       return state.charEqPreset?.[charObj.name] || "current";
     }
@@ -2161,12 +2187,12 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
     }
 
     function getTopWeaknesses(charObj) {
-      const cp = Number(charObj.combat_power || 0);
+      const cp = getDisplayCP(charObj);
       return getCharEquipment(charObj).map(it => ({ ...it, diag: diagnoseItem(it, cp) })).filter(x => x.diag.score > 0).sort((a, b) => b.diag.score - a.diag.score).slice(0, 5);
     }
 
     function buildSpecUpRecommendations(charObj) {
-      const recs = [], cp = Number(charObj.combat_power || 0), lv = Number(charObj.level || 0);
+      const recs = [], cp = getDisplayCP(charObj), lv = Number(charObj.level || 0);
       const st = charObj.stats || {}, eq = getCharEquipment(charObj), syms = charObj.symbols || [];
       const cores = charObj.hexa?.cores || [], hStats = charObj.hexa?.stats || [];
       const isBeautySource = charObj.name === "설아델루";
@@ -2260,17 +2286,18 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       const beautySrc = chars.find(c => c.name === "설아델루");
       document.getElementById("homeCharGrid").innerHTML = mainChars.length ? mainChars.map(c => {
         const r1 = buildSpecUpRecommendations(c)[0];
+        const sc = getScouter(c);
         return `
           <div class="char-card" data-jump-char="${esc(c.name)}">
             <div class="char-thumb">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" />` : ""}</div>
             <div class="char-card-body">
               <div class="char-card-top">
                 <span class="char-card-name">${esc(c.name)}</span>
-                <span class="char-card-cp">${fmtKoreanCP(c.combat_power)}</span>
+                <span class="char-card-cp">${fmtKoreanCP(getDisplayCP(c))}</span>
               </div>
-              <div class="char-card-meta">Lv.${c.level} · ${esc(c.class)} · 유니온 ${fmtNum(c.union?.level)}</div>
+              <div class="char-card-meta">Lv.${c.level} · ${esc(c.class)}${sc ? ` · <strong>헥환 ${fmtNum(sc.hexa380)}</strong>` : ""}</div>
               <div class="char-card-rec">
-                ${r1 ? `<span class="t-${r1.tone}">[${esc(r1.category)}]</span> ${esc(r1.action)}` : "스펙업 진단 대기"}
+                ${sc ? `<span class="t-primary">[유챔 ${esc(sc.curGrade)}]</span> ` : ""}${r1 ? `${esc(r1.action)}` : "스펙업 진단 대기"}
               </div>
             </div>
           </div>
@@ -2476,16 +2503,17 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
         const mkCard = c => {
           const r1 = buildSpecUpRecommendations(c)[0];
           const b = c.beauty || {};
+          const sc = getScouter(c);
           return `
             <div class="char-card" data-jump-char="${esc(c.name)}">
               <div class="char-thumb">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" />` : ""}</div>
               <div class="char-card-body">
                 <div class="char-card-top">
                   <span class="char-card-name">${esc(c.name)}</span>
-                  <span class="char-card-cp">${fmtKoreanCP(c.combat_power)}</span>
+                  <span class="char-card-cp">${fmtKoreanCP(getDisplayCP(c))}</span>
                 </div>
-                <div class="char-card-meta">Lv.${c.level} · ${esc(c.class)} · ${esc(b.hair?.name||"-")}</div>
-                <div class="char-card-rec">${r1 ? `<span class="t-${r1.tone}">[${esc(r1.category)}]</span> ${esc(r1.action)}` : ""}</div>
+                <div class="char-card-meta">Lv.${c.level} · ${esc(c.class)}${sc ? ` · <strong>헥환 ${fmtNum(sc.hexa380)}</strong>` : ` · ${esc(b.hair?.name||"-")}`}</div>
+                <div class="char-card-rec">${sc ? `<span class="t-primary">[유챔 ${esc(sc.curGrade)}]</span> ` : ""}${r1 ? `${esc(r1.action)}` : ""}</div>
               </div>
             </div>
           `;
@@ -2519,26 +2547,25 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       if (state.rosterView === "compare") {
         container.innerHTML = `
           <div class="page-head">
-            <div><h1 class="page-title">4캐릭 스펙 비교</h1><p class="page-sub">행 클릭 시 캐릭터 상세 페이지로 이동합니다.</p></div>
+            <div><h1 class="page-title">캐릭터 스펙 비교</h1><p class="page-sub">환산주스탯 보스 전투력 · 헥환 및 유챔 배율 기준 (행 클릭 시 상세 이동)</p></div>
             <button data-rview="list">카드 목록으로</button>
           </div>
           <div class="card">
             <table>
               <thead>
-                <tr><th>닉네임</th><th>직업</th><th class="r">레벨</th><th class="r">전투력</th><th class="r">보공</th><th class="r">방무</th><th class="r">크뎀</th><th class="r">HEXA 총Lv</th><th>다음 스펙업 1순위</th></tr>
+                <tr><th>닉네임</th><th>직업</th><th class="r">레벨</th><th class="r">보스 전투력</th><th class="r">헥환 (380)</th><th>유챔 현황</th><th class="r">HEXA 총Lv</th><th>다음 스펙업 1순위</th></tr>
               </thead>
               <tbody>
                 ${chars.map(c => {
-                  const st = c.stats || {}, hexaSum = (c.hexa?.cores||[]).reduce((a,b)=>a+Number(b.level||0),0), r1 = buildSpecUpRecommendations(c)[0];
+                  const sc = getScouter(c), hexaSum = (c.hexa?.cores||[]).reduce((a,b)=>a+Number(b.level||0),0), r1 = buildSpecUpRecommendations(c)[0];
                   return `
                     <tr style="cursor:pointer;" data-jump-char="${esc(c.name)}">
-                      <td><strong>${esc(c.name)}</strong></td>
+                      <td><strong>${esc(c.name)}</strong>${c.name==="설아델루" ? ' <span class="t-maple" style="font-size:11px;">(챌섭원본)</span>' : ""}</td>
                       <td>${esc(c.class)}</td>
                       <td class="r num">${c.level}</td>
-                      <td class="r num t-primary"><strong>${fmtKoreanCP(c.combat_power)}</strong></td>
-                      <td class="r num">${esc(st["보스 몬스터 데미지"]||0)}%</td>
-                      <td class="r num">${esc(st["방어율 무시"]||0)}%</td>
-                      <td class="r num">${esc(st["크리티컬 데미지"]||0)}%</td>
+                      <td class="r num t-primary"><strong>${fmtKoreanCP(getDisplayCP(c))}</strong></td>
+                      <td class="r num">${sc ? fmtNum(sc.hexa380) : "-"}</td>
+                      <td style="font-size:12px;">${sc ? `<strong class="t-ok">${esc(sc.curGrade)}</strong>` : '<span class="t-3">뷰티 원본</span>'}</td>
                       <td class="r num">${hexaSum}</td>
                       <td style="font-size:12.5px;">${r1 ? `<span class="t-${r1.tone}">[${esc(r1.category)}]</span> ${esc(r1.target)}` : "-"}</td>
                     </tr>
@@ -2752,6 +2779,24 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
         `;
       })() : "";
 
+      const sc = getScouter(c);
+      const dispCP = getDisplayCP(c);
+      const scouterUrl = `https://maplescouter.com/ko/info?name=${encodeURIComponent(c.name)}`;
+      const scouterBarHtml = sc ? `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; padding:8px 12px; background:var(--surface-2); border:1px solid var(--border); font-size:12.5px;">
+          <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+            <span><strong>환산(380)</strong> 헥사 <strong class="num t-primary">${fmtNum(sc.hexa380)}</strong> <span class="t-3 num">/ 일반 ${fmtNum(sc.normal380)}</span></span>
+            <span><strong>DPS</strong> <span class="num">${esc(sc.dps)}</span></span>
+            <span><strong>유챔 배율</strong> <span class="num">A ${esc(sc.ucham.A)} · S ${esc(sc.ucham.S)} · <strong class="t-primary">SS ${esc(sc.ucham.SS)}</strong>${sc.ucham.SSS && sc.ucham.SSS !== "-" ? ` · SSS ${esc(sc.ucham.SSS)}` : ""}</span></span>
+          </div>
+          <a href="${scouterUrl}" target="_blank" rel="noopener noreferrer" class="t-primary" style="font-weight:700; text-decoration:none; white-space:nowrap;">환산주스탯 열기 →</a>
+        </div>
+      ` : `
+        <div style="margin-top:8px; font-size:12px;">
+          <a href="${scouterUrl}" target="_blank" rel="noopener noreferrer" class="t-primary" style="font-weight:700; text-decoration:none;">환산주스탯에서 확인 →</a>
+        </div>
+      `;
+
       container.innerHTML = `
         <div class="profile-hero">
           <div class="profile-stage">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" />` : ""}</div>
@@ -2761,12 +2806,16 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
                 <h1 style="font-size:22px; font-weight:800; display:inline;">${esc(c.name)}</h1>
                 <span class="t-2" style="margin-left:10px;">${esc(c.world)} · ${esc(c.gender)} · ${esc(c.class)} · Lv.${c.level} (${esc(c.exp_rate)}%)</span>
               </div>
-              <div class="num t-primary" style="font-size:20px; font-weight:800;">전투력 ${fmtKoreanCP(c.combat_power)}</div>
+              <div style="text-align:right;">
+                <div class="num t-primary" style="font-size:20px; font-weight:800;">전투력 ${fmtKoreanCP(dispCP)}</div>
+                ${sc && dispCP !== Number(c.combat_power || 0) ? `<div class="t-3 num" style="font-size:11.5px;">환산 보스 프리셋 (${esc(sc.date)}) · API 접속종료 ${fmtKoreanCP(c.combat_power)}</div>` : ""}
+              </div>
             </div>
             <div class="t-2" style="font-size:13px; margin-top:6px;">
               외형: <strong>${esc(b.hair?.name||"-")}</strong>${esc(hairMix)} · <strong>${esc(b.face?.name||"-")}</strong>${esc(faceMix)} · <strong>${esc(b.skin?.name||"-")}</strong>
               ${isBeautySource ? ` <span class="t-maple">(12/17 챌섭 무료 이전 원본)</span>` : ""}
             </div>
+            ${scouterBarHtml}
             <div class="kpi-grid">
               <div class="kpi-box"><div class="kpi-k">보공 / 방무</div><div class="kpi-v">${esc(st["보스 몬스터 데미지"]||0)}% / ${esc(st["방어율 무시"]||0)}%</div></div>
               <div class="kpi-box"><div class="kpi-k">크확 / 크뎀</div><div class="kpi-v">${esc(st["크리티컬 확률"]||0)}% / ${esc(st["크리티컬 데미지"]||0)}%</div></div>
@@ -3376,8 +3425,16 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       if (!sel || !banner || !tbody) return;
 
       const chars = rosterData.characters || [];
-      const opts = chars.map(c => ({ key: c.name, label: `${c.name} (Lv.${c.level} ${c.class} · ${fmtKoreanCP(c.combat_power)})`, cp: c.combat_power || 0, lv: c.level || 260, cls: c.class || "" }));
-      opts.push({ key: "__chall__", label: "챌섭 신규 아델 (12/17 예정 · Lv.260 스타트)", cp: 15000000, lv: 260, cls: "아델" });
+      const opts = chars.map(c => {
+        const dcp = getDisplayCP(c);
+        const sc = getScouter(c);
+        return {
+          key: c.name,
+          label: `${c.name} (Lv.${c.level} ${c.class} · ${fmtKoreanCP(dcp)}${sc ? ` · 헥환 ${fmtNum(sc.hexa380)}` : ""})`,
+          cp: dcp, lv: c.level || 260, cls: c.class || "", hexa: sc ? sc.hexa380 : null
+        };
+      });
+      opts.push({ key: "__chall__", label: "챌섭 신규 아델 (12/17 예정 · Lv.260 스타트)", cp: 15000000, lv: 260, cls: "아델", hexa: null });
 
       const prevVal = sel.value || (chars[0]?.name || "__chall__");
       sel.innerHTML = opts.map(o => `<option value="${esc(o.key)}">${esc(o.label)}</option>`).join("");
@@ -3393,7 +3450,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       const nextStage = BOSS_SPEC_STAGES[Math.min(BOSS_SPEC_STAGES.length - 1, curIdx + 1)];
 
       banner.className = "banner ok";
-      banner.innerHTML = `<strong>${esc(cur.key === "__chall__" ? "챌섭 신규 아델" : cur.key)}</strong> (Lv.${cur.lv} · ${fmtKoreanCP(cur.cp)}) → 현재 <strong>Stage ${curStage.stage} (${esc(curStage.bosses)})</strong> 구간입니다.` +
+      banner.innerHTML = `<strong>${esc(cur.key === "__chall__" ? "챌섭 신규 아델" : cur.key)}</strong> (Lv.${cur.lv} · ${fmtKoreanCP(cur.cp)}${cur.hexa ? ` · 헥환 ${fmtNum(cur.hexa)}` : ""}) → 현재 <strong>Stage ${curStage.stage} (${esc(curStage.bosses)})</strong> 구간입니다.` +
         (curIdx < BOSS_SPEC_STAGES.length - 1
           ? ` 다음 돌파 목표는 <strong>Stage ${nextStage.stage} (${esc(nextStage.bosses)})</strong>이며, 아래 강조된 행의 우선순위를 따라 스펙업하세요.`
           : ` 최상위 엔드 보스 구간입니다!`);
@@ -3564,17 +3621,21 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       if (myBody) {
         const mainChars = (rosterData.characters || []).filter(c => c.name !== "설아델루");
         myBody.innerHTML = mainChars.map(c => {
-          const cp = c.combat_power || 0;
+          const sc = getScouter(c);
+          const cp = getDisplayCP(c);
           const aut = Number(c.stats?.["어센틱포스"] || 0);
           let est = "C등급 (등록)", nextTip = "Lv.270+ & 17성 세팅으로 B/A등급 진입";
-          if (cp >= 170000000) { est = "SSS 도전권"; nextTip = "AUT 350+ & HEXA 고레벨로 노멀 칼로스(SSS)"; }
+          if (sc) {
+            est = sc.curGrade;
+            nextTip = sc.nextTip;
+          } else if (cp >= 170000000) { est = "SSS 도전권"; nextTip = "AUT 350+ & HEXA 고레벨로 노멀 칼로스(SSS)"; }
           else if (cp >= 100000000) { est = "SS 도전권"; nextTip = aut < 250 ? `AUT ${aut}→250(+${250-aut}) 달성 시 하세렌(SS) 쾌적` : "하드 세렌(SS) 격파 후 노칼(SSS) 준비"; }
           else if (cp >= 75000000) { est = "S등급권"; nextTip = `Lv.${c.level} · AUT ${aut} → 하세렌(SS) 목표: HEXA + 18~22성 보강`; }
           else if (cp >= 45000000) { est = "A등급권"; nextTip = `Lv.280(아르테리아) + AUT ${aut}→250 + 공짜조각 HEXA + 보스 프리셋1 → SS`; }
           else if (cp >= 25000000) { est = "B등급권"; nextTip = "아케인·여명 17~18성 + HEXA 개방으로 A등급(하드 진힐라)"; }
           return `<tr style="cursor:pointer;" data-jump-char="${esc(c.name)}">
             <td><strong>${esc(c.name)}</strong><div class="t-3" style="font-size:11.5px;">Lv.${c.level} ${esc(c.class)}</div></td>
-            <td class="r num">${fmtKoreanCP(cp)}<div class="t-3" style="font-size:11.5px;">AUT ${aut}</div></td>
+            <td class="r num">${fmtKoreanCP(cp)}<div class="t-3" style="font-size:11.5px;">${sc ? `헥환 ${fmtNum(sc.hexa380)} · ` : ""}AUT ${aut}</div></td>
             <td class="c"><strong class="t-primary">${esc(est)}</strong></td>
             <td class="t-2" style="font-size:12px;line-height:1.5;">${esc(nextTip)}</td>
           </tr>`;
