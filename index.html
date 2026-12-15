@@ -260,7 +260,18 @@
       border-color: var(--primary);
       color: var(--primary);
     }
-    .qchar-btn img { width: 24px; height: 24px; object-fit: contain; }
+    .qchar-ava {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .qchar-ava img { width: 78px; height: 78px; max-width: none; object-fit: contain; transform: translateY(-2px); }
     .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .theme-seg {
       display: inline-flex;
@@ -390,17 +401,18 @@
       transform: translateY(-1px);
     }
     .char-thumb {
-      width: 68px;
-      height: 68px;
-      border-radius: 10px;
+      width: 100px;
+      height: 100px;
+      border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       flex-shrink: 0;
     }
-    .char-thumb img { width: 60px; height: 60px; object-fit: contain; }
+    .char-thumb img { width: 250px; height: 250px; max-width: none; object-fit: contain; transform: translateY(-6px); }
     .char-card-body { min-width: 0; flex: 1; }
     .char-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .char-card-name { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
@@ -473,22 +485,23 @@
       padding: 24px 26px;
       margin-bottom: 22px;
       display: grid;
-      grid-template-columns: 124px minmax(0, 1fr);
-      gap: 24px;
+      grid-template-columns: 176px minmax(0, 1fr);
+      gap: 26px;
       align-items: center;
       box-shadow: var(--shadow);
     }
     .profile-stage {
-      width: 124px;
-      height: 124px;
-      border-radius: 12px;
+      width: 176px;
+      height: 176px;
+      border-radius: 14px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
-    .profile-stage img { max-width: 108px; max-height: 108px; }
+    .profile-stage img { width: 390px; height: 390px; max-width: none; object-fit: contain; transform: translateY(-10px); }
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1566,7 +1579,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       const chars = rosterData.characters || [];
       document.getElementById("quickCharBar").innerHTML = chars.map(c => {
         const isAct = state.activePage === "roster" && state.rosterView === c.name;
-        return `<button class="qchar-btn ${isAct ? 'active' : ''}" data-jump-char="${esc(c.name)}">${c.image ? `<img src="${esc(c.image)}" alt="" />` : ""}${esc(c.name)}</button>`;
+        return `<button class="qchar-btn ${isAct ? 'active' : ''}" data-jump-char="${esc(c.name)}">${c.image ? `<span class="qchar-ava"><img src="${esc(c.image)}" alt="" /></span>` : ""}${esc(c.name)}</button>`;
       }).join("");
     }
 
