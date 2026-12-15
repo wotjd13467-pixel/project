@@ -1894,6 +1894,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       uchamSimChar: "큔랄",
       uchamSimChecks: {},
       uchamSimExtraFd: {},
+      fragPrice: 600,
       uchamGrade: null,
       uchamLadderChecks: {},
       bestCP: {},
@@ -4154,12 +4155,12 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
         basePct: 62.05,
         baseHexa: 40049,
         items: [
-          { id: "lv280", label: "Lv.277 → Lv.280 달성 (아르테리아 · LV 페널티 제거)", fdPct: 5.3, cost: "무자본", desc: "하세렌(Lv.275) 렙뻥 1.14배 → 1.20배" },
-          { id: "aut250", label: "어센틱포스 AUT 210 → 250 (F 페널티 제거 · 1.25배)", fdPct: 19.0, cost: "일퀘/선택권", desc: "포스 배율 1.05배 → 1.25배 (가성비 1위!)" },
-          { id: "boyak", label: "겨울 이벤트 보약 풀스택 (방무 89.5%→95%+ · 보공·크뎀)", fdPct: 16.0, cost: "무료 이벤트", desc: "현재 방무 89.52%라 방무+보공 체감 극대화" },
-          { id: "hexa1500", label: "공짜 조각 HEXA 투자 (1,500조각 · 저렙 꿀구간)", fdPct: 14.0, cost: "공짜 조각", desc: "현재 HEXA 합 27 → 저렙 구간 딜 상승 최고" },
-          { id: "ete17", label: "에테르넬 상·하의 12★ → 17★ (샤타포스 2부위)", fdPct: 6.5, cost: "샤타 메소", desc: "모자 17★ 유지 + 상·하의 17★ 마감 (되팔기 가능)" },
-          { id: "ring4", label: "시드링 업글 (컨티3 → 컨티4 / 리레4 스위칭)", fdPct: 4.5, cost: "교가 회수", desc: "극딜·평딜 구간 실전 배율 보강" }
+          { id: "lv280", label: "Lv.277 → Lv.280 달성 (아르테리아 · LV 페널티 제거)", meso: 0, frag: 0, fdPct: 5.3, cost: "무자본", desc: "하세렌(Lv.275) 렙뻥 1.14배 → 1.20배" },
+          { id: "aut250", label: "어센틱포스 AUT 210 → 250 (F 페널티 제거 · 1.25배)", meso: 3, frag: 0, fdPct: 19.0, cost: "일퀘/선택권", desc: "포스 배율 1.05배 → 1.25배 (가성비 1위!)" },
+          { id: "boyak", label: "겨울 이벤트 보약 풀스택 (방무 89.5%→95%+ · 보공·크뎀)", meso: 0, frag: 0, fdPct: 16.0, cost: "무료 이벤트", desc: "현재 방무 89.52%라 방무+보공 체감 극대화" },
+          { id: "hexa1500", label: "공짜 조각 HEXA 투자 (1,500조각 · 저렙 꿀구간)", meso: 0, frag: 0, fdPct: 14.0, cost: "공짜 조각", desc: "현재 HEXA 합 27 → 저렙 구간 딜 상승 최고" },
+          { id: "ete17", label: "에테르넬 상·하의 12★ → 17★ (샤타포스 2부위)", meso: 20, frag: 0, refund: true, fdPct: 6.5, cost: "샤타 메소", desc: "모자 17★ 유지 + 상·하의 17★ 마감 (되팔기 가능)" },
+          { id: "ring4", label: "시드링 업글 (컨티3 → 컨티4 / 리레4 스위칭)", meso: 25, frag: 0, refund: true, fdPct: 4.5, cost: "교가 회수", desc: "극딜·평딜 구간 실전 배율 보강" }
         ]
       },
       "레테의잔": {
@@ -4168,11 +4169,11 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
         basePct: 74.06,
         baseHexa: 48783,
         items: [
-          { id: "memento18", label: "챌섭 마스터 18성권 3장 → 아케인 신발(10★)·망토(10★)·장갑(17★)", fdPct: 9.5, cost: "챌섭 보상", desc: "10성 신발·망토 18성 직행! 아케인 3부위 올 18성" },
-          { id: "ete4_17", label: "4에테르넬 (10·10·10·12★) → 올 17★ (샤타포스)", fdPct: 15.0, cost: "샤타 메소", desc: "현재 10~12성 4부위 → 17성 업글 체감 초대형" },
-          { id: "boyak", label: "겨울 이벤트 보약 풀스택 (보공·방무·크뎀)", fdPct: 12.0, cost: "무료 이벤트", desc: "노칼 방어율 380% 실전 딜 보정" },
-          { id: "hexa2500", label: "HEXA 추가 강화 (2,500조각 · 주력기 19~29렙)", fdPct: 9.0, cost: "조각 투자", desc: "현재 HEXA 합 93 → 마스터리·주력기 고렙화" },
-          { id: "ete18_22", label: "4에테 18★ + 장신구 1~2부위 22성 교체", fdPct: 8.0, cost: "메소 투자", desc: "SSS 쾌적 컷(115%+) 및 1군 유챔 유지" }
+          { id: "memento18", label: "챌섭 마스터 18성권 3장 → 아케인 신발(10★)·망토(10★)·장갑(17★)", meso: 0, frag: 0, fdPct: 9.5, cost: "챌섭 보상", desc: "10성 신발·망토 18성 직행! 아케인 3부위 올 18성" },
+          { id: "ete4_17", label: "4에테르넬 (10·10·10·12★) → 올 17★ (샤타포스)", meso: 40, frag: 0, refund: true, fdPct: 15.0, cost: "샤타 메소", desc: "현재 10~12성 4부위 → 17성 업글 체감 초대형" },
+          { id: "boyak", label: "겨울 이벤트 보약 풀스택 (보공·방무·크뎀)", meso: 0, frag: 0, fdPct: 12.0, cost: "무료 이벤트", desc: "노칼 방어율 380% 실전 딜 보정" },
+          { id: "hexa2500", label: "HEXA 추가 강화 (2,500조각 · 주력기 19~29렙)", meso: 0, frag: 2500, fdPct: 9.0, cost: "조각 투자", desc: "현재 HEXA 합 93 → 마스터리·주력기 고렙화" },
+          { id: "ete18_22", label: "4에테 18★ + 장신구 1~2부위 22성 교체", meso: 120, frag: 0, refund: true, fdPct: 8.0, cost: "메소 투자", desc: "SSS 쾌적 컷(115%+) 및 1군 유챔 유지" }
         ]
       },
       "른웽": {
@@ -4181,11 +4182,11 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
         basePct: 67.97,
         baseHexa: 47622,
         items: [
-          { id: "ete3_17", label: "3에테르넬 (모·상·하 12★) → 올 17★ (샤타포스)", fdPct: 10.5, cost: "샤타 메소", desc: "현재 12성 3부위 → 17성 업글" },
-          { id: "hexa2500", label: "HEXA 강화 (2,500조각 · 현재 합 60 → 주력기 19렙+)", fdPct: 14.0, cost: "조각 투자", desc: "현재 HEXA 합 60으로 조각 대비 딜 상승률 최상" },
-          { id: "boyak", label: "겨울 이벤트 보약 풀스택 (방무 92.5%→95%+ · 보공·크뎀)", fdPct: 14.0, cost: "무료 이벤트", desc: "방무 92.51% 보정 + 보공·크뎀 동시 상승" },
-          { id: "arc18", label: "아케인 신·장·망 17★ → 18★ 마감", fdPct: 4.5, cost: "샤타/18성권", desc: "아케인 4부위 올 18성 통일" },
-          { id: "acc22", label: "장신구 1~2부위 22성 교체 / 칠흑 보강", fdPct: 8.5, cost: "교가 회수", desc: "노칼 100%+ 안정 솔플 마감" }
+          { id: "ete3_17", label: "3에테르넬 (모·상·하 12★) → 올 17★ (샤타포스)", meso: 30, frag: 0, refund: true, fdPct: 10.5, cost: "샤타 메소", desc: "현재 12성 3부위 → 17성 업글" },
+          { id: "hexa2500", label: "HEXA 강화 (2,500조각 · 현재 합 60 → 주력기 19렙+)", meso: 0, frag: 2500, fdPct: 14.0, cost: "조각 투자", desc: "현재 HEXA 합 60으로 조각 대비 딜 상승률 최상" },
+          { id: "boyak", label: "겨울 이벤트 보약 풀스택 (방무 92.5%→95%+ · 보공·크뎀)", meso: 0, frag: 0, fdPct: 14.0, cost: "무료 이벤트", desc: "방무 92.51% 보정 + 보공·크뎀 동시 상승" },
+          { id: "arc18", label: "아케인 신·장·망 17★ → 18★ 마감", meso: 15, frag: 0, fdPct: 4.5, cost: "샤타/18성권", desc: "아케인 4부위 올 18성 통일" },
+          { id: "acc22", label: "장신구 1~2부위 22성 교체 / 칠흑 보강", meso: 100, frag: 0, refund: true, fdPct: 8.5, cost: "교가 회수", desc: "노칼 100%+ 안정 솔플 마감" }
         ]
       }
     };
@@ -4201,12 +4202,21 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       const checks = state.uchamSimChecks[charKey];
       const extraFd = Number(state.uchamSimExtraFd[charKey] || 0);
 
+      const fragPrice = Number(state.fragPrice || 600);
+      const costOf = it => (it.meso || 0) + (it.frag || 0) * fragPrice / 10000;
+      const fmtEok = v => v <= 0 ? "0" : (v >= 1 ? `${v.toFixed(v >= 10 ? 0 : 1)}억` : `${Math.round(v * 10000).toLocaleString()}만`);
+      const effOf = it => { const c = costOf(it); return c <= 0 ? Infinity : it.fdPct / c; };
+      const paidItems = prof.items.filter(it => costOf(it) > 0);
+      const bestEffId = paidItems.length ? paidItems.reduce((a, b) => effOf(a) >= effOf(b) ? a : b).id : null;
+      let totalCost = 0, refundCost = 0;
       let mult = 1;
       let checkedCnt = 0;
       prof.items.forEach(it => {
         if (checks[it.id]) {
           mult *= (1 + it.fdPct / 100);
           checkedCnt++;
+          totalCost += costOf(it);
+          if (it.refund) refundCost += costOf(it);
         }
       });
       if (extraFd > 0) mult *= (1 + extraFd / 100);
@@ -4249,6 +4259,11 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
               <div class="kpi-v num ${canClear ? 't-ok' : 't-primary'}" style="font-size:20px;">${projPct.toFixed(1)}%</div>
             </div>
             <div class="kpi-box">
+              <div class="kpi-k">선택 스펙업 예상 메소</div>
+              <div class="kpi-v num" style="font-size:20px;">${fmtEok(totalCost)}</div>
+              <div class="t-3" style="font-size:11px; margin-top:2px;">${refundCost > 0 ? `이 중 되팔기·교가 회수 가능 ~${fmtEok(refundCost)}` : "무자본·이벤트 위주"}</div>
+            </div>
+            <div class="kpi-box">
               <div class="kpi-k">격파 판정 (100% 기준)</div>
               <div class="kpi-v ${canClear ? 't-ok' : 't-warn'}" style="font-size:14px;">
                 ${canClear ? `✓ 솔플 격파 가능! (+${(projPct - 100).toFixed(1)}% 여유)` : `최종뎀 +${needMoreFd.toFixed(1)}% 더 필요`}
@@ -4278,7 +4293,9 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
                   </span>
                   <span style="text-align:right; flex-shrink:0;">
                     <div class="num t-primary" style="font-size:14px; font-weight:800;">+${it.fdPct.toFixed(1)}%</div>
-                    <div class="t-3" style="font-size:11px;">${esc(it.cost)}</div>
+                    <div class="num" style="font-size:12.5px; font-weight:700; margin-top:2px;">${costOf(it) > 0 ? `약 ${fmtEok(costOf(it))}` : "0 메소"}</div>
+                    <div class="t-3" style="font-size:11px;">${esc(it.cost)}${it.frag ? ` · ${it.frag.toLocaleString()}조각` : ""}${it.refund ? " · 회수가능" : ""}</div>
+                    ${it.id === bestEffId ? `<div class="t-ok" style="font-size:11px; font-weight:700;">1억당 +${effOf(it).toFixed(2)}% · 가성비 1위</div>` : (costOf(it) > 0 ? `<div class="t-3" style="font-size:11px;">1억당 +${effOf(it).toFixed(2)}%</div>` : "")}
                   </span>
                 </label>
               `;
@@ -4296,7 +4313,19 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
             </div>
           </div>
 
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding:12px 16px; margin-top:10px; background:var(--surface-2); border:1px solid var(--border); font-size:13px;">
+            <div>
+              <strong>솔 에르다 조각 시세</strong>
+              <span class="t-3" style="font-size:12px; margin-left:6px;">(HEXA 조각 메소 환산용 · 경매장 시세로 수정)</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <input type="number" id="inpFragPrice" min="0" step="50" value="${fragPrice}" style="width:90px; text-align:right;" />
+              <span class="t-2">만 메소 / 개</span>
+            </div>
+          </div>
+
           <div class="t-3" style="font-size:11.5px; margin-top:10px; line-height:1.5;">
+            ※ 메소는 2026 겨울 샤타포스(30% 할인·파괴 감소) 기준 기대 비용 추정치이며, 파괴 운에 따라 크게 달라집니다. 에테르넬 파괴 시 복구 비용은 별도이고, '회수가능' 항목은 되팔기·교가로 일부 돌려받을 수 있습니다.<br/>
             ※ 각 항목의 최종뎀 %는 현재 장착 스펙(레벨·AUT·방무·HEXA 합) 기준 실전 환산 추정치이며, 곱연산(<code>현재 배율 × ∏(1 + 최종뎀%)</code>)으로 예상 유챔 배율을 계산합니다.
           </div>
         </div>
@@ -4321,6 +4350,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
           }
         });
         container.addEventListener("change", e => {
+          if (e.target.id === "inpFragPrice") { renderUchamSim(); return; }
           const chk = e.target.closest("[data-sim-item]");
           if (chk) {
             const k = state.uchamSimChar || "큔랄";
@@ -4330,6 +4360,11 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
           }
         });
         container.addEventListener("input", e => {
+          if (e.target.id === "inpFragPrice") {
+            state.fragPrice = Math.max(0, Number(e.target.value || 0));
+            saveState();
+            return;
+          }
           if (e.target.id === "rngUchamExtraFd") {
             const k = state.uchamSimChar || "큔랄";
             state.uchamSimExtraFd[k] = Number(e.target.value || 0);
