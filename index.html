@@ -2686,11 +2686,32 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
     document.getElementById("btnCloseSync").addEventListener("click", closeSync);
     document.getElementById("btnCancelSync").addEventListener("click", closeSync);
 
-    async function nxGet(path, params, apiKey) {
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    async function nxGet(path, params, apiKey, retries = 3) {
       const qs = new URLSearchParams(params).toString();
-      const resp = await fetch(`https://open.api.nexon.com/maplestory/v1${path}?${qs}`, { headers: { "x-nxopen-api-key": apiKey } });
-      if (!resp.ok) { if (resp.status === 400 || resp.status === 404) return null; throw new Error(`HTTP ${resp.status} (${path})`); }
-      return resp.json();
+      const url = `https://open.api.nexon.com/maplestory/v1${path}?${qs}`;
+      for (let attempt = 0; attempt < retries; attempt++) {
+        const resp = await fetch(url, { headers: { "x-nxopen-api-key": apiKey } });
+        if (resp.ok) return resp.json();
+        if (resp.status === 429 && attempt < retries - 1) {
+          const waitMs = 1200 * (attempt + 1);
+          appendLog(`  (호출 제한 429 → ${(waitMs/1000).toFixed(1)}초 대기 후 재시도)`);
+          await sleep(waitMs);
+          continue;
+        }
+        let errDetail = "";
+        try {
+          const body = await resp.json();
+          errDetail = body?.error ? `${body.error.name}: ${body.error.message}` : "";
+        } catch {}
+        if ((resp.status === 400 || resp.status === 404) && path !== "/id") return null;
+        if (resp.status === 403) {
+          throw new Error(`HTTP 403 (${errDetail || "API 키가 유효하지 않거나 메이플스토리(PC) 앱 키가 아닙니다"})`);
+        }
+        throw new Error(`HTTP ${resp.status} (${path}${errDetail ? " · " + errDetail : ""})`);
+      }
+      return null;
     }
     function appendLog(msg) {
       syncLog.textContent += (syncLog.textContent ? "\n" : "") + msg;
@@ -2705,25 +2726,35 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
 
       const btn = document.getElementById("btnRunSync");
       btn.disabled = true; syncLog.textContent = "";
-      appendLog("4캐릭 실시간 동기화 시작...");
+      appendLog("4캐릭 실시간 동기화 시작 (test_ 키 초당 5회 제한 준수, 약 10초 소요)...");
       try {
         const fetched = [];
-        for (const name of TARGET_CHARS) {
-          appendLog(`[${name}] 조회 중...`);
+        for (let i = 0; i < TARGET_CHARS.length; i++) {
+          const name = TARGET_CHARS[i];
+          appendLog(`[${i + 1}/${TARGET_CHARS.length}] ${name} 조회 중...`);
           const idRes = await nxGet("/id", { character_name: name }, apiKey);
-          if (!idRes?.ocid) { appendLog("  -> 실패"); continue; }
+          if (!idRes?.ocid) { appendLog("  -> OCID 조회 실패"); continue; }
           const ocid = idRes.ocid;
-          const [basic, statRes, eqRes, beautyRes, symRes, hexaRes, hexaStatRes, unionRes, dojangRes] = await Promise.all([
-            nxGet("/character/basic", { ocid }, apiKey),
-            nxGet("/character/stat", { ocid }, apiKey),
-            nxGet("/character/item-equipment", { ocid }, apiKey),
-            nxGet("/character/beauty-equipment", { ocid }, apiKey),
-            nxGet("/character/symbol-equipment", { ocid }, apiKey),
-            nxGet("/character/hexamatrix", { ocid }, apiKey),
-            nxGet("/character/hexamatrix-stat", { ocid }, apiKey),
-            nxGet("/user/union", { ocid }, apiKey),
-            nxGet("/character/dojang", { ocid }, apiKey)
-          ]);
+          await sleep(240);
+          const basic = await nxGet("/character/basic", { ocid }, apiKey);
+          await sleep(240);
+          const statRes = await nxGet("/character/stat", { ocid }, apiKey);
+          await sleep(240);
+          const eqRes = await nxGet("/character/item-equipment", { ocid }, apiKey);
+          await sleep(240);
+          const beautyRes = await nxGet("/character/beauty-equipment", { ocid }, apiKey);
+          await sleep(240);
+          const symRes = await nxGet("/character/symbol-equipment", { ocid }, apiKey);
+          await sleep(240);
+          const hexaRes = await nxGet("/character/hexamatrix", { ocid }, apiKey);
+          await sleep(240);
+          const hexaStatRes = await nxGet("/character/hexamatrix-stat", { ocid }, apiKey);
+          await sleep(240);
+          const unionRes = await nxGet("/user/union", { ocid }, apiKey);
+          await sleep(240);
+          const dojangRes = await nxGet("/character/dojang", { ocid }, apiKey);
+          await sleep(240);
+
           const statMap = {};
           (statRes?.final_stat || []).forEach(s => { statMap[s.stat_name] = String(s.stat_value); });
           const cp = Math.floor(Number(statMap["전투력"] || 0));
@@ -2763,6 +2794,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-14 15:18 KST","source":"Nexon 
           });
           appendLog(`  -> 완료: Lv.${basic?.character_level || 0} ${basic?.character_class || ""} / ${fmtKoreanCP(cp)}`);
         }
+        if (!fetched.length) throw new Error("조회된 캐릭터가 없습니다. API 키와 게임 종류(메이플스토리 PC)를 확인하세요.");
         const now = new Date();
         const kst = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
         const pad = n => String(n).padStart(2, "0");
