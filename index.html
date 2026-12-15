@@ -1906,6 +1906,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       uchamSimChar: "큔랄",
       uchamSimChecks: {},
       uchamSimExtraFd: {},
+      bestCP: {},
       cfg: {
         mainNick: "설아델루", gender: "여", challNick: "",
         candidates: "렌 / 아크메이지(불,독) / 비숍",
@@ -1931,7 +1932,8 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
           charEqPreset: { ...(parsed.charEqPreset || {}) },
           bossStageChecks: { ...(parsed.bossStageChecks || {}) },
           uchamSimChecks: { ...(parsed.uchamSimChecks || {}) },
-          uchamSimExtraFd: { ...(parsed.uchamSimExtraFd || {}) }
+          uchamSimExtraFd: { ...(parsed.uchamSimExtraFd || {}) },
+          bestCP: { ...(parsed.bestCP || {}) }
         };
       } catch { return defaultState(); }
     }
@@ -2164,23 +2166,38 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
     function getScouter(charObj) { return SCOUTER_SNAPSHOT[charObj?.name] || null; }
     function getDisplayCP(charObj) {
       const sc = getScouter(charObj);
-      return sc ? Math.max(Number(charObj?.combat_power || 0), sc.cp) : Number(charObj?.combat_power || 0);
+      const savedBest = Number(state.bestCP?.[charObj?.name] || 0);
+      return Math.max(Number(charObj?.combat_power || 0), Number(charObj?.max_combat_power || 0), savedBest, sc ? sc.cp : 0);
     }
 
+    function summarizePreset(items) {
+      const arr = items || [];
+      const sf = arr.reduce((a, it) => a + Number(it.starforce || 0), 0);
+      const dropCnt = arr.filter(it => (it.potential || []).some(p => /드롭|메소/.test(p))).length;
+      const hasSeedRing = arr.some(it => /리스트레인트|컨티뉴어스|웨폰퍼프|링 오브 썸|리스크테이커/.test(it.name || ""));
+      const tag = dropCnt >= 2 ? "사냥/드메" : "보스";
+      const bossScore = sf * 2 + (hasSeedRing ? 30 : 0) - dropCnt * 25;
+      return { sf, dropCnt, tag, hasSeedRing, bossScore };
+    }
+    function findBestBossPresetKey(charObj) {
+      const presets = charObj?.equipment_presets || {};
+      let bestKey = "current";
+      let bestScore = summarizePreset(charObj?.equipment || []).bossScore;
+      ["1", "2", "3"].forEach(k => {
+        if (presets[k]?.length) {
+          const s = summarizePreset(presets[k]).bossScore;
+          if (s > bestScore) { bestScore = s; bestKey = k; }
+        }
+      });
+      return bestKey;
+    }
     function getCharPresetKey(charObj) {
-      return state.charEqPreset?.[charObj.name] || "current";
+      return state.charEqPreset?.[charObj.name] || findBestBossPresetKey(charObj);
     }
     function getCharEquipment(charObj) {
       const key = getCharPresetKey(charObj);
       if (key !== "current" && charObj.equipment_presets?.[key]?.length) return charObj.equipment_presets[key];
       return charObj.equipment || [];
-    }
-    function summarizePreset(items) {
-      const arr = items || [];
-      const sf = arr.reduce((a, it) => a + Number(it.starforce || 0), 0);
-      const dropCnt = arr.filter(it => (it.potential || []).some(p => /드롭|메소/.test(p))).length;
-      const tag = dropCnt >= 2 ? "사냥/드메" : "보스";
-      return { sf, dropCnt, tag };
     }
 
     function getTopWeaknesses(charObj) {
@@ -3010,6 +3027,12 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
           appendLog(`  -> 완료: Lv.${basic?.character_level||0} ${basic?.character_class||""} / ${fmtKoreanCP(cp)}`);
         }
         if (!fetched.length) throw new Error("조회된 캐릭터가 없습니다.");
+        if (!state.bestCP) state.bestCP = {};
+        fetched.forEach(fc => {
+          const prev = Number(state.bestCP[fc.name] || 0);
+          if (Number(fc.combat_power || 0) > prev) state.bestCP[fc.name] = Number(fc.combat_power || 0);
+        });
+        saveState();
         const now = new Date(), kst = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" })), pad = n => String(n).padStart(2, "0");
         rosterData = { synced_at: `${kst.getFullYear()}-${pad(kst.getMonth()+1)}-${pad(kst.getDate())} ${pad(kst.getHours())}:${pad(kst.getMinutes())} KST`, source: "Browser Live Sync", characters: fetched };
         localStorage.setItem(ROSTER_CACHE_KEY, JSON.stringify(rosterData));
