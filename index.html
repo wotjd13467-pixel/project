@@ -683,6 +683,7 @@
 
       <div class="nav-group">
         <div class="nav-group-title">챌린저스 시즌5</div>
+        <button class="side-item" data-go="rewards"><span>도전과제 · 포인트 · 보상</span><span class="side-tag" id="sideTierTag">시뮬</span></button>
         <button class="side-item" data-go="weekly"><span>주차별 육성 (지명)</span><span class="side-tag" id="sideWeekTag">1주</span></button>
         <button class="side-item" data-go="plan"><span>실행 계획 · 루트</span><span class="side-tag" id="sideRouteTag">루트A</span></button>
         <button class="side-item" data-go="spec" data-sub="roadmap"><span>스펙업 · 투자 기준</span></button>
@@ -1052,6 +1053,288 @@
           </div>
         </section>
 
+        <!-- PAGE 5.5: 챌섭 도전과제 · 포인트 · 재화 · 보상 -->
+        <section class="page" id="page-rewards">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">챌린저스 시즌5 도전과제 · 포인트 · 보상</h1>
+              <p class="page-sub">보스·레벨·시즌·주간 미션 체크 시 포인트·코인·티어 보상 자동 계산 (테섭 1.2.209 기준)</p>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button data-rpreset="emerald">에메랄드(3만)</button>
+              <button data-rpreset="master">마스터(7만)</button>
+              <button data-rpreset="gm" class="btn-primary">그랜드마스터(11만)</button>
+              <button data-rpreset="reset">초기화</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="rewardsKpiGrid" style="margin-bottom:18px;"></div>
+
+          <div class="tabs">
+            <button class="tab-btn active" data-rewardssub="tiers">티어별 보상 · 버프</button>
+            <button class="tab-btn" data-rewardssub="bosslevel">보스 · 레벨 도전과제</button>
+            <button class="tab-btn" data-rewardssub="season">시즌 · 주간 미션</button>
+            <button class="tab-btn" data-rewardssub="currency">획득 재화 · 다조 · 서플라이</button>
+          </div>
+
+          <!-- Sub 1: 티어별 보상 · 버프 -->
+          <div id="rewardsSubTiers">
+            <div class="banner" id="rewardsTierBanner"></div>
+            <div class="section">
+              <div class="sec-head">
+                <span class="sec-title">티어별 필요 포인트 &amp; 달성 보상</span>
+                <span class="sec-sub">브론즈~플래티넘: 챌섭 전용 수령 · 에메랄드~슈퍼챌린저(직변 세트 제외): 원하는 월드 수령 가능</span>
+              </div>
+              <div class="card">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:128px">티어</th>
+                      <th style="width:168px">달성 조건</th>
+                      <th>달성 보상</th>
+                      <th class="c" style="width:86px">상태</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rewardsTierTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="sec-head">
+                <span class="sec-title">티어별 챌린저스 월드 전용 버프 성장</span>
+                <span class="sec-sub">시즌5부터 사파이어(4만점) 달성 시 최종 버프(메획 +20% / 드롭 +20%) 적용</span>
+              </div>
+              <div class="card">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:150px">티어 스킬</th>
+                      <th class="c">공/마</th>
+                      <th class="c">올스탯</th>
+                      <th class="c">일몹뎀</th>
+                      <th class="c">보공 / 방무</th>
+                      <th class="c">크뎀</th>
+                      <th class="c">벞지</th>
+                      <th>추가 효과</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>비기너</strong></td><td class="c num">+50</td><td class="c num">+50</td><td class="c num">+100%</td><td class="c num">30% / 30%</td><td class="c num">+30%</td><td class="c num">+30%</td><td class="t-2">경험치 1.5배, 크확 30%, 쿨감 5%, 룬지속 50%</td></tr>
+                    <tr><td><strong>브론즈</strong> (5,000)</td><td class="c num">+50</td><td class="c num">+50</td><td class="c num">+150%</td><td class="c num">30% / 30%</td><td class="c num">+30%</td><td class="c num">+30%</td><td class="t-2">일몹뎀 +150% 상향</td></tr>
+                    <tr><td><strong>실버</strong> (10,000)</td><td class="c num">+55</td><td class="c num">+60</td><td class="c num">+150%</td><td class="c num">40% / 40%</td><td class="c num">+30%</td><td class="c num">+30%</td><td class="t-2">HP/MP +3,000</td></tr>
+                    <tr><td><strong>골드</strong> (15,000)</td><td class="c num">+60</td><td class="c num">+70</td><td class="c num">+150%</td><td class="c num">50% / 50%</td><td class="c num">+30%</td><td class="c num">+30%</td><td class="t-2">HP/MP +3,500</td></tr>
+                    <tr><td><strong>플래티넘</strong> (20,000)</td><td class="c num">+70</td><td class="c num">+90</td><td class="c num">+150%</td><td class="c num">60% / 60%</td><td class="c num">+35%</td><td class="c num">+30%</td><td class="t-2">HP/MP +4,500</td></tr>
+                    <tr><td><strong>에메랄드</strong> (30,000)</td><td class="c num">+80</td><td class="c num">+100</td><td class="c num">+150%</td><td class="c num">70% / 70%</td><td class="c num">+40%</td><td class="c num">+60%</td><td class="t-2">HP/MP +5,000 · <strong>직업 변경 세트 1호</strong></td></tr>
+                    <tr><td><strong class="t-primary">사파이어 이상</strong> (40,000+)</td><td class="c num"><strong>+80</strong></td><td class="c num"><strong>+100</strong></td><td class="c num"><strong>+150%</strong></td><td class="c num"><strong>70% / 70%</strong></td><td class="c num"><strong>+40%</strong></td><td class="c num"><strong>+60%</strong></td><td class="t-primary"><strong>메소 획득량 +20% · 아이템 드롭률 +20%</strong> (최종 버프)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub 2: 보스 · 레벨 도전과제 -->
+          <div id="rewardsSubBossLevel" style="display:none;">
+            <div class="section">
+              <div class="sec-head">
+                <span class="sec-title">레벨 달성 도전과제</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="t-2" style="font-size:13px;">목표/현재 레벨</span>
+                  <select id="selRewardLevel" style="width:170px; padding:6px 10px;"></select>
+                </div>
+              </div>
+              <div class="card">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:220px">레벨 구간</th>
+                      <th class="r" style="width:130px">구간당 포인트</th>
+                      <th class="r" style="width:130px">구간당 코인</th>
+                      <th>누적 기준 참고</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Lv.260</strong></td><td class="r num">3,000</td><td class="r num">3,000</td><td class="t-2">하이퍼 버닝 MAX 즉시 달성</td></tr>
+                    <tr><td><strong>Lv.261 ~ 269</strong> (9구간)</td><td class="r num">300</td><td class="r num">300</td><td class="t-2">Lv.269 누적 5,700pt / 코인 5,700</td></tr>
+                    <tr><td><strong>Lv.270 ~ 274</strong> (5구간)</td><td class="r num">700</td><td class="r num">500</td><td class="t-2">Lv.274 누적 9,200pt / 코인 8,200</td></tr>
+                    <tr><td><strong>Lv.275 ~ 279</strong> (5구간)</td><td class="r num">1,000</td><td class="r num">700</td><td class="t-2">Lv.279 누적 14,200pt / 코인 11,700</td></tr>
+                    <tr><td><strong>Lv.280 ~ 284</strong> (5구간)</td><td class="r num">1,500</td><td class="r num">1,000</td><td class="t-2">Lv.284 누적 21,700pt / 코인 16,700</td></tr>
+                    <tr><td><strong class="t-primary">Lv.285</strong></td><td class="r num"><strong>2,000</strong></td><td class="r num"><strong>1,000</strong></td><td class="t-primary"><strong>Lv.285 누적 23,700pt / 코인 17,700</strong> (비욘드 MAX 종착점)</td></tr>
+                    <tr><td><strong>Lv.285(50%) ~ 289(50%)</strong></td><td class="r num">1,000</td><td class="r num">700</td><td class="t-2">285 50% 달성 시 24,700pt (50% 단위 적립)</td></tr>
+                    <tr><td><strong>Lv.290</strong></td><td class="r num">2,000</td><td class="r num">1,000</td><td class="t-2">290 달성 시 34,700pt</td></tr>
+                    <tr><td><strong>Lv.290(20%단위) ~ 295</strong></td><td class="r num">600~1,000</td><td class="r num">400~500</td><td class="t-2">20% 구간 단위 적립 (최대 295레벨)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="sec-head">
+                <span class="sec-title">보스 격파 도전과제 (체크 시 실시간 합산)</span>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button id="btnCheckGeommit">검밑 전체 체크 (27,700pt)</button>
+                  <button id="btnClearRewardBoss">보스 체크 해제</button>
+                </div>
+              </div>
+              <div class="card">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:48px" class="c">달성</th>
+                      <th>보스명</th>
+                      <th class="c" style="width:96px">난이도</th>
+                      <th class="r" style="width:110px">포인트</th>
+                      <th class="r" style="width:120px">챌린저스 코인</th>
+                      <th class="r" style="width:120px">상급 코인</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rewardsBossTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub 3: 시즌 · 주간 미션 -->
+          <div id="rewardsSubSeason" style="display:none;">
+            <div class="section">
+              <div class="sec-head">
+                <span class="sec-title">주간 성장 미션 (목요일 0시 초기화 · 3종 중 택1)</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="t-2" style="font-size:13px;">참여 주차</span>
+                  <input type="number" id="inpRewardWeeks" min="0" max="13" value="13" class="num" style="width:68px; padding:5px 8px;" />
+                  <span class="num t-primary" id="weeklyCoinTotalText">19,500 코인</span>
+                </div>
+              </div>
+              <div class="card">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>주간 미션 (택 1 완료)</th>
+                      <th class="r" style="width:150px">주간 보상</th>
+                      <th>비고</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>레벨 범위 몬스터 5,000마리 처치</td><td class="r num"><strong>챌린저스 코인 1,500</strong></td><td class="t-2" rowspan="3">13주 개근 시 총 19,500 코인 · 미완료 주간 10,000 메포로 보충 가능</td></tr>
+                    <tr><td>몬스터 파크 6회 완료</td><td class="r num"><strong>챌린저스 코인 1,500</strong></td></tr>
+                    <tr><td>심볼 일일 퀘스트 12회 완료</td><td class="r num"><strong>챌린저스 코인 1,500</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="sec-head">
+                <span class="sec-title">시즌 미션 (메이플ID당 1회 · 챌린저스 코인 획득)</span>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <span class="num t-2" id="seasonMissionSummary">0 / 0 완료</span>
+                  <button id="btnCheckAllSeason">전체 체크</button>
+                </div>
+              </div>
+              <div class="card">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:48px" class="c">달성</th>
+                      <th style="width:120px">분류</th>
+                      <th>시즌 미션 내용</th>
+                      <th class="r" style="width:130px">챌린저스 코인</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rewardsSeasonTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub 4: 획득 재화 · 다조 · 서플라이 -->
+          <div id="rewardsSubCurrency" style="display:none;">
+            <div class="section">
+              <div class="sec-head">
+                <span class="sec-title">솔 에르다 조각(다조) 전체 수급처 요약 (총 7,840개)</span>
+                <span class="sec-sub">인벤 테섭 정리 기준 · 무과금 이벤트 풀참(패스/힐데 제외) 약 6,755개</span>
+              </div>
+              <div class="card">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:200px">수급처</th>
+                      <th class="r" style="width:120px">솔 에르다 조각</th>
+                      <th>획득 조건 · 비고</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>HEXA 버닝 (페이백 + 광산)</strong></td><td class="r num t-primary"><strong>3,800</strong></td><td class="t-2">조각 1,000개 소모마다 120개 페이백(최대 1만개→1,200개) + 광산 주간 최대 4장(이월 가능) · 다조 미구매 시 약 3,440개</td></tr>
+                    <tr><td><strong>챌린저스 코인샵</strong></td><td class="r num">700</td><td class="t-2">주간·시즌·보스·레벨 미션 챌린저스 코인으로 구매</td></tr>
+                    <tr><td><strong>챌린저스 패스</strong></td><td class="r num">630</td><td class="t-2">EXP 패스(19,800) + 프리미엄 패스(19,800) 주간 미션 보상</td></tr>
+                    <tr><td><strong>챌린저스 티어 보상</strong></td><td class="r num">600</td><td class="t-2">브론즈 100 + 실버 100 + 골드 100 + 플래티넘 300 (솔 에르다 14개 별도)</td></tr>
+                    <tr><td><strong>챌린저스 서플라이</strong></td><td class="r num">520</td><td class="t-2">주간 최대 40개 × 13주 · <strong>일반 월드(본섭)에서도 수령 가능!</strong></td></tr>
+                    <tr><td><strong>버닝 BEYOND MAX</strong></td><td class="r num">460</td><td class="t-2">Lv.260 → 285 구간 성장 보상</td></tr>
+                    <tr><td><strong>윈터 카운트다운</strong></td><td class="r num">300</td><td class="t-2">12/30(수) 23:59 전 수령 마감</td></tr>
+                    <tr><td><strong>시즌 보스 힐데 (노말 최소)</strong></td><td class="r num">260</td><td class="t-2">하드/익스트림 격파 시 추가 보상 및 칠흑 상자(익스)</td></tr>
+                    <tr><td><strong>에픽 던전 (13주)</strong></td><td class="r num">195</td><td class="t-2">주간 에픽 던전 기본 수급</td></tr>
+                    <tr><td><strong>겨울 이벤트 출석</strong></td><td class="r num">180</td><td class="t-2">[사막에 눈이 내리면] 화이트 아르크스 출석</td></tr>
+                    <tr><td><strong>이벤트 맵 잠수</strong></td><td class="r num">180</td><td class="t-2">눈 내린 사막의 도시 접속/잠수 보상</td></tr>
+                    <tr><td><strong>아이템 버닝 PLUS</strong></td><td class="r num">15</td><td class="t-2">단계별 미션 완료 보상</td></tr>
+                    <tr style="background:var(--surface-2);"><td><strong>총합 (풀참 기준)</strong></td><td class="r num t-maple"><strong>7,840개</strong></td><td class="t-2">HEXA 버닝 에르다 페이백(20단위 최대 20개) + 헥사스탯 1~4 20렙 달성(3/5/7/10개) 별도</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="section" style="margin-bottom:0;">
+                <div class="sec-head">
+                  <span class="sec-title">챌린저스 서플라이 (주간 리워드)</span>
+                  <span class="sec-sub">주간 상한 12,000,000pt · 모든 월드 수령</span>
+                </div>
+                <div class="card">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>리워드 항목</th>
+                        <th class="r">포인트 기준</th>
+                        <th class="r">주간 최대</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>상급 EXP 교환권</strong></td><td class="r num">10,000pt당 6개</td><td class="r num t-primary"><strong>7,200개</strong></td></tr>
+                      <tr><td><strong>희미한 솔 에르다의 기운</strong></td><td class="r num">50,000pt당 1개</td><td class="r num t-primary"><strong>240개</strong></td></tr>
+                      <tr><td><strong>솔 에르다 조각</strong></td><td class="r num">300,000pt당 1개</td><td class="r num t-primary"><strong>40개</strong></td></tr>
+                    </tbody>
+                  </table>
+                  <div style="padding:12px 16px; border-top:1px solid var(--border); font-size:12.5px; color:var(--text-2); line-height:1.6;">
+                    · 사냥 1마리당: 비기너/브론즈 20pt → 에메랄드 32pt → 마스터 38pt → <strong>그마 200pt → 챌린저 240pt</strong><br />
+                    · 주간 보스 상위 12개 + 힐데 별도 합산 (노말 힐데 74.4만 / 하드 102만 / 익스 264만 · 검밑솔 위주로도 대량 수급)<br />
+                    · 목요일 0시 정산 후 <strong>본섭 캐릭터로도 수령 가능</strong> (교환 불가)
+                  </div>
+                </div>
+              </div>
+
+              <div class="section" style="margin-bottom:0;">
+                <div class="sec-head">
+                  <span class="sec-title">주요 재화 · 혜택 주의사항</span>
+                  <span class="sec-sub">리프 전·조건 미충족 실수 방지</span>
+                </div>
+                <div class="card card-pad" style="font-size:13px; color:var(--text-2); line-height:1.7;">
+                  <div style="margin-bottom:10px;">
+                    <strong style="color:var(--text);">1. 챌린저스 코인샵 리프 불가 품목</strong><br />
+                    메멘토 골드/실버 큐브(200제), 카르마 브론즈 에디 큐브, 카르마 스타포스 17성 강화권(160제)은 <strong>챌섭 전용</strong>이라 소지한 채 월드 리프 불가 — 리프 전 반드시 소진.
+                  </div>
+                  <div style="margin-bottom:10px;">
+                    <strong style="color:var(--text);">2. 자석펫 공유 (루나 쁘띠 링크)</strong><br />
+                    본섭에 <strong>6석펫(동일 기수 3종 + 기수 무관 3종)</strong>을 보유해 <strong>&lt;루나 파워업&gt;</strong> 스킬이 있어야 챌섭 공유 가능. (5석펫 이하는 공유 불가)
+                  </div>
+                  <div>
+                    <strong style="color:var(--text);">3. 그랜드마스터 솔 야누스 강화권 (20레벨)</strong><br />
+                    사용 전 야누스 레벨에 따라 최종 레벨 상승 (0~3→20, 10~11→23, 20~21→29, 22~29→30). 본섭 캐릭터 수령 가능!
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- PAGE 6: 쇼케이스 · 로그 · 메모 -->
         <section class="page" id="page-rules">
           <div class="page-head">
@@ -1303,6 +1586,11 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       needTraces: 6500,
       availWeeks: 5,
       bossSel: Object.fromEntries(BOSS_LIST.map(b => [b.id, { on: b.defaultOn, party: 1 }])),
+      rewardsSub: "tiers",
+      rewardLevel: "285",
+      rewardWeeklyCnt: 13,
+      rewardBossChecks: {},
+      rewardSeasonChecks: {},
       cfg: {
         mainNick: "설아델루", gender: "여", challNick: "",
         candidates: "렌 / 아크메이지(불,독) / 비숍",
@@ -1319,10 +1607,12 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
         const def = defaultState();
         return {
           ...def, ...parsed,
-          activePage: ["home","plan","weekly","spec","roster","boss","rules"].includes(parsed.activePage) ? parsed.activePage : "home",
+          activePage: ["home","plan","weekly","spec","roster","boss","rewards","rules"].includes(parsed.activePage) ? parsed.activePage : "home",
           cfg: { ...def.cfg, ...(parsed.cfg || {}) },
           bossSel: { ...def.bossSel, ...(parsed.bossSel || {}) },
-          weekChecks: { ...(parsed.weekChecks || {}) }
+          weekChecks: { ...(parsed.weekChecks || {}) },
+          rewardBossChecks: { ...(parsed.rewardBossChecks || {}) },
+          rewardSeasonChecks: { ...(parsed.rewardSeasonChecks || {}) }
         };
       } catch { return defaultState(); }
     }
@@ -1407,6 +1697,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       if (pageId === "weekly" && opts.sub) state.weeklySub = opts.sub;
       if (pageId === "spec" && opts.sub) state.specSub = opts.sub;
       if (pageId === "boss" && opts.sub) state.bossSub = opts.sub;
+      if (pageId === "rewards" && opts.sub) state.rewardsSub = opts.sub;
       if (pageId === "rules" && opts.sub) state.rulesSub = opts.sub;
       saveState();
       sidebar.classList.remove("open");
@@ -1416,6 +1707,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
         const matchSub = !b.dataset.sub || (
           (pageId === "spec" && b.dataset.sub === state.specSub) ||
           (pageId === "boss" && b.dataset.sub === state.bossSub) ||
+          (pageId === "rewards" && b.dataset.sub === state.rewardsSub) ||
           (pageId === "rules" && b.dataset.sub === state.rulesSub)
         );
         b.classList.toggle("active", matchPage && matchSub);
@@ -1426,6 +1718,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       if (pageId === "home") renderHome();
       if (pageId === "weekly") renderWeeklyGuide();
       if (pageId === "roster") renderRoster();
+      if (pageId === "rewards") renderRewards();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -1449,6 +1742,12 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       document.getElementById("bossSubWeekly").style.display = state.bossSub === "weekly" ? "block" : "none";
       document.getElementById("bossSubHilde").style.display = state.bossSub === "hilde" ? "block" : "none";
 
+      document.querySelectorAll("[data-rewardssub]").forEach(b => b.classList.toggle("active", b.dataset.rewardssub === state.rewardsSub));
+      document.getElementById("rewardsSubTiers").style.display = state.rewardsSub === "tiers" ? "block" : "none";
+      document.getElementById("rewardsSubBossLevel").style.display = state.rewardsSub === "bosslevel" ? "block" : "none";
+      document.getElementById("rewardsSubSeason").style.display = state.rewardsSub === "season" ? "block" : "none";
+      document.getElementById("rewardsSubCurrency").style.display = state.rewardsSub === "currency" ? "block" : "none";
+
       document.querySelectorAll("[data-rulessub]").forEach(b => b.classList.toggle("active", b.dataset.rulessub === state.rulesSub));
       document.getElementById("rulesSubSchedule").style.display = state.rulesSub === "schedule" ? "block" : "none";
       document.getElementById("rulesSubMalgeum").style.display = state.rulesSub === "malgeum" ? "block" : "none";
@@ -1470,6 +1769,10 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       if (sSub) { state.specSub = sSub.dataset.specsub; saveState(); applySubNavs(); return; }
       const bSub = e.target.closest("[data-bosssub]");
       if (bSub) { state.bossSub = bSub.dataset.bosssub; saveState(); applySubNavs(); return; }
+      const rwSub = e.target.closest("[data-rewardssub]");
+      if (rwSub) { state.rewardsSub = rwSub.dataset.rewardssub; saveState(); applySubNavs(); return; }
+      const rPre = e.target.closest("[data-rpreset]");
+      if (rPre) { applyRewardPreset(rPre.dataset.rpreset); return; }
       const rSub = e.target.closest("[data-rulessub]");
       if (rSub) { state.rulesSub = rSub.dataset.rulessub; saveState(); applySubNavs(); return; }
       const cSub = e.target.closest("[data-charsub]");
@@ -2257,6 +2560,312 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       finally { btn.disabled = false; }
     });
 
+    // =========================================================================
+    // Challengers World Season 5: Missions, Points, Tiers & Currency Engine
+    // =========================================================================
+    const S5_TIERS = [
+      { id: "bronze", name: "브론즈", pts: 5000, reqBoss: null, world: "챌섭 전용",
+        rewards: "브론즈 훈장, 솔 에르다 조각 100, 솔 에르다 3, 휘장로이드, 3렙 특수 스킬 반지 선택권, 도전자(훈장), 심볼 페인팅" },
+      { id: "silver", name: "실버", pts: 10000, reqBoss: null, world: "챌섭 전용",
+        rewards: "실버 훈장, 4렙 특수 스킬 반지 선택권, 솔 에르다 조각 100, 솔 에르다 3, 심볼 페인팅" },
+      { id: "gold", name: "골드", pts: 15000, reqBoss: null, world: "챌섭 전용",
+        rewards: "골드 훈장, 솔 에르다 조각 100, 솔 에르다 3, 페어리 하트, 도전자(칭호), 심볼 페인팅" },
+      { id: "platinum", name: "플래티넘", pts: 20000, reqBoss: null, world: "챌섭 전용",
+        rewards: "플래티넘 훈장, 솔 에르다 조각 300, 솔 에르다 5, 심볼 페인팅" },
+      { id: "emerald", name: "에메랄드", pts: 30000, reqBoss: null, world: "원하는 월드 (직변 제외)",
+        rewards: "에메랄드 훈장, 200레벨 달성의 비약 20개, 카르마 레전드리 잠재 스크롤(200제), 카르마 블랙 큐브 30개, <strong>챌린저스 직업 변경 세트</strong>, 심볼 페인팅" },
+      { id: "sapphire", name: "사파이어", pts: 40000, reqBoss: null, world: "원하는 월드",
+        rewards: "사파이어 훈장, 카르마 에디 유니크 스크롤(200제), 카르마 레전드리 잠재 스크롤(200제), 심볼 페인팅 · <strong>최종 버프(메획/드롭 +20%)</strong>" },
+      { id: "diamond", name: "다이아몬드", pts: 50000, reqBoss: null, world: "원하는 월드",
+        rewards: "다이아몬드 훈장, 카르마 화이트 에디 큐브 30개, 하트 업그레이드 모듈: 플라즈마, 심볼 페인팅" },
+      { id: "master", name: "마스터", pts: 70000, reqBoss: "hilde_n", reqBossLabel: "노말 힐데", world: "원하는 월드 (직변 제외)",
+        rewards: "마스터 훈장, 카르마 블랙 큐브 30개, 카르마 화이트 에디 큐브 30개, 메멘토 방어구 18성 강화권(200제) 3개, 250레벨 달성의 비약 1개, <strong>챌린저스 직업 변경 세트</strong>" },
+      { id: "gm", name: "그랜드마스터", pts: 110000, reqBoss: "hilde_h", reqBossLabel: "하드 힐데", world: "원하는 월드",
+        rewards: "그랜드마스터 훈장, <strong>솔 야누스 스킬 강화권 (20레벨)</strong>, 심볼 페인팅" },
+      { id: "challenger", name: "챌린저", pts: 150000, reqBoss: "hilde_e", reqBossLabel: "익스트림 힐데", world: "원하는 월드",
+        rewards: "챌린저 훈장(순위 표기), 챌린저 가구 교환권, <strong>HEXA 스탯 메인 스탯 8레벨 강화권</strong>, 심볼 페인팅" },
+      { id: "super", name: "슈퍼챌린저", pts: 150000, reqBoss: "hilde_e", reqBossLabel: "익스트림 힐데 (선착순)", world: "원하는 월드",
+        rewards: "슈퍼챌린저 훈장(1~10등 전용), 슈퍼챌린저 가구 교환권, HEXA 스탯 메인 스탯 8레벨 강화권, 심볼 페인팅" }
+    ];
+
+    const S5_LEVEL_OPTIONS = [
+      { key: "260", label: "Lv.260 (3,000pt)", pts: 3000, coin: 3000 },
+      { key: "265", label: "Lv.265 (4,500pt)", pts: 4500, coin: 4500 },
+      { key: "269", label: "Lv.269 (5,700pt)", pts: 5700, coin: 5700 },
+      { key: "270", label: "Lv.270 (6,400pt)", pts: 6400, coin: 6200 },
+      { key: "274", label: "Lv.274 (9,200pt)", pts: 9200, coin: 8200 },
+      { key: "275", label: "Lv.275 (10,200pt)", pts: 10200, coin: 8900 },
+      { key: "279", label: "Lv.279 (14,200pt)", pts: 14200, coin: 11700 },
+      { key: "280", label: "Lv.280 (15,700pt)", pts: 15700, coin: 12700 },
+      { key: "282", label: "Lv.282 (18,700pt)", pts: 18700, coin: 14700 },
+      { key: "284", label: "Lv.284 (21,700pt)", pts: 21700, coin: 16700 },
+      { key: "285", label: "Lv.285 (23,700pt · 추천)", pts: 23700, coin: 17700 },
+      { key: "285.5", label: "Lv.285 50% (24,700pt)", pts: 24700, coin: 18400 },
+      { key: "286", label: "Lv.286 (25,700pt)", pts: 25700, coin: 19100 },
+      { key: "287", label: "Lv.287 (27,700pt)", pts: 27700, coin: 20500 },
+      { key: "288", label: "Lv.288 (29,700pt)", pts: 29700, coin: 21900 },
+      { key: "289", label: "Lv.289 (31,700pt)", pts: 31700, coin: 23300 },
+      { key: "290", label: "Lv.290 (34,700pt)", pts: 34700, coin: 25400 }
+    ];
+
+    const S5_BOSS_MISSIONS = [
+      { id: "zak_c", name: "자쿰", diff: "카오스", pts: 100, coin: 100, high: 0, geommit: true },
+      { id: "mag_h", name: "매그너스", diff: "하드", pts: 250, coin: 200, high: 0, geommit: true },
+      { id: "vel_c", name: "벨룸", diff: "카오스", pts: 250, coin: 200, high: 0, geommit: true },
+      { id: "pap_c", name: "파풀라투스", diff: "카오스", pts: 300, coin: 200, high: 0, geommit: true },
+      { id: "suu_n", name: "스우", diff: "노멀", pts: 400, coin: 200, high: 0, geommit: true },
+      { id: "dam_n", name: "데미안", diff: "노멀", pts: 400, coin: 200, high: 0, geommit: true },
+      { id: "gas_n", name: "가디언 엔젤 슬라임", diff: "노멀", pts: 500, coin: 200, high: 0, geommit: true },
+      { id: "luc_e", name: "루시드", diff: "이지", pts: 500, coin: 200, high: 0, geommit: true },
+      { id: "wil_e", name: "윌", diff: "이지", pts: 500, coin: 200, high: 0, geommit: true },
+      { id: "luc_n", name: "루시드", diff: "노멀", pts: 1000, coin: 300, high: 0, geommit: true },
+      { id: "wil_n", name: "윌", diff: "노멀", pts: 1000, coin: 300, high: 0, geommit: true },
+      { id: "dus_n", name: "더스크", diff: "노멀", pts: 1000, coin: 300, high: 0, geommit: true },
+      { id: "dun_n", name: "듄켈", diff: "노멀", pts: 1000, coin: 300, high: 0, geommit: true },
+      { id: "suu_h", name: "스우", diff: "하드", pts: 1500, coin: 400, high: 0, geommit: true },
+      { id: "dam_h", name: "데미안", diff: "하드", pts: 1500, coin: 400, high: 0, geommit: true },
+      { id: "luc_h", name: "루시드", diff: "하드", pts: 2000, coin: 600, high: 0, geommit: true },
+      { id: "vhil_n", name: "진 힐라", diff: "노멀", pts: 2000, coin: 600, high: 0, geommit: true },
+      { id: "gas_c", name: "가디언 엔젤 슬라임", diff: "카오스", pts: 2500, coin: 600, high: 0, geommit: true },
+      { id: "wil_h", name: "윌", diff: "하드", pts: 2500, coin: 600, high: 0, geommit: true },
+      { id: "dus_c", name: "더스크", diff: "카오스", pts: 2500, coin: 600, high: 0, geommit: true },
+      { id: "vhil_h", name: "진 힐라", diff: "하드", pts: 3000, coin: 1000, high: 0, geommit: true },
+      { id: "dun_h", name: "듄켈", diff: "하드", pts: 3000, coin: 1000, high: 0, geommit: true },
+      { id: "meirin_n", name: "메이린 (아이템버닝)", diff: "노멀", pts: 1000, coin: 300, high: 0 },
+      { id: "hilde_n", name: "힐데 (시즌 보스)", diff: "노멀", pts: 5000, coin: 1200, high: 10 },
+      { id: "bm_h", name: "검은 마법사", diff: "하드", pts: 6000, coin: 1400, high: 20 },
+      { id: "ser_n", name: "선택받은 세렌", diff: "노멀", pts: 6000, coin: 1400, high: 20 },
+      { id: "kal_e", name: "감시자 칼로스", diff: "이지", pts: 7000, coin: 2000, high: 25 },
+      { id: "adv_e", name: "최초의 대적자", diff: "이지", pts: 7000, coin: 2000, high: 25 },
+      { id: "ser_h", name: "선택받은 세렌", diff: "하드", pts: 8000, coin: 2500, high: 30 },
+      { id: "kar_e", name: "카링", diff: "이지", pts: 9000, coin: 3000, high: 40 },
+      { id: "bel_e", name: "벨로나", diff: "이지", pts: 9000, coin: 3000, high: 40 },
+      { id: "hilde_h", name: "힐데 (시즌 보스)", diff: "하드", pts: 9000, coin: 3000, high: 40 },
+      { id: "kal_n", name: "감시자 칼로스", diff: "노멀", pts: 10000, coin: 3500, high: 60 },
+      { id: "adv_n", name: "최초의 대적자", diff: "노멀", pts: 12000, coin: 4000, high: 70 },
+      { id: "hilde_e", name: "힐데 (시즌 보스)", diff: "익스트림", pts: 13000, coin: 5000, high: 80 },
+      { id: "suu_e", name: "스우", diff: "익스트림", pts: 15000, coin: 5000, high: 80 },
+      { id: "star_n", name: "찬란한 흉성", diff: "노멀", pts: 15000, coin: 5000, high: 80 }
+    ];
+
+    const S5_SEASON_MISSIONS = [
+      { id: "sm_ab1", cat: "어빌리티", text: "어빌리티 유니크 등급 달성", coin: 100 },
+      { id: "sm_ab2", cat: "어빌리티", text: "어빌리티 레전드리 등급 달성", coin: 300 },
+      { id: "sm_ab3", cat: "어빌리티", text: "레전드리 핵심 옵션(보공/재사용/패시브+1/벞지/공·마) 획득", coin: 500 },
+      { id: "sm_arc1", cat: "아케인포스", text: "아케인심볼 성장 레벨 총합 60레벨 달성", coin: 100 },
+      { id: "sm_arc2", cat: "아케인포스", text: "아케인심볼 성장 레벨 총합 80레벨 달성", coin: 300 },
+      { id: "sm_arc3", cat: "아케인포스", text: "아케인심볼 성장 레벨 총합 100레벨 달성", coin: 500 },
+      { id: "sm_arc4", cat: "아케인포스", text: "아케인심볼 성장 레벨 총합 120레벨 달성", coin: 1000 },
+      { id: "sm_aut1", cat: "어센틱포스", text: "어센틱심볼 성장 레벨 총합 20레벨 달성", coin: 100 },
+      { id: "sm_aut2", cat: "어센틱포스", text: "어센틱심볼 성장 레벨 총합 25레벨 달성", coin: 100 },
+      { id: "sm_aut3", cat: "어센틱포스", text: "어센틱심볼 성장 레벨 총합 30레벨 달성", coin: 300 },
+      { id: "sm_aut4", cat: "어센틱포스", text: "어센틱심볼 성장 레벨 총합 35레벨 달성", coin: 300 },
+      { id: "sm_aut5", cat: "어센틱포스", text: "어센틱심볼 성장 레벨 총합 40레벨 달성", coin: 500 },
+      { id: "sm_eq1", cat: "장비", text: "잠재능력 레전드리 엠블렘 장착", coin: 1000 },
+      { id: "sm_eq2", cat: "장비", text: "잠재능력 레전드리 보조 무기 장착", coin: 1000 },
+      { id: "sm_eq3", cat: "장비", text: "에디셔널 유니크 이상 엠블렘 장착", coin: 500 },
+      { id: "sm_eq4", cat: "장비", text: "에디셔널 유니크 이상 보조 무기 장착", coin: 500 },
+      { id: "sm_v1", cat: "5차 스킬", text: "직업 코어 2개 이상 30레벨 달성", coin: 100 },
+      { id: "sm_v2", cat: "5차 스킬", text: "직업 코어 4개 이상 30레벨 달성", coin: 300 },
+      { id: "sm_v3", cat: "5차 스킬", text: "강화 코어 2개 이상 60레벨 달성", coin: 100 },
+      { id: "sm_v4", cat: "5차 스킬", text: "강화 코어 4개 이상 60레벨 달성", coin: 300 },
+      { id: "sm_hx1", cat: "HEXA 스탯", text: "HEXA 스탯 I 활성화", coin: 300 },
+      { id: "sm_hx2", cat: "HEXA 스탯", text: "HEXA 스탯 II 활성화", coin: 500 },
+      { id: "sm_hx3", cat: "HEXA 스탯", text: "HEXA 스탯 III 활성화", coin: 500 },
+      { id: "sm_hx4", cat: "HEXA 스탯", text: "HEXA 스탯 IV 활성화", coin: 1000 },
+      { id: "sm_cp1", cat: "전투력", text: "전투력 1,000만 달성", coin: 100 },
+      { id: "sm_cp2", cat: "전투력", text: "전투력 3,000만 달성", coin: 300 },
+      { id: "sm_cp3", cat: "전투력", text: "전투력 5,000만 달성", coin: 300 },
+      { id: "sm_cp4", cat: "전투력", text: "전투력 7,000만 달성", coin: 500 },
+      { id: "sm_cp5", cat: "전투력", text: "전투력 1억 달성", coin: 500 },
+      { id: "sm_cp6", cat: "전투력", text: "전투력 1억 5,000만 달성", coin: 1000 },
+      { id: "sm_cp7", cat: "전투력", text: "전투력 2억 달성", coin: 1000 },
+      { id: "sm_lib1", cat: "무기 해방", text: "제네시스 1차 해방하기", coin: 500 },
+      { id: "sm_lib2", cat: "무기 해방", text: "제네시스 2차 해방하기", coin: 1000 }
+    ];
+
+    function applyRewardPreset(preset) {
+      state.rewardBossChecks = {};
+      if (preset === "emerald") {
+        state.rewardLevel = "275";
+        S5_BOSS_MISSIONS.filter(b => b.geommit && !["vhil_h","dun_h","wil_h","dus_c","gas_c"].includes(b.id)).forEach(b => { state.rewardBossChecks[b.id] = true; });
+        state.rewardBossChecks["meirin_n"] = true;
+        state.rewardBossChecks["hilde_n"] = true;
+      } else if (preset === "master") {
+        state.rewardLevel = "282";
+        S5_BOSS_MISSIONS.filter(b => b.geommit).forEach(b => { state.rewardBossChecks[b.id] = true; });
+        ["meirin_n","hilde_n","bm_h","ser_n","kal_e"].forEach(id => { state.rewardBossChecks[id] = true; });
+      } else if (preset === "gm") {
+        state.rewardLevel = "285";
+        S5_BOSS_MISSIONS.filter(b => b.geommit).forEach(b => { state.rewardBossChecks[b.id] = true; });
+        ["meirin_n","hilde_n","bm_h","ser_n","kal_e","adv_e","ser_h","kar_e","bel_e","hilde_h"].forEach(id => { state.rewardBossChecks[id] = true; });
+      } else if (preset === "reset") {
+        state.rewardLevel = "260";
+        state.rewardSeasonChecks = {};
+      }
+      saveState();
+      renderRewards();
+    }
+
+    function renderRewards() {
+      const selLv = document.getElementById("selRewardLevel");
+      if (selLv && !selLv.options.length) {
+        selLv.innerHTML = S5_LEVEL_OPTIONS.map(o => `<option value="${o.key}">${esc(o.label)}</option>`).join("");
+        selLv.addEventListener("change", () => { state.rewardLevel = selLv.value; saveState(); renderRewards(); });
+      }
+      if (selLv) selLv.value = state.rewardLevel || "285";
+
+      const inpW = document.getElementById("inpRewardWeeks");
+      if (inpW) {
+        inpW.value = state.rewardWeeklyCnt ?? 13;
+        if (!inpW.dataset.bound) {
+          inpW.dataset.bound = "1";
+          inpW.addEventListener("input", () => { state.rewardWeeklyCnt = Math.max(0, Math.min(13, Number(inpW.value || 0))); saveState(); renderRewards(); });
+        }
+      }
+
+      const lvObj = S5_LEVEL_OPTIONS.find(o => o.key === state.rewardLevel) || S5_LEVEL_OPTIONS[10];
+      let bossPts = 0, bossCoins = 0, highCoins = 0;
+      S5_BOSS_MISSIONS.forEach(b => {
+        if (state.rewardBossChecks[b.id]) { bossPts += b.pts; bossCoins += b.coin; highCoins += b.high; }
+      });
+      let seasonCoins = 0, seasonDone = 0;
+      S5_SEASON_MISSIONS.forEach(m => {
+        if (state.rewardSeasonChecks[m.id]) { seasonCoins += m.coin; seasonDone++; }
+      });
+      const weeklyCoins = (state.rewardWeeklyCnt ?? 13) * 1500;
+      const totalPts = lvObj.pts + bossPts;
+      const totalCoins = lvObj.coin + bossCoins + seasonCoins + weeklyCoins;
+
+      let reachedTier = null;
+      S5_TIERS.forEach(t => {
+        if (t.id === "super") return;
+        const okPts = totalPts >= t.pts;
+        const okBoss = !t.reqBoss || !!state.rewardBossChecks[t.reqBoss];
+        if (okPts && okBoss) reachedTier = t;
+      });
+      const tierName = reachedTier ? reachedTier.name : "비기너";
+      const sideTag = document.getElementById("sideTierTag");
+      if (sideTag) sideTag.textContent = reachedTier ? reachedTier.name.slice(0, 3) : "시뮬";
+
+      const kpiGrid = document.getElementById("rewardsKpiGrid");
+      if (kpiGrid) {
+        kpiGrid.innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">달성 예상 티어</div>
+            <div class="kpi-val t-primary">${esc(tierName)}</div>
+            <div class="kpi-sub num">${fmtNum(totalPts)} pt (레벨 ${fmtNum(lvObj.pts)} + 보스 ${fmtNum(bossPts)})</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">획득 챌린저스 코인</div>
+            <div class="kpi-val num">${fmtNum(totalCoins)}</div>
+            <div class="kpi-sub">주간 ${fmtNum(weeklyCoins)} · 시즌 ${fmtNum(seasonCoins)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">상급 챌린저스 코인</div>
+            <div class="kpi-val num t-maple">${fmtNum(highCoins)}</div>
+            <div class="kpi-sub">노말 힐데·검마 이상 보스 보상</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">솔 에르다 조각 (풀참)</div>
+            <div class="kpi-val num t-ok">7,840개</div>
+            <div class="kpi-sub">무과금 풀참 약 6,755개 · 서플라이 520</div>
+          </div>`;
+      }
+
+      const banner = document.getElementById("rewardsTierBanner");
+      if (banner) {
+        const nextTier = S5_TIERS.find(t => t.id !== "super" && (totalPts < t.pts || (t.reqBoss && !state.rewardBossChecks[t.reqBoss])));
+        if (!nextTier) {
+          banner.className = "banner ok";
+          banner.innerHTML = `<strong>챌린저 티어 조건 달성!</strong> 현재 <strong>${fmtNum(totalPts)}pt</strong> + 익스트림 힐데 격파 완료 상태입니다.`;
+        } else {
+          const needP = Math.max(0, nextTier.pts - totalPts);
+          const bossGap = nextTier.reqBoss && !state.rewardBossChecks[nextTier.reqBoss] ? ` + <strong>${nextTier.reqBossLabel}</strong> 격파 필요` : "";
+          banner.className = "banner";
+          banner.innerHTML = `현재 <strong>${esc(tierName)} (${fmtNum(totalPts)}pt)</strong> · 다음 티어 <strong>${esc(nextTier.name)}</strong>까지 ${needP > 0 ? `<strong>${fmtNum(needP)}pt</strong> 부족` : "포인트 충족"}${bossGap}`;
+        }
+      }
+
+      const tierBody = document.getElementById("rewardsTierTableBody");
+      if (tierBody) {
+        tierBody.innerHTML = S5_TIERS.map(t => {
+          const okPts = totalPts >= t.pts;
+          const okBoss = !t.reqBoss || !!state.rewardBossChecks[t.reqBoss];
+          const cleared = t.id !== "super" && okPts && okBoss;
+          const cond = t.reqBossLabel ? `${fmtNum(t.pts)}pt + ${t.reqBossLabel}` : `${fmtNum(t.pts)}pt`;
+          return `<tr style="${cleared ? "background:var(--primary-bg);" : ""}">
+            <td><strong>${esc(t.name)}</strong><div style="font-size:11px;color:var(--text-3);margin-top:2px;">${esc(t.world)}</div></td>
+            <td class="num">${esc(cond)}</td>
+            <td style="font-size:12.5px;line-height:1.55;">${t.rewards}</td>
+            <td class="c">${cleared ? '<span class="t-ok" style="font-weight:700;">달성</span>' : '<span class="t-3">미달성</span>'}</td>
+          </tr>`;
+        }).join("");
+      }
+
+      const bossBody = document.getElementById("rewardsBossTableBody");
+      if (bossBody) {
+        bossBody.innerHTML = S5_BOSS_MISSIONS.map(b => {
+          const on = !!state.rewardBossChecks[b.id];
+          return `<tr>
+            <td class="c"><input type="checkbox" data-rboss="${b.id}" ${on ? "checked" : ""} style="width:16px;height:16px;accent-color:var(--primary);cursor:pointer;" /></td>
+            <td><strong>${esc(b.name)}</strong></td>
+            <td class="c"><span class="${b.diff === "익스트림" ? "t-maple" : b.diff === "하드" || b.diff === "카오스" ? "t-primary" : "t-2"}" style="font-weight:600;">${esc(b.diff)}</span></td>
+            <td class="r num">${fmtNum(b.pts)}</td>
+            <td class="r num">${fmtNum(b.coin)}</td>
+            <td class="r num ${b.high ? "t-maple" : "t-3"}">${b.high ? fmtNum(b.high) : "-"}</td>
+          </tr>`;
+        }).join("");
+        bossBody.querySelectorAll("[data-rboss]").forEach(el => {
+          el.addEventListener("change", () => { state.rewardBossChecks[el.dataset.rboss] = el.checked; saveState(); renderRewards(); });
+        });
+      }
+
+      const wTxt = document.getElementById("weeklyCoinTotalText");
+      if (wTxt) wTxt.textContent = `${fmtNum(weeklyCoins)} 코인`;
+      const sSum = document.getElementById("seasonMissionSummary");
+      if (sSum) sSum.textContent = `${seasonDone} / ${S5_SEASON_MISSIONS.length} 완료 (${fmtNum(seasonCoins)} 코인)`;
+
+      const sBody = document.getElementById("rewardsSeasonTableBody");
+      if (sBody) {
+        sBody.innerHTML = S5_SEASON_MISSIONS.map(m => {
+          const on = !!state.rewardSeasonChecks[m.id];
+          return `<tr>
+            <td class="c"><input type="checkbox" data-rseason="${m.id}" ${on ? "checked" : ""} style="width:16px;height:16px;accent-color:var(--primary);cursor:pointer;" /></td>
+            <td><strong>${esc(m.cat)}</strong></td>
+            <td style="${on ? "text-decoration:line-through;color:var(--text-3);" : ""}">${esc(m.text)}</td>
+            <td class="r num">${fmtNum(m.coin)}</td>
+          </tr>`;
+        }).join("");
+        sBody.querySelectorAll("[data-rseason]").forEach(el => {
+          el.addEventListener("change", () => { state.rewardSeasonChecks[el.dataset.rseason] = el.checked; saveState(); renderRewards(); });
+        });
+      }
+
+      const btnGeom = document.getElementById("btnCheckGeommit");
+      if (btnGeom && !btnGeom.dataset.bound) {
+        btnGeom.dataset.bound = "1";
+        btnGeom.addEventListener("click", () => {
+          S5_BOSS_MISSIONS.filter(b => b.geommit).forEach(b => { state.rewardBossChecks[b.id] = true; });
+          saveState(); renderRewards();
+        });
+      }
+      const btnClrB = document.getElementById("btnClearRewardBoss");
+      if (btnClrB && !btnClrB.dataset.bound) {
+        btnClrB.dataset.bound = "1";
+        btnClrB.addEventListener("click", () => { state.rewardBossChecks = {}; saveState(); renderRewards(); });
+      }
+      const btnAllS = document.getElementById("btnCheckAllSeason");
+      if (btnAllS && !btnAllS.dataset.bound) {
+        btnAllS.dataset.bound = "1";
+        btnAllS.addEventListener("click", () => {
+          const allOn = S5_SEASON_MISSIONS.every(m => state.rewardSeasonChecks[m.id]);
+          S5_SEASON_MISSIONS.forEach(m => { state.rewardSeasonChecks[m.id] = !allOn; });
+          saveState(); renderRewards();
+        });
+      }
+    }
+
     function initAll() {
       applyTheme();
       renderRoute();
@@ -2267,6 +2876,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       renderSchedules();
       bindSettings();
       renderWeeklyGuide();
+      renderRewards();
       renderHome();
       renderRoster();
       goPage(state.activePage, { keepView: true });
