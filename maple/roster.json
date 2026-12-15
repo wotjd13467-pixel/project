@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-14 15:18 KST",
+  "synced_at": "2026-12-15 10:35 KST",
   "source": "Nexon Open API (open.api.nexon.com)",
   "characters": [
     {
@@ -56,6 +56,105 @@
           "name": "뽀송 꽃잎 피부",
           "color_style": ""
         }
+      },
+      "cash_items": {
+        "preset_no": 1,
+        "base": [
+          {
+            "slot": "얼굴장식",
+            "part": "얼굴장식",
+            "name": "투명 얼굴장식",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPDJFGI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "눈장식",
+            "part": "눈장식",
+            "name": "투명 안경",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPAJHJI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "귀고리",
+            "part": "귀고리",
+            "name": "[BTS] 블랙 샹들리에",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPBJEMD",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "장갑",
+            "part": "장갑",
+            "name": "투명 장갑",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPKJGOD",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "반지1",
+            "part": "반지",
+            "name": "V 말풍선 반지",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODOHMJ",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "반지2",
+            "part": "반지",
+            "name": "V 명찰 반지",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODOGPG",
+            "label": "",
+            "expire": "",
+            "prism": null
+          }
+        ],
+        "preset_1": [
+          {
+            "slot": "모자",
+            "part": "모자",
+            "name": "은호",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPCOOPI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "상의",
+            "part": "한벌옷",
+            "name": "별빛 풍류",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPHKBGH",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "신발",
+            "part": "신발",
+            "name": "진 악마 수면양말",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPFIBHD",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "망토",
+            "part": "망토",
+            "name": "밤 비단 두루마기",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOCIDOB",
+            "label": "",
+            "expire": "",
+            "prism": null
+          }
+        ],
+        "preset_2": [],
+        "preset_3": []
       },
       "equipment": [
         {
@@ -1134,25 +1233,25 @@
       "image": "https://open.api.nexon.com/static/maplestory/character/look/AMFDBPJIIHELKEJICKHIOIOMMCGALJAFDKKNKMAODJBAJFHFOHHMEGDODLDJMGDPCLNIFJAPJCPNJEMEFMIGICKLLDHGHKKNKACPGPOMPBJFKFANIDHHACNAMKPBCJJHIDHCDENNEIOAJKFNIBEAIDDOBMILMHKAFMIIJNJNGCBFMNFGNHEBKDJCCLPECFKNOECAJIMLGPOFMDDCAOAIPMAAIJEKHMKFICDDELHDDFNNKGEHODNEHFHCGLAPBFAMOBMLILLOMPNIPEEGMNEFFHDIKOHGHPEKNMNDLFHBBJIKEKEHCPOKJPPKOICDGBFMABFEPNAJJOHOBKJHEOAAABMENFMCPFPLMFNHODPOOFDNBILODDBPAGHKCNOCHFALLANNDDJPIALKJCLPFNMEPLKKBFNAFLFCIAKGBGPJEDMMCPCBOFJABOOLEHCDGAPLDDNOHHEJJBPFDCIEHNKGJFHJLBIKIEIALCIEGODCMLDGAMNPEOHMEEEBFAGPANOOOIJLJPDAMLHHOILDFKJOEIKCJKNKJMKNJLPANPLMPHPBJAAJGDNIMLOBAAIHKDKCNIMFHELNKGBDFAAFLOJAKCHEADJOCJHFLMHEELCOFDLFBMOJHHFNGFOIABAMGENIJFLHEGDPJGECHHGBHCEBGEFIHBCKEGNLADHJOLFEHENKLDNFBOJCJCJEACPODMDCKDMIFAGLAEJDMGAPPGIFCLHGCEPAPFCHKNLHDJCJFKEBCEKABMLEGOGHDOFFOGIEPMKDOCHBJGAKJDPPHFLKNLMMFHIOHMHFCFHMJPKJPLFKBHFACHMNGGMIONEGHLHLODBGOGAJLMMHGMKBOHGIOLFNGBJPJIMALEBLOEIFHPIEJAKNDBDEJIJOAGIGCHMJNMKECAGCGFHKNPNJALLLPOKOHDCDNCJJMHJGOBEPLGCFKCFCDJBODHHPPODNMKLOIKMJAOKPGCAFNJHLNOEAJPNBOPJDNAAFDKDMMJLHMJCPKBOBHJOHDHMOPJIPJFHB?wmotion=W00",
       "date_create": "2026-06-18T00:00+09:00",
       "liberation_quest_clear": "",
-      "combat_power": 96066332,
+      "combat_power": 89071533,
       "stats": {
-        "전투력": "96066332",
-        "STR": "4753",
-        "DEX": "4105",
-        "INT": "51746",
-        "LUK": "7102",
-        "HP": "64278",
+        "전투력": "89071533",
+        "STR": "4543",
+        "DEX": "4058",
+        "INT": "51700",
+        "LUK": "6874",
+        "HP": "60209",
         "공격력": "1538",
-        "마력": "4793",
-        "보스 몬스터 데미지": "401.00",
-        "방어율 무시": "96.26",
-        "크리티컬 확률": "112",
-        "크리티컬 데미지": "90.20",
+        "마력": "4767",
+        "보스 몬스터 데미지": "366.00",
+        "방어율 무시": "93.77",
+        "크리티컬 확률": "88",
+        "크리티컬 데미지": "82.20",
         "데미지": "82.00",
         "최종 데미지": "188.93",
-        "버프 지속시간": "41",
+        "버프 지속시간": "78",
         "재사용 대기시간 감소 (초)": "2",
-        "아이템 드롭률": "36",
+        "아이템 드롭률": "12",
         "메소 획득량": "24",
         "아케인포스": "1410",
         "어센틱포스": "400",
@@ -1175,6 +1274,159 @@
           "name": "뽀송 꽃잎 피부",
           "color_style": ""
         }
+      },
+      "cash_items": {
+        "preset_no": 1,
+        "base": [
+          {
+            "slot": "모자",
+            "part": "모자",
+            "name": "기억의 갈래",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPCOEIF",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "얼굴장식",
+            "part": "얼굴장식",
+            "name": "투명 얼굴장식",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPDJFGI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "눈장식",
+            "part": "눈장식",
+            "name": "투명 안경",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPAJHJI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "귀고리",
+            "part": "귀고리",
+            "name": "투명 귀고리",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPBJHMF",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "상의",
+            "part": "한벌옷",
+            "name": "호수 물결",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPHIDKB",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "신발",
+            "part": "신발",
+            "name": "신기루 자욱",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPFIELH",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "장갑",
+            "part": "장갑",
+            "name": "투명 장갑",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPKJGOD",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "망토",
+            "part": "망토",
+            "name": "에르다의 빛",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOCIGHC",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "무기",
+            "part": "무기",
+            "name": "이딕트 도미넌스",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEICIONF",
+            "label": "블랙라벨",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "반지1",
+            "part": "반지",
+            "name": "레테 말풍선 반지",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODOPOI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "반지2",
+            "part": "반지",
+            "name": "레테 명찰 반지",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODOOPE",
+            "label": "",
+            "expire": "",
+            "prism": null
+          }
+        ],
+        "preset_1": [
+          {
+            "slot": "모자",
+            "part": "모자",
+            "name": "투명 모자",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPCJGGH",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "상의",
+            "part": "한벌옷",
+            "name": "염원의 끝",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPHKCNI",
+            "label": "마스터라벨",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "신발",
+            "part": "신발",
+            "name": "투명 신발",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPFJGLC",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "망토",
+            "part": "망토",
+            "name": "투명 망토",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOCJHNI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "무기",
+            "part": "무기",
+            "name": "악몽 진주",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEICIFPG",
+            "label": "마스터라벨",
+            "expire": "",
+            "prism": null
+          }
+        ],
+        "preset_2": [],
+        "preset_3": []
       },
       "equipment": [
         {
@@ -1359,8 +1611,8 @@
           "potential_grade": "레전드리",
           "potential": [
             "INT +13%",
-            "최대 HP +10%",
-            "STR +10%"
+            "최대 MP +10%",
+            "최대 MP +10%"
           ],
           "additional_grade": "에픽",
           "additional": [
@@ -1445,8 +1697,8 @@
           "potential_grade": "유니크",
           "potential": [
             "INT +9%",
-            "올스탯 +3%",
-            "LUK +6%"
+            "피격 시 20% 확률로 38의 데미지 무시",
+            "INT +6%"
           ],
           "additional_grade": "에픽",
           "additional": [
@@ -2491,34 +2743,34 @@
       "class": "아크메이지(불,독)",
       "class_level": "6",
       "level": 277,
-      "exp_rate": "55.909",
+      "exp_rate": "73.620",
       "guild": "단풍잎",
-      "image": "https://open.api.nexon.com/static/maplestory/character/look/ONOEJNFEGFCHMFOGGJODDPBNIOKCAJLGINFFIDLIJCIBEJBEHDOKJELFOAHBDONHLFDIPLJHFDAGPFKLAOKMKJGJMCKOKBIDJAPLKPCMNFHFBDALLPDJDKJIIGJIGGHBPODHHOAPMLAKKNABJOJCDNKOAKJHOCBHNIEOIKKKLFELOCGOHMGOBLDCNKLHPAEBBEFJCJMHEOPEONFEGBIHNAHALNFAHBPPOKGJLMNIBGDJOIFICAAIFOBOIJKBDBPHJLPNPEHBDGGDPFCPBGMGEIEOMNMGNBFEJGEJDKCOPNEPLCNDGCONBNJPNIPNIPAGECJLGLCELNHLJCLOJKAHLGIEBJHLFGDNBBGIACDBOJFAIKEJAHGFPHIHALBOIPLDGNGADBECJCJDCPIKDKOABAEGJNBCOHGGNNHMAGCDPKJBGKINHPCMDECPJHBBBEKACAGBFBELEOPFCFGEGMIKLEGICKBBFADEEIBIMEPMLANHKNHHKPEDGMHEHBJKMNCODHFBDCOGBJCNCNEGOAPINGPLPFDNAMMGLEHICIOCMNMKMOLKPJPNOCHLALKKELHJDACAOFIGKNBMMNCMHNAKJLNOLCJMNGMPDNPJKHOPDLHOOAEOPACMJDIEJHGAENANLDIIMDKGICLJOKLPKMPMGGOHPDBDJKKCHIGGNOIEJEJADMKPCHEPGOBFIBHLFDKMKLLGPAFKNBNKKLBKFKMCAKKNELHBCOAEEMLJNJACAHNBJIFNOLANCKNIHGONFLLLOIGGBMCDBFOPGJMPDLDLJDBKNLMECHNDANNBAGFOLHAIJNMKKILPCGNJGEODMNFNLHMHDPMAMEIHJOILEEDMJOLKPENBDKJDCKHCNAFLHKEPCIHOBMMKOPDHJIKJIEAHAKCIOAAMCBAOJPEFNFDPPAAPOIMJPIHOKMEFDNMLHEFBLNNAAPKHIIJBOFMOPKPNFOPFJKBJFFNFLMLFBJCFONCDBIHHMMCMINAFBNEHLMCFNOHBHCIADKAJHNKNNAAK?wmotion=W02",
+      "image": "https://open.api.nexon.com/static/maplestory/character/look/ONOEJNFEGFCHMFOGGJODDPBNIOKCAJLGINFFIDLIJCIBEJBEHDOKJELFOAHBDONHINAGLICKLCBDMPKLKHGMIJECCCBBEJNMPLDLMINPMIFJEEBEJJBDEHBHNHGMELKLALFCEAHPBNIFLAKNODMHPLKHPMJNPLEEHCDHEPONBAHFHDOIBOKAHCBGDCHGBJGELCLCDHFBCBBDHLBBBGAEEIOGDNIABELFOBBDMCCANNGGPDDDDJDJNIAMPJDHCIFJDNOCKJKKKCKEILDFKBCNJGBPHEFMEBEIPEKPPACHLGNIGCIKKNGGLJCCCHGAOMPAOHLBCEDEKEPNDHDNKJFBGLHDPFLFGCJOECFCNOMKMONBMKODBFLJHAHMLEGGLLOHOLIJPPONJELGKLHCEFJJMNCNKDEMGGIPJLBOLNGNMCDMNCLBKAMEJIJLGIDJMDOMJJCEHHDJJAALDPINMAJJPFNIDEAAFGOGGDALGHEHHLBDPLMHPIGPDGFBHDGBGDEMGGMCOMHEIOEPEIMPOCLPLIJOCOIGJCENEDMECHBDMAGOGKFGPKNLBBIBDOOOKBNHIIJKICCENGFLJPOKADHDKKMFKKMBBEICLHLHIPCDCKJPLADEGHFABHLNPJPGIPEJOIFKKBIDNFGDMFGNPEGMLJOGINHNHKDLCKOEHIKGGNLHABJNPEMCBKAHCMBOJCCCMPBEGDGOODFNIJDMNINJCBIEJNLLHJMKPHAFIJGGHMJFHBPJFEFCMPELJKBEBMNAGFHHNGHHAACMAKINPPJNKIHIAOFPPCHEKEJPLLDHAJNKDIAEPOAOIGPAHJFEJDAOJJEKEGIJPBCHLPJEHGAEEAIJMEIDOJMIMGEFLHNIAHGCPKNJBKOFJMNOHIEOJNCCIMNPCKFDPLIIIBIOPACODNAFGKNIPHACKEOEODCKPGFKEGEJPKCBBCKBGCFLMBDEOOHMGHMKIPOPFGAJPHJMOPCCEEAIEAPAPOHBKEMMOOOPOELDMHMNHLPOEGNKAMBK?wmotion=W02",
       "date_create": "2024-01-27T00:00+09:00",
       "liberation_quest_clear": "",
-      "combat_power": 73413737,
+      "combat_power": 54114905,
       "stats": {
-        "전투력": "73413737",
-        "STR": "4838",
-        "DEX": "3888",
-        "INT": "43690",
-        "LUK": "6197",
-        "HP": "56060",
-        "공격력": "1584",
-        "마력": "4317",
-        "보스 몬스터 데미지": "427.00",
-        "방어율 무시": "95.09",
-        "크리티컬 확률": "101",
-        "크리티컬 데미지": "85.10",
-        "데미지": "117.00",
+        "전투력": "54114905",
+        "STR": "4169",
+        "DEX": "3349",
+        "INT": "40421",
+        "LUK": "5317",
+        "HP": "58035",
+        "공격력": "1990",
+        "마력": "4981",
+        "보스 몬스터 데미지": "361.00",
+        "방어율 무시": "89.52",
+        "크리티컬 확률": "119",
+        "크리티컬 데미지": "122.10",
+        "데미지": "149.00",
         "최종 데미지": "194.14",
-        "버프 지속시간": "129",
+        "버프 지속시간": "133",
         "재사용 대기시간 감소 (초)": "2",
-        "아이템 드롭률": "36",
-        "메소 획득량": "24",
-        "아케인포스": "1440",
+        "아이템 드롭률": "106",
+        "메소 획득량": "64",
+        "아케인포스": "1460",
         "어센틱포스": "210",
-        "스타포스": "253"
+        "스타포스": "242"
       },
       "beauty": {
         "hair": {
@@ -2537,6 +2789,186 @@
           "name": "뽀송 꽃잎 피부",
           "color_style": ""
         }
+      },
+      "cash_items": {
+        "preset_no": 1,
+        "base": [
+          {
+            "slot": "모자",
+            "part": "모자",
+            "name": "마이 퀸 티아라",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPCNHPE",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "눈장식",
+            "part": "눈장식",
+            "name": "투명 안경",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPAJHJI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "귀고리",
+            "part": "귀고리",
+            "name": "십자 비즈 귀고리",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPBJHNH",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "상의",
+            "part": "한벌옷",
+            "name": "엔들리스 드림",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPHKAPE",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "신발",
+            "part": "신발",
+            "name": "속박의 매듭",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPFIBKG",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "장갑",
+            "part": "장갑",
+            "name": "투명 장갑",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPKJGOD",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "망토",
+            "part": "망토",
+            "name": "한밤의 축제",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOCIDID",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "무기",
+            "part": "무기",
+            "name": "악몽 시계",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEICIFPI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "반지1",
+            "part": "반지",
+            "name": "DREAMER 명찰 반지",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODOCOH",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "반지2",
+            "part": "반지",
+            "name": "DREAMER 말풍선 반지",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODODOF",
+            "label": "",
+            "expire": "",
+            "prism": null
+          }
+        ],
+        "preset_1": [
+          {
+            "slot": "모자",
+            "part": "모자",
+            "name": "하트비트 꼬마악마",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPCNHNB",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "얼굴장식",
+            "part": "얼굴장식",
+            "name": "서커스 메이크업",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPDJAMC",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "귀고리",
+            "part": "귀고리",
+            "name": "투명 귀고리",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPBJHMF",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "상의",
+            "part": "한벌옷",
+            "name": "오르카 교복",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPHPPJE",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "신발",
+            "part": "신발",
+            "name": "[BTS] 사일런트 나이트",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPFIDGI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "망토",
+            "part": "망토",
+            "name": "투명 망토",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOCJHNI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "무기",
+            "part": "무기",
+            "name": "나도 데려가!",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEICJPOF",
+            "label": "블랙라벨",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "반지1",
+            "part": "반지",
+            "name": "와카모 명찰 반지",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODOOLJ",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "반지2",
+            "part": "반지",
+            "name": "와카모 말풍선 반지",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODOPLA",
+            "label": "",
+            "expire": "",
+            "prism": null
+          }
+        ],
+        "preset_2": [],
+        "preset_3": []
       },
       "equipment": [
         {
@@ -3101,21 +3533,21 @@
         {
           "part": "반지",
           "slot": "반지3",
-          "name": "이터널 플레임 링",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF",
+          "name": "글로리온 링 : 슈프림",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEPH",
           "starforce": 0,
           "scroll_upgrade": 0,
           "potential_grade": "레전드리",
           "potential": [
-            "올스탯 +9%",
-            "올스탯 +6%",
-            "INT +9%"
+            "메소 획득량 +20%",
+            "메소 획득량 +20%",
+            "DEX +9%"
           ],
-          "additional_grade": "에픽",
+          "additional_grade": "레어",
           "additional": [
-            "올스탯 +2%",
-            "STR +2%",
-            "마력 +10"
+            "마력 +10",
+            "점프력 +4",
+            "최대 HP +60"
           ],
           "soul_name": "",
           "soul_option": "",
@@ -3144,8 +3576,8 @@
         {
           "part": "반지",
           "slot": "반지4",
-          "name": "리스트레인트 링",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIHHJ",
+          "name": "컨티뉴어스 링",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI",
           "starforce": 0,
           "scroll_upgrade": 0,
           "potential_grade": "",
@@ -3154,7 +3586,7 @@
           "additional": [],
           "soul_name": "",
           "soul_option": "",
-          "special_ring_level": 4,
+          "special_ring_level": 3,
           "add_option": {
             "str": 0,
             "dex": 0,
@@ -3499,51 +3931,8 @@
         {
           "part": "펜던트",
           "slot": "펜던트2",
-          "name": "매커네이터 펜던트",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOAJFLF",
-          "starforce": 11,
-          "scroll_upgrade": 2,
-          "potential_grade": "유니크",
-          "potential": [
-            "DEX +9%",
-            "INT +6%",
-            "INT +6%"
-          ],
-          "additional_grade": "레어",
-          "additional": [
-            "마력 +10",
-            "방어력 +60",
-            "INT +6"
-          ],
-          "soul_name": "",
-          "soul_option": "",
-          "special_ring_level": 0,
-          "add_option": {
-            "str": 16,
-            "dex": 0,
-            "int": 58,
-            "luk": 0,
-            "max_hp": 0,
-            "attack_power": 0,
-            "magic_power": 0,
-            "all_stat": 5,
-            "boss_damage": 0,
-            "damage": 0
-          },
-          "base_option": {
-            "attack_power": 1,
-            "magic_power": 1
-          },
-          "total_option": {
-            "attack_power": 1,
-            "magic_power": 1
-          }
-        },
-        {
-          "part": "반지",
-          "slot": "예비 특수 반지",
-          "name": "컨티뉴어스 링",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI",
+          "name": "정령의 펜던트",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOAJFPE",
           "starforce": 0,
           "scroll_upgrade": 0,
           "potential_grade": "",
@@ -3552,7 +3941,7 @@
           "additional": [],
           "soul_name": "",
           "soul_option": "",
-          "special_ring_level": 3,
+          "special_ring_level": 0,
           "add_option": {
             "str": 0,
             "dex": 0,
@@ -3566,12 +3955,12 @@
             "damage": 0
           },
           "base_option": {
-            "attack_power": 4,
-            "magic_power": 4
+            "attack_power": 0,
+            "magic_power": 0
           },
           "total_option": {
-            "attack_power": 4,
-            "magic_power": 4
+            "attack_power": 0,
+            "magic_power": 0
           }
         }
       ],
@@ -3785,32 +4174,32 @@
       "level": 285,
       "exp_rate": "3.557",
       "guild": "단풍잎",
-      "image": "https://open.api.nexon.com/static/maplestory/character/look/NMLJPCDPCPCOFMOMGNEMCAOIELLKLHFIEHLFBNDDEFKPEFHKFHNPINFDFGABDNBJONMIBDFMGPNLMKDNBHLCHOOPELCABLEHGCFGNIKIKBEMAFFECHMBDNCLFILFAAOGKGMLKAMOOJIFOCLDLIANHIFDICDCLGOIGPFLNPAJBAJFANBIHNPCLBGCDPPMIGFGCEBCMNBDGMDKDGKMDHCGKCIDFEFJEGBFIPNGOOILOLFGEJBGMEHOFDAJJLMIGGCIBEOHDDAOIHLNOFJOHFAPIKHEOMGAOOPCHPJJIAHFCBAPKOOILNKFJFMIPFLIJKNCMNPMKCLAOMHKJNFJBEHBKDKDNLENEDFHONEPJHOEEGFCDPMKCONAGBKFAFIPOAKJAMPMNGJJIJPGDMGEEKAKAKLMFNCCJMGNBPFAADKMMIFOKFNEBEGILCLOBFKGNLIJOFAFBEGHFAHDJHDPAAFPEPPGMKNINCCJPGNDEJDCFGIPANPNDPDCHKEAOEOEDKMEJHAPMFFFJJNECINOINLNFIDOIAHLEAICPCEKIMLKFBCPPNFOOPPHEGGJJBBCGFHILBHLFHKOBPAPPJJBLIDJHFIELHEHJDPFPKGKMIEKJEDEPBDMHFNAKGGOGKEJABCFCJDBNLEKFJILCJHMLGMNJCDPHBFNHLODJLEBCDOLAGLLOJEJHAOBBENGOECEMJNHBMLCKJPHAJJGDFFOCNGIIGNFPCKFHEHDFGFPKLJFGLCDMKLONPHAKHLCFHFDFOEIFMFDLAEFOOKKJODLLBCGKEMHHIKIFMLOGIJKDKOOCEMPLCBHOOBENKHPMAHDHOPIMCBCKJGPLDINOPAOLIPANLAOPEBDCHOLMNENCKCOIMDKNEMIOPDKBBABNONMHFLPAMICEGFHPKKBMEJALBPHDPELNANCLCNLGOLCIELDGKDCDHLLCOFGMJNCMMJEBACFODKPCFCHKPMFBOPFBPKFCBPGJFPMIDKMFGKKBMMFJCNANDGAOPFNPEBNNKFMEKLH?wmotion=W00",
+      "image": "https://open.api.nexon.com/static/maplestory/character/look/NMLJPCDPCPCOFMOMGNEMCAOIELLKLHFIEHLFBNDDEFKPEFHKFHNPINFDFGABDNBJAAAIINCFCPKOHJNEBHNADMKJJBHNNCBEJMAPPDGLIOFPKDEHDPGNLOIJGJNOLPNGJHNGGHFEINMHDOJMLLGBPCEPDMBDDNONDPCPIBPEENNOGCMLGLOADFHDMJMCLBBNCLANFOMAOANGDNBEODKMFDCOFJNNPCOEIMMEGFNANEJCJEBEGMHFFEJNOPFLEBCBHENCCFLHOIGBDNOHCMJBIOMFPBJLFPBAFHDMDNAGDFACBPOHCGKHDHKPBGHOIMPALBJJNAEKMAKNKGODNMBGIDHEEABELGFKFLJKLDBMMAJDOIMJMPNMOBAAJNPOHMKEFOMHHIENHOGDDJGEPIBAEBJOPFEHDNMMAPPKIPDGLJFDIKIKIJJNMKIDEJBHCMANNJADHIHCHANHBKHOHMPMBNDFAABBMNLOMEEBEKLMMMABOOBIKDDEAJMCHECBGBENAIGOKCNODJCMEPOANMBEBEBKPDAEPILGJACNBGJMHNMGCCECCAMGAEHMKPCANDPEAGBGOCCLKLENKJLEMMLFNNDBOAMHIPBKGMPEIDKEICIBHIPLOCIKHMKDHJCALDGDAPDKEEKMBOIOOIFGALCCOHFOBOJPDHIEEGDIBIJBAPACJLNMDLPLOBHEAHFDDBAOEEHOBGGBJOJOBDLHNEIAGFNEFFANAFNKBLPOGCCONIEMKJIHAHHNNDDCPJGKPJDKDFLFPIAMLILBMIDIGALIPEACLDJFFGMOEJLNBNNDMECMFCJGBJLNEDNCAIPECLANAFMHBGENOPGIJNIBFDJMOKOPDEFGAFEFGPGJNECICNPLKJHLABOCOCJDIJKKKDFKKKIJIAOAFGJJAGDMOKPCJDNGFLIEKJJGJENPBFPMKKOLFJNPIFHCKJHGFMOEGDNGLCAHBBKANFBLOEFPDCCPMHLOOODFEHHPEBNMIBEGEBMNHKANPFIKPDPOFFFLKECD?wmotion=W00",
       "date_create": "2025-06-19T00:00+09:00",
       "liberation_quest_clear": "",
-      "combat_power": 70605538,
+      "combat_power": 80633990,
       "stats": {
-        "전투력": "70605538",
-        "STR": "43578",
-        "DEX": "6037",
-        "INT": "4249",
-        "LUK": "3821",
-        "HP": "113651",
-        "공격력": "6562",
-        "마력": "1265",
-        "보스 몬스터 데미지": "342.00",
-        "방어율 무시": "94.83",
-        "크리티컬 확률": "115",
-        "크리티컬 데미지": "113.00",
-        "데미지": "100.00",
-        "최종 데미지": "94.03",
-        "버프 지속시간": "59",
-        "재사용 대기시간 감소 (초)": "0",
-        "아이템 드롭률": "166",
-        "메소 획득량": "13",
+        "전투력": "80633990",
+        "STR": "46289",
+        "DEX": "6043",
+        "INT": "4712",
+        "LUK": "3924",
+        "HP": "117570",
+        "공격력": "5958",
+        "마력": "1054",
+        "보스 몬스터 데미지": "282.00",
+        "방어율 무시": "92.51",
+        "크리티컬 확률": "104",
+        "크리티컬 데미지": "66.00",
+        "데미지": "70.00",
+        "최종 데미지": "81.50",
+        "버프 지속시간": "35",
+        "재사용 대기시간 감소 (초)": "4",
+        "아이템 드롭률": "32",
+        "메소 획득량": "33",
         "아케인포스": "1410",
         "어센틱포스": "400",
-        "스타포스": "254"
+        "스타포스": "255"
       },
       "beauty": {
         "hair": {
@@ -3830,6 +4219,173 @@
           "color_style": ""
         }
       },
+      "cash_items": {
+        "preset_no": 1,
+        "base": [
+          {
+            "slot": "모자",
+            "part": "모자",
+            "name": "시련의 무게",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPCOBPI",
+            "label": "마스터라벨",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "얼굴장식",
+            "part": "얼굴장식",
+            "name": "투명 얼굴장식",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPDJFGI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "눈장식",
+            "part": "눈장식",
+            "name": "투명 안경",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPAJHJI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "귀고리",
+            "part": "귀고리",
+            "name": "투명 귀고리",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPBJHMF",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "상의",
+            "part": "한벌옷",
+            "name": "레이디 라비린스",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPHKBNJ",
+            "label": "마스터라벨",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "신발",
+            "part": "신발",
+            "name": "해답의 조각",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPFIDGF",
+            "label": "마스터라벨",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "장갑",
+            "part": "장갑",
+            "name": "투명 장갑",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPKJGOD",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "망토",
+            "part": "망토",
+            "name": "이스케이프 키",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOCIEOA",
+            "label": "마스터라벨",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "무기",
+            "part": "무기",
+            "name": "미궁의 연무",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEICIHKCNKDAEPFDAO",
+            "label": "마스터라벨",
+            "expire": "",
+            "prism": {
+              "range": "전체 색상 계열",
+              "hue": 0,
+              "sat": 96,
+              "val": -96
+            }
+          },
+          {
+            "slot": "반지1",
+            "part": "반지",
+            "name": "유랑자의 명찰 반지",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODOANC",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "반지2",
+            "part": "반지",
+            "name": "유랑자의 말풍선 반지",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODOBNB",
+            "label": "",
+            "expire": "",
+            "prism": null
+          }
+        ],
+        "preset_1": [
+          {
+            "slot": "모자",
+            "part": "모자",
+            "name": "아이돌리본 스냅백",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPCPPGF",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "얼굴장식",
+            "part": "얼굴장식",
+            "name": "하트마크",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPDJHKB",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "상의",
+            "part": "한벌옷",
+            "name": "달빛 루즈 자켓",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPHKBHC",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "신발",
+            "part": "신발",
+            "name": "투명 신발",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPFJGLC",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "망토",
+            "part": "망토",
+            "name": "투명 망토",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOCJHNI",
+            "label": "",
+            "expire": "",
+            "prism": null
+          },
+          {
+            "slot": "무기",
+            "part": "무기",
+            "name": "올곧은 마음",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEICIGLD",
+            "label": "",
+            "expire": "",
+            "prism": null
+          }
+        ],
+        "preset_2": [],
+        "preset_3": []
+      },
       "equipment": [
         {
           "part": "모자",
@@ -3840,9 +4396,9 @@
           "scroll_upgrade": 12,
           "potential_grade": "레전드리",
           "potential": [
-            "올스탯 +10%",
-            "올스탯 +10%",
-            "STR +10%"
+            "스킬 재사용 대기시간 -2초",
+            "스킬 재사용 대기시간 -2초",
+            "피격 시 5% 확률로 데미지의 40% 무시"
           ],
           "additional_grade": "에픽",
           "additional": [
@@ -4307,97 +4863,20 @@
         {
           "part": "반지",
           "slot": "반지1",
-          "name": "어비스 헌터스 링",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMG",
+          "name": "테네브리스 원정대 반지",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEOG",
           "starforce": 0,
-          "scroll_upgrade": 0,
-          "potential_grade": "",
-          "potential": [],
-          "additional_grade": "",
-          "additional": [],
-          "soul_name": "",
-          "soul_option": "",
-          "special_ring_level": 0,
-          "add_option": {
-            "str": 0,
-            "dex": 0,
-            "int": 0,
-            "luk": 0,
-            "max_hp": 0,
-            "attack_power": 0,
-            "magic_power": 0,
-            "all_stat": 0,
-            "boss_damage": 0,
-            "damage": 0
-          },
-          "base_option": {
-            "attack_power": 20,
-            "magic_power": 20
-          },
-          "total_option": {
-            "attack_power": 20,
-            "magic_power": 20
-          }
-        },
-        {
-          "part": "반지",
-          "slot": "반지2",
-          "name": "이터널 플레임 링",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF",
-          "starforce": 0,
-          "scroll_upgrade": 0,
+          "scroll_upgrade": 3,
           "potential_grade": "레전드리",
           "potential": [
-            "아이템 드롭률 +20%",
-            "최대 HP +9%",
-            "HP 회복 아이템 및 회복 스킬 효율 +30%"
-          ],
-          "additional_grade": "레어",
-          "additional": [
-            "INT +10",
-            "이동속도 +4"
-          ],
-          "soul_name": "",
-          "soul_option": "",
-          "special_ring_level": 0,
-          "add_option": {
-            "str": 0,
-            "dex": 0,
-            "int": 0,
-            "luk": 0,
-            "max_hp": 0,
-            "attack_power": 0,
-            "magic_power": 0,
-            "all_stat": 0,
-            "boss_damage": 0,
-            "damage": 0
-          },
-          "base_option": {
-            "attack_power": 25,
-            "magic_power": 25
-          },
-          "total_option": {
-            "attack_power": 25,
-            "magic_power": 25
-          }
-        },
-        {
-          "part": "반지",
-          "slot": "반지3",
-          "name": "어센던트 펄스 링",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPENE",
-          "starforce": 17,
-          "scroll_upgrade": 0,
-          "potential_grade": "레전드리",
-          "potential": [
-            "아이템 드롭률 +20%",
-            "아이템 드롭률 +20%",
+            "HP 회복 아이템 및 회복 스킬 효율 +40%",
+            "STR +9%",
             "STR +9%"
           ],
           "additional_grade": "에픽",
           "additional": [
             "올스탯 +2%",
-            "이동속도 +8",
+            "최대 HP +100",
             "공격력 +10"
           ],
           "soul_name": "",
@@ -4416,12 +4895,98 @@
             "damage": 0
           },
           "base_option": {
-            "attack_power": 1,
-            "magic_power": 1
+            "attack_power": 10,
+            "magic_power": 10
           },
           "total_option": {
-            "attack_power": 16,
-            "magic_power": 16
+            "attack_power": 25,
+            "magic_power": 25
+          }
+        },
+        {
+          "part": "반지",
+          "slot": "반지2",
+          "name": "어웨이크 링",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEPJ",
+          "starforce": 0,
+          "scroll_upgrade": 3,
+          "potential_grade": "레전드리",
+          "potential": [
+            "메소 획득량 +20%",
+            "STR +9%",
+            "STR +9%"
+          ],
+          "additional_grade": "에픽",
+          "additional": [
+            "STR +4%",
+            "공격력 +10",
+            "최대 HP +100"
+          ],
+          "soul_name": "",
+          "soul_option": "",
+          "special_ring_level": 0,
+          "add_option": {
+            "str": 0,
+            "dex": 0,
+            "int": 0,
+            "luk": 0,
+            "max_hp": 0,
+            "attack_power": 0,
+            "magic_power": 0,
+            "all_stat": 0,
+            "boss_damage": 0,
+            "damage": 0
+          },
+          "base_option": {
+            "attack_power": 10,
+            "magic_power": 10
+          },
+          "total_option": {
+            "attack_power": 25,
+            "magic_power": 25
+          }
+        },
+        {
+          "part": "반지",
+          "slot": "반지3",
+          "name": "글로리온 링 : 슈프림",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEPH",
+          "starforce": 0,
+          "scroll_upgrade": 0,
+          "potential_grade": "레전드리",
+          "potential": [
+            "STR +12%",
+            "STR +9%",
+            "INT +9%"
+          ],
+          "additional_grade": "에픽",
+          "additional": [
+            "공격력 +11",
+            "STR +2%",
+            "최대 MP +100"
+          ],
+          "soul_name": "",
+          "soul_option": "",
+          "special_ring_level": 0,
+          "add_option": {
+            "str": 0,
+            "dex": 0,
+            "int": 0,
+            "luk": 0,
+            "max_hp": 0,
+            "attack_power": 0,
+            "magic_power": 0,
+            "all_stat": 0,
+            "boss_damage": 0,
+            "damage": 0
+          },
+          "base_option": {
+            "attack_power": 25,
+            "magic_power": 25
+          },
+          "total_option": {
+            "attack_power": 25,
+            "magic_power": 25
           }
         },
         {
@@ -4462,36 +5027,44 @@
         {
           "part": "펜던트",
           "slot": "펜던트",
-          "name": "그리드 펜던트",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOAJFPI",
-          "starforce": 0,
-          "scroll_upgrade": 0,
-          "potential_grade": "",
-          "potential": [],
-          "additional_grade": "",
-          "additional": [],
+          "name": "데이브레이크 펜던트",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOAJDKC",
+          "starforce": 18,
+          "scroll_upgrade": 6,
+          "potential_grade": "유니크",
+          "potential": [
+            "올스탯 +6%",
+            "STR +9%",
+            "INT +6%"
+          ],
+          "additional_grade": "에픽",
+          "additional": [
+            "올스탯 +2%",
+            "공격력 +10",
+            "최대 HP +2%"
+          ],
           "soul_name": "",
           "soul_option": "",
           "special_ring_level": 0,
           "add_option": {
-            "str": 0,
-            "dex": 0,
-            "int": 0,
-            "luk": 0,
+            "str": 56,
+            "dex": 20,
+            "int": 16,
+            "luk": 20,
             "max_hp": 0,
             "attack_power": 0,
             "magic_power": 0,
-            "all_stat": 0,
+            "all_stat": 4,
             "boss_damage": 0,
             "damage": 0
           },
           "base_option": {
-            "attack_power": 0,
-            "magic_power": 0
+            "attack_power": 2,
+            "magic_power": 2
           },
           "total_option": {
-            "attack_power": 0,
-            "magic_power": 0
+            "attack_power": 42,
+            "magic_power": 40
           }
         },
         {

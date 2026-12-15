@@ -224,29 +224,68 @@ def compact_hexa(hexa_resp: dict[str, Any] | None, hexa_stat_resp: dict[str, Any
     return {"cores": cores, "stats": stats}
 
 
+def compact_cashitems(cash_resp: dict[str, Any] | None) -> dict[str, Any]:
+    if not cash_resp:
+        return {"preset_no": 1, "base": [], "preset_1": [], "preset_2": [], "preset_3": []}
+
+    def norm_list(arr: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        for it in arr or []:
+            prism = it.get("cash_item_coloring_prism")
+            out.append(
+                {
+                    "slot": it.get("cash_item_equipment_slot") or "",
+                    "part": it.get("cash_item_equipment_part") or "",
+                    "name": it.get("cash_item_name") or "",
+                    "icon": it.get("cash_item_icon") or "",
+                    "label": it.get("cash_item_label") or "",
+                    "expire": it.get("date_expire") or "",
+                    "prism": {
+                        "range": prism.get("color_range") or "",
+                        "hue": prism.get("hue"),
+                        "sat": prism.get("saturation"),
+                        "val": prism.get("value"),
+                    }
+                    if prism
+                    else None,
+                }
+            )
+        return out
+
+    return {
+        "preset_no": int(cash_resp.get("preset_no") or 1),
+        "base": norm_list(cash_resp.get("cash_item_equipment_base")),
+        "preset_1": norm_list(cash_resp.get("cash_item_equipment_preset_1")),
+        "preset_2": norm_list(cash_resp.get("cash_item_equipment_preset_2")),
+        "preset_3": norm_list(cash_resp.get("cash_item_equipment_preset_3")),
+    }
+
+
 def fetch_character(name: str, api_key: str) -> dict[str, Any]:
     id_resp = api_get("/id", {"character_name": name}, api_key)
     if not id_resp or not id_resp.get("ocid"):
         return {"name": name, "error": "OCID 조회 실패"}
     ocid = id_resp["ocid"]
-    time.sleep(0.12)
+    time.sleep(0.22)
 
     basic = api_get("/character/basic", {"ocid": ocid}, api_key) or {}
-    time.sleep(0.12)
+    time.sleep(0.22)
     stat_resp = api_get("/character/stat", {"ocid": ocid}, api_key)
-    time.sleep(0.12)
+    time.sleep(0.22)
     eq_resp = api_get("/character/item-equipment", {"ocid": ocid}, api_key)
-    time.sleep(0.12)
+    time.sleep(0.22)
     beauty_resp = api_get("/character/beauty-equipment", {"ocid": ocid}, api_key)
-    time.sleep(0.12)
+    time.sleep(0.22)
+    cash_resp = api_get("/character/cashitem-equipment", {"ocid": ocid}, api_key)
+    time.sleep(0.22)
     sym_resp = api_get("/character/symbol-equipment", {"ocid": ocid}, api_key)
-    time.sleep(0.12)
+    time.sleep(0.22)
     hexa_resp = api_get("/character/hexamatrix", {"ocid": ocid}, api_key)
-    time.sleep(0.12)
+    time.sleep(0.22)
     hexa_stat_resp = api_get("/character/hexamatrix-stat", {"ocid": ocid}, api_key)
-    time.sleep(0.12)
+    time.sleep(0.22)
     union_resp = api_get("/user/union", {"ocid": ocid}, api_key) or {}
-    time.sleep(0.12)
+    time.sleep(0.22)
     dojang_resp = api_get("/character/dojang", {"ocid": ocid}, api_key) or {}
 
     stats = parse_stat_map(stat_resp)
@@ -288,6 +327,7 @@ def fetch_character(name: str, api_key: str) -> dict[str, Any]:
             "스타포스": stats.get("스타포스", "0"),
         },
         "beauty": compact_beauty(beauty_resp),
+        "cash_items": compact_cashitems(cash_resp),
         "equipment": compact_equipment(eq_resp),
         "symbols": compact_symbols(sym_resp),
         "hexa": compact_hexa(hexa_resp, hexa_stat_resp),
