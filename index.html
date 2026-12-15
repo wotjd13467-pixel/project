@@ -679,6 +679,7 @@
         <div class="nav-group-title">캐릭터 분석</div>
         <button class="side-item" data-go="roster"><span>내 캐릭터 (4인)</span><span class="side-tag">API</span></button>
         <button class="side-item" data-go="spec" data-sub="rec"><span>다음 스펙업 추천</span><span class="side-tag">TOP5</span></button>
+        <button class="side-item" data-go="spec" data-sub="ucham"><span>유챔 스펙업 계단</span><span class="side-tag">회수/본캐</span></button>
         <button class="side-item" data-go="spec" data-sub="bossguide"><span>보스별 스펙업 가이드</span><span class="side-tag">7단계</span></button>
       </div>
 
@@ -905,6 +906,7 @@
 
           <div class="tabs">
             <button class="tab-btn active" data-specsub="rec">내 4캐릭 맞춤 추천</button>
+            <button class="tab-btn" data-specsub="ucham">유챔 스펙업 계단</button>
             <button class="tab-btn" data-specsub="bossguide">보스별 스펙업 가이드</button>
             <button class="tab-btn" data-specsub="roadmap">직변 전/후 3단계 순서</button>
             <button class="tab-btn" data-specsub="parts">부위별 투자 기준표</button>
@@ -998,6 +1000,99 @@
                   </thead>
                   <tbody id="bossGuideTableBody"></tbody>
                 </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="specSubUcham" style="display:none;">
+            <div class="section">
+              <div class="sec-head">
+                <span class="sec-title">유니온 챔피언 스펙업 빌드 선택</span>
+                <span class="sec-sub">평가전은 연습 모드 클리어 인정 (햄슬롯의 보호 피격뎀 감소) · 동일 직업 중복 등록 불가</span>
+              </div>
+              <div class="route-grid" id="uchamBuildSelector">
+                <div class="route-card" data-uchambuild="refund">
+                  <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:6px;">
+                    <span>1. 회수 빌드 (부캐 · 유챔용)</span>
+                    <span class="t-primary" id="uchamTagRefund"></span>
+                  </div>
+                  <div class="t-2" style="font-size:13px;">
+                    나중에 템을 팔아 메소 85~90%+ 회수하는 전략. <strong>교가 템(17~18성 방어구 · 여명 · 가엔링/도미 · 컨티4/리레4 · 교가 보조)</strong> 위주로 세팅하고, HEXA는 <strong>공짜 조각 저렙 꿀구간</strong>, 어센틱은 <strong>요구치 +50(하세렌 250 / 노칼 350)</strong>까지만!
+                  </div>
+                </div>
+                <div class="route-card" data-uchambuild="untrade">
+                  <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:6px;">
+                    <span>2. 교환불가 빌드 (본캐 · 평생 유챔용)</span>
+                    <span class="t-primary" id="uchamTagUntrade"></span>
+                  </div>
+                  <div class="t-2" style="font-size:13px;">
+                    회수 대신 같은 자본으로 <strong>최대 체급(고점)</strong>을 뽑는 전략. <strong>제네시스/데스티니 · 아스트라 보조 · 미트라 엠블렘 · 칠흑/에테르넬 직작 · 챌섭 카르마 스크롤/큐브 · 메멘토 18성권 · HEXA 19~30렙</strong>에 집중 투자!
+                  </div>
+                </div>
+              </div>
+              <div class="banner" id="uchamBuildBanner"></div>
+            </div>
+
+            <div class="section">
+              <div class="sec-head">
+                <span class="sec-title">유니온 챔피언 등급별 평가전 &amp; 스펙업 계단 (B → SSS)</span>
+                <span class="sec-sub" id="uchamTableModeSub">회수 빌드 기준</span>
+              </div>
+              <div class="card">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:115px">등급 · 평가전</th>
+                      <th style="width:155px">실전 컷 · 패널티</th>
+                      <th style="width:165px">레벨 · 심볼 · HEXA</th>
+                      <th>선택 빌드별 추천 세팅 (장비 · 스펙업 방향)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="uchamLadderTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="section" style="margin-bottom:0;">
+                <div class="sec-head">
+                  <span class="sec-title">내 4캐릭 유챔 현황 · 다음 목표</span>
+                  <span class="sec-sub">API 실시간 투력 · 어센틱포스 기준</span>
+                </div>
+                <div class="card">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>캐릭터</th>
+                        <th class="r">투력 · AUT</th>
+                        <th class="c">예상 등급</th>
+                        <th>다음 등급 핵심 포인트</th>
+                      </tr>
+                    </thead>
+                    <tbody id="uchamMyCharsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="section" style="margin-bottom:0;">
+                <div class="sec-head">
+                  <span class="sec-title">유챔 평가전 필수 규칙 &amp; 꿀팁</span>
+                  <span class="sec-sub">실수 방지 체크</span>
+                </div>
+                <div class="card card-pad" style="font-size:13px; color:var(--text-2); line-height:1.7;">
+                  <div style="margin-bottom:8px;">
+                    <strong style="color:var(--text);">1. 연습 모드 클리어 인정 + 햄슬롯의 보호</strong><br />
+                    평가전은 <strong>연습 모드</strong>로 도전해도 통과 인정되며, 연습 모드에서는 최대 HP 비례 피격뎀이 감소하는 <strong>햄슬롯의 보호</strong>가 적용되어 훨씬 쾌적합니다.
+                  </div>
+                  <div style="margin-bottom:8px;">
+                    <strong style="color:var(--text);">2. 레벨뻥(+5렙) &amp; 포스뻥(+50 AUT)부터 챙기기</strong><br />
+                    하드 세렌(Lv.275 / AUT 200) → <strong>Lv.280 + AUT 250</strong>, 노멀 칼로스(Lv.280 / AUT 300) → <strong>Lv.285 + AUT 350</strong>만 맞춰도 돈 안 쓰고 최종뎀이 크게 뜁니다.
+                  </div>
+                  <div>
+                    <strong style="color:var(--text);">3. 동일 직업 중복 불가 &amp; 자전 제한</strong><br />
+                    같은 직업은 1명만 챔피언 등록 가능. 챔피언 등록 상태에서는 자유 전직 불가 (10억 메소로 해제 후 가능).
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1812,6 +1907,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       rewardWeeklyCnt: 13,
       rewardBossChecks: {},
       rewardSeasonChecks: {},
+      uchamBuild: "refund",
       cfg: {
         mainNick: "설아델루", gender: "여", challNick: "",
         candidates: "렌 / 아크메이지(불,독) / 비숍",
@@ -1955,6 +2051,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
 
       document.querySelectorAll("[data-specsub]").forEach(b => b.classList.toggle("active", b.dataset.specsub === state.specSub));
       document.getElementById("specSubRec").style.display = state.specSub === "rec" ? "block" : "none";
+      document.getElementById("specSubUcham").style.display = state.specSub === "ucham" ? "block" : "none";
       document.getElementById("specSubBossGuide").style.display = state.specSub === "bossguide" ? "block" : "none";
       document.getElementById("specSubRoadmap").style.display = state.specSub === "roadmap" ? "block" : "none";
       document.getElementById("specSubParts").style.display = state.specSub === "parts" ? "block" : "none";
@@ -1990,6 +2087,8 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       if (wPick) { state.selectedWeek = Number(wPick.dataset.pickWeek); saveState(); renderWeeklyGuide(); return; }
       const sSub = e.target.closest("[data-specsub]");
       if (sSub) { state.specSub = sSub.dataset.specsub; saveState(); applySubNavs(); return; }
+      const uBld = e.target.closest("[data-uchambuild]");
+      if (uBld) { state.uchamBuild = uBld.dataset.uchambuild; saveState(); renderUchamLadder(); return; }
       const bSub = e.target.closest("[data-bosssub]");
       if (bSub) { state.bossSub = bSub.dataset.bosssub; saveState(); applySubNavs(); return; }
       const rwSub = e.target.closest("[data-rewardssub]");
@@ -3226,6 +3325,102 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       }).join("");
     }
 
+    // =========================================================================
+    // Union Champion Ladder (1. Refund Build vs 2. Untradeable Main Build)
+    // =========================================================================
+    const UCHAM_LADDER = [
+      {
+        grade: "B등급", boss: "하드 스우", penalty: "20분 · 최종뎀 -30%",
+        cut: "헥환 ~2.0~2.4만<br>투력 ~2,500~3,500만",
+        req: "Lv.260+<br>아케인포스 1.5배<br>HEXA 기본 개방(1렙)",
+        refund: "<strong>교가 17성 카루타·앱솔/아케인 + 교가 장신구</strong>(9/10~15/10) + 3렙 시드링(되팔기 가능). 엠블렘·보조는 에픽~유니크 최소 투자. <span class='t-ok'>(회수율 90%+)</span>",
+        untrade: "<strong>도전자 장비(아버 PLUS)</strong> + 이벤트 링 3~4개 레전드리 + 브론즈 3렙 시드링 + 공짜 카르마 큐브로 엠블렘 2줄 확보."
+      },
+      {
+        grade: "A등급", boss: "하드 진 힐라", penalty: "20분 · 최종뎀 -30%",
+        cut: "헥환 ~2.8~3.4만<br>투력 ~5,000~6,500만",
+        req: "Lv.265+<br>ARC 1,100+ (1.5배)<br>조각 ~1,000개 (저렙)",
+        refund: "<strong>교가 17~18성 아케인·여명 2셋 + 교가 보조(레전 2줄) + 4렙 리레/컨티</strong>(되팔기 가능). 조각은 공짜/이벤트 수급분으로 5차 강화·마스터리 1~5렙만. <span class='t-ok'>(회수율 85%+)</span>",
+        untrade: "<strong>제네시스 해방 진행</strong> + 챌섭 실버 4렙 시드링 + 엠블렘 레전드리 + 아케인 18성(메멘토 18성권) + HEXA 마스터리 9렙."
+      },
+      {
+        grade: "S등급", boss: "하드 검은 마법사", penalty: "20분 · 최종뎀 -25%",
+        cut: "헥환 ~3.8~4.3만<br>투력 ~8,000만~1.0억",
+        req: "Lv.275+<br>ARC 1,320 (풀)<br>조각 ~2,000개",
+        refund: "<strong>18성 교가 아케인 + 여명 4셋(트왈마·에스텔라·데브펜·가엔링) + 도미/마이스터링 + 컨티4/리레4</strong>. 방무 93%+ 맞추고 HEXA는 공짜 조각으로 5차 4종+마스터리 9렙. <span class='t-ok'>(회수율 85%)</span>",
+        untrade: "<strong>제네시스 무기 완제품 해방</strong>(최종뎀 10% + 무적기) + 챌섭 카르마 레전/에디 유니크 스크롤 무기·엠블렘 직행 + 플라즈마 하트 + 헥사스탯 I·II."
+      },
+      {
+        grade: "SS등급", boss: "하드 선택받은 세렌", penalty: "20분 · 최종뎀 -30%",
+        cut: "헥환 ~4.6~5.2만<br>투력 ~1.0~1.3억",
+        req: "<strong>Lv.280 (레벨뻥 풀)</strong><br><strong>AUT 250 (포스뻥 풀)</strong><br>조각 2,500~4,000개",
+        refund: "<strong>Lv.280(아르테리아 개방) + AUT 250(11렙 금지!)</strong>으로 공짜 최종뎀 확보 → <strong>17~18성 교가 에테르넬/아케인 + 교가 보스 장신구(가엔링·도미·여명) + 컨티4/리레4</strong>로 뚫고 나중에 장신구·에테 회수! <span class='t-ok'>(회수율 80%+)</span>",
+        untrade: "<strong>제네 완제품 3줄 + 미트라/엠블렘 에디 유니크~레전 + 18성 에테르넬/22성 루타·여명</strong> + HEXA 마스터리·5차 19렙 + 헥사스탯 III + 쿨뚝(2~4초)."
+      },
+      {
+        grade: "SSS등급", boss: "노멀 감시자 칼로스", penalty: "20분 · 최종뎀 -30%",
+        cut: "헥환 ~5.8~6.5만<br>투력 ~1.7~2.2억",
+        req: "<strong>Lv.285 (레벨뻥 풀)</strong><br><strong>AUT 350 (포스뻥 풀)</strong><br>조각 5,000~7,000개",
+        refund: "<strong>22성 교가 루타·여명·아케인(또는 18~22성 교가 에테르넬) + 4~5렙 시드링 + 교가 아스트라 보조무기</strong>. 회수 가능한 고스펙 교가템으로 세팅하되 조각 5,000개+는 매몰 감안 필요. <span class='t-warn'>(회수율 70~75%)</span>",
+        untrade: "<strong>제네(데스티니) + 아스트라 보조 + 미트라 엠블렘 + 칠흑 4~5셋 + 18~22성 에테르넬</strong> + HEXA 7,000~10,000조각(주력 29~30렙) + 헥사스탯 IV + 리레/컨티 5렙."
+      }
+    ];
+
+    function renderUchamLadder() {
+      const mode = state.uchamBuild === "untrade" ? "untrade" : "refund";
+      document.querySelectorAll("[data-uchambuild]").forEach(el => {
+        el.classList.toggle("selected", el.dataset.uchambuild === mode);
+      });
+      const tRef = document.getElementById("uchamTagRefund");
+      const tUnt = document.getElementById("uchamTagUntrade");
+      if (tRef) tRef.textContent = mode === "refund" ? "선택됨" : "";
+      if (tUnt) tUnt.textContent = mode === "untrade" ? "선택됨" : "";
+
+      const banner = document.getElementById("uchamBuildBanner");
+      if (banner) {
+        if (mode === "refund") {
+          banner.className = "banner ok";
+          banner.innerHTML = "<strong>1. 회수 빌드 (부캐 · 유챔용):</strong> 나중에 템을 팔아 메소 80~90%+ 회수하는 전략입니다. <strong>레벨뻥(+5렙) · 어센틱 포스뻥(+50 AUT) · 이벤트 공짜 조각 HEXA 저렙</strong>으로 매몰 비용을 최소화하고, 스펙은 <strong>되팔 수 있는 교가 템(에테 17~18성 · 여명 · 가엔링/도미 · 컨티4/리레4 · 교가 보조)</strong>으로 채우세요.";
+        } else {
+          banner.className = "banner";
+          banner.innerHTML = "<strong>2. 교환불가 빌드 (본캐 · 평생 유챔용):</strong> 평생 키울 본캐/1군 유챔에 추천합니다. <strong>제네시스/데스티니 · 아스트라 보조 · 미트라 · 칠흑/에테 직작 · 챌섭 카르마 레전/에디 스크롤 · 메멘토 18성권 · HEXA 고레벨</strong>에 집중 투자해 같은 메소로 최대 체급을 뽑습니다.";
+        }
+      }
+      const sub = document.getElementById("uchamTableModeSub");
+      if (sub) sub.textContent = mode === "refund" ? "1. 회수 빌드 (부캐 · 유챔용) 기준" : "2. 교환불가 빌드 (본캐 · 평생 유챔용) 기준";
+
+      const tbody = document.getElementById("uchamLadderTableBody");
+      if (tbody) {
+        tbody.innerHTML = UCHAM_LADDER.map(r => `<tr>
+          <td><strong class="t-primary">${esc(r.grade)}</strong><div style="font-weight:700;margin-top:3px;">${esc(r.boss)}</div></td>
+          <td class="num" style="font-size:12.5px;line-height:1.55;">${r.cut}<div class="t-3" style="font-size:11px;margin-top:2px;">${esc(r.penalty)}</div></td>
+          <td style="font-size:12.5px;line-height:1.55;">${r.req}</td>
+          <td style="font-size:12.5px;line-height:1.6;">${mode === "refund" ? r.refund : r.untrade}</td>
+        </tr>`).join("");
+      }
+
+      const myBody = document.getElementById("uchamMyCharsBody");
+      if (myBody) {
+        const chars = rosterData.characters || [];
+        myBody.innerHTML = chars.map(c => {
+          const cp = c.combat_power || 0;
+          const aut = Number(c.stats?.["어센틱포스"] || 0);
+          let est = "C등급 (등록)", nextTip = "Lv.270+ & 17성 세팅으로 B/A등급 진입";
+          if (cp >= 170000000) { est = "SSS 도전권"; nextTip = "AUT 350+ & HEXA 고레벨로 노멀 칼로스(SSS)"; }
+          else if (cp >= 100000000) { est = "SS 도전권"; nextTip = aut < 250 ? `AUT ${aut}→250(+${250-aut}) 달성 시 하세렌(SS) 쾌적` : "하드 세렌(SS) 격파 후 노칼(SSS) 준비"; }
+          else if (cp >= 75000000) { est = "S등급권"; nextTip = `Lv.${c.level} · AUT ${aut} → 하세렌(SS) 목표: HEXA + 18~22성 보강`; }
+          else if (cp >= 45000000) { est = "A등급권"; nextTip = `Lv.280(아르테리아) + AUT ${aut}→250 + HEXA 공짜조각 + 보스링 스왑 → SS`; }
+          else if (cp >= 25000000) { est = "B등급권"; nextTip = "아케인·여명 17~18성 + HEXA 개방으로 A등급(하드 진힐라)"; }
+          return `<tr style="cursor:pointer;" data-jump-char="${esc(c.name)}">
+            <td><strong>${esc(c.name)}</strong><div class="t-3" style="font-size:11.5px;">Lv.${c.level} ${esc(c.class)}</div></td>
+            <td class="r num">${fmtKoreanCP(cp)}<div class="t-3" style="font-size:11.5px;">AUT ${aut}</div></td>
+            <td class="c"><strong class="t-primary">${esc(est)}</strong></td>
+            <td class="t-2" style="font-size:12px;line-height:1.5;">${esc(nextTip)}</td>
+          </tr>`;
+        }).join("");
+      }
+    }
+
     function initAll() {
       applyTheme();
       renderRoute();
@@ -3238,6 +3433,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       renderWeeklyGuide();
       renderRewards();
       renderBossSpecGuide();
+      renderUchamLadder();
       renderHome();
       renderRoster();
       goPage(state.activePage, { keepView: true });
