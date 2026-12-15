@@ -78,12 +78,9 @@ def parse_stat_map(stat_resp: dict[str, Any] | None) -> dict[str, str]:
     return result
 
 
-def compact_equipment(eq_resp: dict[str, Any] | None) -> list[dict[str, Any]]:
-    if not eq_resp:
-        return []
-    items = eq_resp.get("item_equipment") or []
+def compact_equipment_list(items: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
     compact: list[dict[str, Any]] = []
-    for it in items:
+    for it in items or []:
         add_opt = it.get("item_add_option") or {}
         base_opt = it.get("item_base_option") or {}
         total_opt = it.get("item_total_option") or {}
@@ -141,6 +138,22 @@ def compact_equipment(eq_resp: dict[str, Any] | None) -> list[dict[str, Any]]:
             }
         )
     return compact
+
+
+def compact_equipment(eq_resp: dict[str, Any] | None) -> list[dict[str, Any]]:
+    if not eq_resp:
+        return []
+    return compact_equipment_list(eq_resp.get("item_equipment"))
+
+
+def compact_equipment_presets(eq_resp: dict[str, Any] | None) -> dict[str, list[dict[str, Any]]]:
+    if not eq_resp:
+        return {"1": [], "2": [], "3": []}
+    return {
+        "1": compact_equipment_list(eq_resp.get("item_equipment_preset_1")),
+        "2": compact_equipment_list(eq_resp.get("item_equipment_preset_2")),
+        "3": compact_equipment_list(eq_resp.get("item_equipment_preset_3")),
+    }
 
 
 def compact_beauty(beauty_resp: dict[str, Any] | None) -> dict[str, Any]:
@@ -329,6 +342,8 @@ def fetch_character(name: str, api_key: str) -> dict[str, Any]:
         "beauty": compact_beauty(beauty_resp),
         "cash_items": compact_cashitems(cash_resp),
         "equipment": compact_equipment(eq_resp),
+        "equipment_preset_no": int((eq_resp or {}).get("preset_no") or 1),
+        "equipment_presets": compact_equipment_presets(eq_resp),
         "symbols": compact_symbols(sym_resp),
         "hexa": compact_hexa(hexa_resp, hexa_stat_resp),
         "union": {
