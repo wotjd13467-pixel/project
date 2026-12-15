@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방학 — 하루 기록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111;
+    --ink-2: #555;
+    --ink-3: #999;
+    --paper: #fbfaf7;
+    --rule: #111;
+    --hair: #d9d7d0;
+    --serif: "Noto Serif KR", serif;
+    --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body { margin: 0; color: var(--ink); font: 15px/1.6 var(--sans); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 28px 96px; }
+  a { color: inherit; }
+  button, input, textarea { font: inherit; color: inherit; }
+
+  /* masthead */
+  header { border-bottom: 3px solid var(--rule); padding-bottom: 18px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+  h1 { font: 900 56px/1 var(--serif); letter-spacing: -0.02em; margin: 0; }
+  .sub { color: var(--ink-2); margin-top: 10px; max-width: 46ch; }
+  .meta { font: 13px/1.7 var(--sans); text-align: right; white-space: nowrap; }
+  .meta b { font-weight: 500; }
+  .meta input { width: 9.5em; border: 0; border-bottom: 1px solid var(--ink); background: transparent; font: 13px var(--mono); padding: 0 2px; }
+
+  section { margin-top: 56px; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 20px; }
+  .sec-num { font: 500 13px var(--mono); }
+  h2 { font: 600 24px/1.2 var(--serif); margin: 0; }
+  .sec-note { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+
+  /* calendar + day */
+  .cal-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; }
+  .cal-nav { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .cal-nav .month { font: 600 20px var(--serif); }
+  .cal-nav button { border: 1px solid var(--ink); background: transparent; width: 32px; height: 28px; cursor: pointer; }
+  .cal-nav button:hover { background: var(--ink); color: var(--paper); }
+  table.cal { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.cal th { font: 500 11px var(--mono); color: var(--ink-2); text-align: left; padding: 0 0 6px 6px; }
+  table.cal td { border: 1px solid var(--hair); height: 62px; vertical-align: top; padding: 0; }
+  .day { width: 100%; height: 100%; border: 0; background: transparent; text-align: left; padding: 6px; cursor: pointer; position: relative; display: block; }
+  .day .n { font: 12px var(--mono); position: relative; z-index: 1; }
+  .day.out { color: var(--ink-3); cursor: default; }
+  .day.today .n { border-bottom: 2px solid var(--ink); }
+  .day.sel { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .day.full { background: var(--ink); color: var(--paper); }
+  .day.half { background: repeating-linear-gradient(135deg, var(--ink) 0 1px, transparent 1px 6px); }
+  .day.half .n { background: var(--paper); padding: 0 2px; }
+  .day.low::after { content: ""; position: absolute; right: 8px; bottom: 8px; width: 6px; height: 6px; background: var(--ink); border-radius: 50%; }
+  .day.miss::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 0.5px), var(--ink-3) 50%, transparent calc(50% + 0.5px)); }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; font-size: 12px; color: var(--ink-2); }
+  .legend i { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--hair); vertical-align: -2px; margin-right: 6px; position: relative; }
+  .legend .l-full { background: var(--ink); border-color: var(--ink); }
+  .legend .l-half { background: repeating-linear-gradient(135deg, var(--ink) 0 1px, transparent 1px 4px); }
+  .legend .l-low::after { content: ""; position: absolute; right: 2px; bottom: 2px; width: 4px; height: 4px; background: var(--ink); border-radius: 50%; }
+  .legend .l-miss { background: linear-gradient(to top right, transparent calc(50% - 0.5px), var(--ink-3) 50%, transparent calc(50% + 0.5px)); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hair); margin-top: 18px; }
+  .stats div { padding: 10px 0 0; }
+  .stats b { display: block; font: 500 26px/1 var(--mono); }
+  .stats span { font-size: 12px; color: var(--ink-2); }
+
+  .daybox h3 { font: 600 20px var(--serif); margin: 0 0 2px; }
+  .daybox .dsub { font: 12px var(--mono); color: var(--ink-2); margin-bottom: 14px; }
+  .check { display: grid; grid-template-columns: 22px 64px 1fr; align-items: baseline; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--hair); cursor: pointer; user-select: none; }
+  .check input { appearance: none; width: 15px; height: 15px; border: 1.5px solid var(--ink); margin: 0; transform: translateY(2px); cursor: pointer; display: grid; place-content: center; }
+  .check input:checked { background: var(--ink); }
+  .check input:checked::after { content: ""; width: 7px; height: 4px; border: solid var(--paper); border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg) translate(1px, -1px); }
+  .check .t { font: 12px var(--mono); color: var(--ink-2); }
+  .check.done .what { text-decoration: line-through; color: var(--ink-3); }
+  textarea { width: 100%; min-height: 76px; margin-top: 14px; border: 1px solid var(--hair); background: #fff; padding: 10px; resize: vertical; font-size: 14px; }
+  textarea:focus, input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+  /* timetable */
+  .tabs { display: flex; gap: 0; margin-bottom: 14px; }
+  .tabs button { border: 1px solid var(--ink); background: transparent; padding: 5px 14px; cursor: pointer; font-size: 13px; }
+  .tabs button + button { border-left: 0; }
+  .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  table.tt { width: 100%; border-collapse: collapse; }
+  table.tt td { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  table.tt td:first-child { font: 13px var(--mono); width: 130px; white-space: nowrap; }
+  table.tt td:last-child { color: var(--ink-2); font-size: 13px; text-align: right; }
+  table.tt tr.focus td:nth-child(2) { font-weight: 600; }
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 22px; font-size: 14px; }
+  .rules p { margin: 0; border-top: 1px solid var(--ink); padding-top: 8px; }
+  .rules b { font: 500 12px var(--mono); display: block; margin-bottom: 4px; }
+
+  /* study plans */
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .plans h3 { font: 600 18px var(--serif); margin: 0 0 4px; }
+  .plans .goal { font-size: 13px; color: var(--ink-2); margin: 0 0 12px; min-height: 3em; }
+  .wk { display: grid; grid-template-columns: 22px 34px 1fr; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--hair); cursor: pointer; }
+  .wk input { appearance: none; width: 15px; height: 15px; border: 1.5px solid var(--ink); margin: 0; transform: translateY(3px); cursor: pointer; display: grid; place-content: center; }
+  .wk input:checked { background: var(--ink); }
+  .wk input:checked::after { content: ""; width: 7px; height: 4px; border: solid var(--paper); border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg) translate(1px, -1px); }
+  .wk .w { font: 12px var(--mono); color: var(--ink-2); padding-top: 1px; }
+  .wk .what { font-weight: 500; }
+  .wk .ok { display: block; font-size: 12.5px; color: var(--ink-2); font-weight: 400; }
+  .wk.now { background: #f0eee8; }
+  .wk.now .w::before { content: "▸"; margin-right: 2px; }
+  .wk.done .what { text-decoration: line-through; color: var(--ink-3); }
+
+  /* maple */
+  .maple { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; }
+  .dday { font: 500 64px/1 var(--mono); letter-spacing: -0.03em; }
+  .dday-lbl { font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+  .field { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--hair); }
+  .field label { font-size: 13px; color: var(--ink-2); }
+  .field input { border: 0; background: transparent; padding: 2px 0; width: 100%; }
+  .maple ul { margin: 14px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
+
+  footer { margin-top: 72px; border-top: 1px solid var(--rule); padding-top: 14px; display: flex; gap: 12px; align-items: center; font-size: 12px; color: var(--ink-2); flex-wrap: wrap; }
+  footer button, footer label.btn { border: 1px solid var(--ink); background: transparent; padding: 4px 10px; cursor: pointer; font-size: 12px; color: var(--ink); }
+  footer button:hover, footer label.btn:hover { background: var(--ink); color: var(--paper); }
+  footer .spacer { flex: 1; }
+
+  @media (max-width: 820px) {
+    h1 { font-size: 40px; }
+    header { grid-template-columns: 1fr; }
+    .meta { text-align: left; }
+    .cal-grid, .plans, .maple { grid-template-columns: 1fr; gap: 28px; }
+    .rules { grid-template-columns: 1fr; }
+    table.cal td { height: 46px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>방학</h1>
+    <div class="sub">오전엔 고체물리, 오후엔 전자–포논 결합, 저녁엔 메이플. 커피는 첫 끼 뒤에 한 잔.</div>
+  </div>
+  <div class="meta">
+    <div>시작일 <input type="date" id="start"></div>
+    <div><b id="weekLbl">—</b></div>
+    <div id="stageLbl">—</div>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><h2>하루 기록</h2><span class="sec-note">날짜를 누르면 그날 기록이 열린다</span></div>
+  <div class="cal-grid">
+    <div>
+      <div class="cal-nav">
+        <button id="prev" aria-label="이전 달">‹</button>
+        <span class="month" id="monthLbl"></span>
+        <button id="next" aria-label="다음 달">›</button>
+      </div>
+      <table class="cal" id="cal"></table>
+      <div class="legend">
+        <span><i class="l-full"></i>전부 함</span>
+        <span><i class="l-half"></i>반 이상</span>
+        <span><i class="l-low"></i>조금</span>
+        <span><i class="l-miss"></i>못 함</span>
+      </div>
+      <div class="stats">
+        <div><b id="sFull">0</b><span>전부 한 날</span></div>
+        <div><b id="sHalf">0</b><span>반 이상</span></div>
+        <div><b id="sMiss">0</b><span>못 한 날</span></div>
+        <div><b id="sStreak">0</b><span>연속 (반 이상)</span></div>
+      </div>
+    </div>
+    <div class="daybox">
+      <h3 id="dayTitle"></h3>
+      <div class="dsub" id="daySub"></div>
+      <div id="dayChecks"></div>
+      <textarea id="note" placeholder="한 줄 메모 — 오늘 읽은 절, 막힌 식, 메이플 진도"></textarea>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><h2>시간표</h2><span class="sec-note">1–2주차는 적응기, 3주차부터 완성형</span></div>
+  <div class="tabs" role="group" aria-label="단계">
+    <button data-stage="1" aria-pressed="false">1단계 · 1–2주차</button>
+    <button data-stage="2" aria-pressed="false">2단계 · 3주차부터</button>
+  </div>
+  <table class="tt" id="tt"></table>
+  <div class="rules">
+    <p><b>커피</b>기상 직후엔 마시지 않는다. 첫 끼 뒤 한 잔, 벤티 말고 보통 크기.</p>
+    <p><b>14:00</b>그 뒤로는 카페인 없음. 밤잠과 다음 날 오전 집중을 지키는 선.</p>
+    <p><b>식후 1시간</b>수식·디버깅 대신 정리, 계산 제출, 메일.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><h2>공부</h2><span class="sec-note">주마다 끝났다는 기준이 있다</span></div>
+  <div class="plans">
+    <div>
+      <h3>고체물리</h3>
+      <p class="goal">포논, 밴드, Berry 위상을 내 말로 설명할 수 있을 때까지. 연구와 바로 이어지는 장부터.</p>
+      <div id="planSolid"></div>
+    </div>
+    <div>
+      <h3>전자–포논 결합</h3>
+      <p class="goal">g(k, q)가 무엇이고 어떻게 계산하는지. 이동도, 초전도, 밴드갭 재규격화에 어떻게 쓰이는지.</p>
+      <div id="planEph"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><h2>메이플 챌섭</h2><span class="sec-note">이번이 마지막. 저녁에만</span></div>
+  <div class="maple">
+    <div>
+      <div class="dday" id="dday">D—</div>
+      <div class="dday-lbl" id="ddayLbl">종료일을 넣으면 남은 날이 보인다</div>
+    </div>
+    <div>
+      <div class="field"><label for="mEnd">시즌 종료일</label><input type="date" id="mEnd"></div>
+      <div class="field"><label for="mGoal">목표</label><input type="text" id="mGoal" placeholder="레벨, 보스, 직업"></div>
+      <div class="field"><label for="mNow">지금</label><input type="text" id="mNow" placeholder="오늘 어디까지 왔나"></div>
+      <ul>
+        <li>18:00 전에는 켜지 않는다.</li>
+        <li>종료일이 졸업일. 그날 정리하고 끝.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>기록은 이 브라우저에만 저장된다. 다른 기기로 옮기려면 내보내기.</span>
+  <span class="spacer"></span>
+  <button id="exp">내보내기</button>
+  <label class="btn">가져오기<input type="file" id="imp" accept="application/json" hidden></label>
+</footer>
+
+</div>
+<script>
+(() => {
+  const KEY = "vacation-plan.v1";
+  const S = Object.assign({ start: "", stage: 0, days: {}, weeks: { solid: [], eph: [] }, maple: {} },
+                          JSON.parse(localStorage.getItem(KEY) || "{}"));
+  const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, "0");
+  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const today = iso(new Date());
+  const DOW = ["일", "월", "화", "수", "목", "금", "토"];
+
+  const TT = {
+    1: [["09:00", "기상 · 물 300–500 mL · 햇빛 · 스트레칭", "카페인 없음"],
+        ["09:30–11:00", "고체물리 읽기", "가볍게 한 절", 1],
+        ["11:00", "첫 끼", "공복 17.5시간 끝"],
+        ["11:30", "커피 한 잔", ""],
+        ["12:00–14:00", "고체물리 문제 · 정리", "", 1],
+        ["14:00–17:30", "전자–포논 결합", "논문 · 코드 따라하기", 1],
+        ["17:30", "저녁", "가족과"],
+        ["18:00–23:30", "메이플 · 쉬기", "22시 뒤 허기엔 보리차"]],
+    2: [["09:00", "기상 · 물 1–2컵", "카페인 없음"],
+        ["09:30–12:00", "고체물리 집중", "수식 유도 · 핵심 장", 1],
+        ["12:00", "점심 (첫 끼)", "연구실 점심 시간과 같음"],
+        ["12:30", "커피 한 잔", "14:00 뒤로는 없음"],
+        ["12:30–13:30", "가벼운 정리 · 계산 확인", "식곤증 구간"],
+        ["13:30–17:30", "전자–포논 결합", "", 1],
+        ["17:30", "저녁", ""],
+        ["18:00–23:30", "메이플 · 쉬기", ""]]
+  };
+  const CHECKS = {
+    1: [["09:00", "일어났다"], ["오전", "고체물리 읽기"], ["11:30", "커피는 첫 끼 뒤 한 잔만"], ["오후", "전자–포논 결합"], ["14:00~", "카페인 없이 지냈다"], ["23:30", "잤다"]],
+    2: [["09:00", "일어났다"], ["오전", "고체물리 집중 2.5시간"], ["12:30", "커피는 점심 뒤 한 잔만"], ["오후", "전자–포논 결합"], ["14:00~", "카페인 없이 지냈다"], ["23:30", "잤다"]]
+  };
+  const SOLID = [["결정 구조 · 역격자 · 브릴루앙 영역", "역격자 벡터를 손으로 구한다"],
+                 ["격자 진동 · 포논 분산 · 상태밀도", "1차원 이원자 사슬 분산을 유도한다"],
+                 ["열용량 · 비조화성 · 열전도", "볼츠만 방정식 RTA를 유도한다"],
+                 ["자유 전자 · 밴드 · 블로흐 정리", "거의 자유 전자 모형의 갭을 유도한다"],
+                 ["Berry 위상 · 곡률 · 위상 불변량", "2준위 모형의 Berry 곡률을 계산한다"]];
+  const EPH = [["변형 퍼텐셜 · Fröhlich 결합 · g(k, q)", "개념 노트 2쪽"],
+               ["Giustino, Rev. Mod. Phys. 89, 015003 (2017)", "절마다 요약"],
+               ["DFPT로 g 구하기 (QE ph.x)", "계산 흐름도 한 장"],
+               ["Wannier 보간 — EPW 튜토리얼", "예제 하나 끝까지"],
+               ["간단한 물질로 이동도 또는 λ", "그림 한 장 + 메모"]];
+
+  // week / stage from start date
+  function weekOf(dateStr) {
+    if (!S.start) return 0;
+    const diff = Math.floor((parse(dateStr) - parse(S.start)) / 864e5);
+    return diff < 0 ? 0 : Math.floor(diff / 7) + 1;
+  }
+  const autoStage = (dateStr) => (weekOf(dateStr) >= 3 ? 2 : 1);
+  const stageFor = (dateStr) => (S.days[dateStr] && S.days[dateStr].stage) || autoStage(dateStr);
+
+  function header() {
+    $("start").value = S.start;
+    const w = weekOf(today);
+    $("weekLbl").textContent = S.start ? (w ? `${w}주차` : "시작 전") : "시작일을 넣어 주세요";
+    $("stageLbl").textContent = S.start && w ? `${autoStage(today)}단계` : "";
+  }
+
+  // calendar
+  let view = new Date(); view.setDate(1);
+  let sel = today;
+  function status(dateStr) {
+    const d = S.days[dateStr];
+    const n = d && d.c ? d.c.filter(Boolean).length : 0;
+    const total = CHECKS[stageFor(dateStr)].length;
+    if (n === total) return "full";
+    if (n >= total / 2) return "half";
+    if (n > 0) return "low";
+    if (dateStr < today && S.start && dateStr >= S.start) return "miss";
+    return "";
+  }
+  function cal() {
+    const y = view.getFullYear(), m = view.getMonth();
+    $("monthLbl").textContent = `${y}. ${pad(m + 1)}`;
+    const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+    let h = "<tr>" + DOW.map((d) => `<th>${d}</th>`).join("") + "</tr><tr>";
+    for (let i = 0; i < first; i++) h += "<td></td>";
+    for (let d = 1; d <= days; d++) {
+      const ds = `${y}-${pad(m + 1)}-${pad(d)}`;
+      const cls = ["day", status(ds), ds === today ? "today" : "", ds === sel ? "sel" : ""].join(" ");
+      h += `<td><button class="${cls}" data-d="${ds}"><span class="n">${d}</span></button></td>`;
+      if ((first + d) % 7 === 0 && d < days) h += "</tr><tr>";
+    }
+    $("cal").innerHTML = h + "</tr>";
+    stats();
+  }
+  function stats() {
+    let f = 0, hf = 0, ms = 0;
+    const y = view.getFullYear(), m = view.getMonth(), days = new Date(y, m + 1, 0).getDate();
+    for (let d = 1; d <= days; d++) {
+      const s = status(`${y}-${pad(m + 1)}-${pad(d)}`);
+      if (s === "full") f++; else if (s === "half") hf++; else if (s === "miss") ms++;
+    }
+    let streak = 0; const c = new Date();
+    if (!["full", "half"].includes(status(iso(c)))) c.setDate(c.getDate() - 1);   // today not finished yet: count from yesterday
+    while (["full", "half"].includes(status(iso(c)))) { streak++; c.setDate(c.getDate() - 1); }
+    $("sFull").textContent = f; $("sHalf").textContent = hf; $("sMiss").textContent = ms; $("sStreak").textContent = streak;
+  }
+
+  // day panel
+  function day() {
+    const d = parse(sel), st = stageFor(sel), w = weekOf(sel);
+    $("dayTitle").textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일`;
+    $("daySub").textContent = [sel === today ? "오늘" : "", w ? `${w}주차` : "", `${st}단계`].filter(Boolean).join(" · ");
+    const rec = S.days[sel] || {};
+    $("dayChecks").innerHTML = CHECKS[st].map(([t, w2], i) => {
+      const on = rec.c && rec.c[i];
+      return `<label class="check${on ? " done" : ""}"><input type="checkbox" data-i="${i}"${on ? " checked" : ""}><span class="t">${t}</span><span class="what">${w2}</span></label>`;
+    }).join("");
+    $("note").value = rec.note || "";
+  }
+  function rec() { return (S.days[sel] = S.days[sel] || { c: [], stage: stageFor(sel) }); }
+
+  // timetable
+  let ttStage = 0;
+  function tt() {
+    const st = ttStage || autoStage(today);
+    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.stage === st)));
+    $("tt").innerHTML = TT[st].map(([t, w, n, f]) => `<tr${f ? ' class="focus"' : ""}><td>${t}</td><td>${w}</td><td>${n}</td></tr>`).join("");
+  }
+
+  // study plans
+  function plans() {
+    const w = weekOf(today);
+    for (const [id, key, rows] of [["planSolid", "solid", SOLID], ["planEph", "eph", EPH]]) {
+      $(id).innerHTML = rows.map(([what, ok], i) => {
+        const on = S.weeks[key][i];
+        return `<label class="wk${on ? " done" : ""}${w === i + 1 ? " now" : ""}"><input type="checkbox" data-k="${key}" data-i="${i}"${on ? " checked" : ""}><span class="w">${i + 1}주</span><span class="what">${what}<span class="ok">${ok}</span></span></label>`;
+      }).join("");
+    }
+  }
+
+  // maple
+  function maple() {
+    $("mEnd").value = S.maple.end || ""; $("mGoal").value = S.maple.goal || ""; $("mNow").value = S.maple.now || "";
+    if (S.maple.end) {
+      const left = Math.round((parse(S.maple.end) - parse(today)) / 864e5);
+      $("dday").textContent = left > 0 ? `D-${left}` : left === 0 ? "D-day" : "끝";
+      $("ddayLbl").textContent = left >= 0 ? `${S.maple.end} 종료` : "시즌이 끝났다. 수고했다";
+    } else { $("dday").textContent = "D—"; $("ddayLbl").textContent = "종료일을 넣으면 남은 날이 보인다"; }
+  }
+
+  const all = () => { header(); cal(); day(); tt(); plans(); maple(); };
+
+  // events
+  $("start").addEventListener("change", (e) => { S.start = e.target.value; save(); all(); });
+  $("prev").addEventListener("click", () => { view.setMonth(view.getMonth() - 1); cal(); });
+  $("next").addEventListener("click", () => { view.setMonth(view.getMonth() + 1); cal(); });
+  $("cal").addEventListener("click", (e) => { const b = e.target.closest("[data-d]"); if (b) { sel = b.dataset.d; cal(); day(); } });
+  $("dayChecks").addEventListener("change", (e) => { const r = rec(); r.c[+e.target.dataset.i] = e.target.checked; save(); day(); cal(); });
+  $("note").addEventListener("input", (e) => { rec().note = e.target.value; save(); });
+  document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { ttStage = +b.dataset.stage; tt(); } });
+  document.querySelector(".plans").addEventListener("change", (e) => { const t = e.target; S.weeks[t.dataset.k][+t.dataset.i] = t.checked; save(); plans(); });
+  for (const [id, k] of [["mEnd", "end"], ["mGoal", "goal"], ["mNow", "now"]])
+    $(id).addEventListener("change", (e) => { S.maple[k] = e.target.value; save(); maple(); });
+  $("exp").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }));
+    a.download = `방학기록_${today}.json`; a.click(); URL.revokeObjectURL(a.href);
+  });
+  $("imp").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (typeof d !== "object" || !d || !("days" in d)) throw 0;
+      Object.assign(S, d); save(); all();
+    } catch { alert("기록 파일이 아닙니다."); }
+    e.target.value = "";
+  });
+
+  all();
+})();
+</script>
+</body>
+</html>
