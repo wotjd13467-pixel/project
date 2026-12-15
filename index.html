@@ -3351,26 +3351,113 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
     // =========================================================================
     // Per-Boss Spec-Up Recommendation Guide (7 Stages + Character Matcher)
     // =========================================================================
-    const BOSS_SPEC_STAGES = [
+    const MAIN_BOSS_SPEC_STAGES = [
+      {
+        stage: 1, minCP: 0, maxCP: 30000000,
+        bosses: "노멀 스데미 · 이지 루윌 · 노멀 가엔슬",
+        tag: "본섭 입문 · 기초 세팅",
+        lvCut: "Lv.260~265", hexaCut: "~2.0만", cpCut: "~3,000만",
+        steps: [
+          "<strong>3카루타 + 5앱솔(또는 17성 아케인) 17성</strong> + 윗잠 에픽 9~15% · 에디 공/마 10 확보 (경매장 가위 7회+ 완제품)",
+          "<strong>6차 전직 + 오리진/마스터리 Lv.1</strong> 개방 및 5차 주력 강화코어 Lv.60 완성",
+          "<strong>보스 장신구 7~9셋 + 이벤트 링</strong>으로 크확 100% · 방무 90~92% · 아케인포스 1.5배 뻥 확보"
+        ],
+        tip: "본섭은 직작 금지! 브하·잼이 기준 17성 완성품/반제품을 경매장에서 사서 쓰고, 17성 주문서는 여명/보스 장신구에 쓰는 게 가성비 최상."
+      },
+      {
+        stage: 2, minCP: 30000000, maxCP: 60000000,
+        bosses: "하드 스데미 · 하드 루시드 · 하드 윌 (유챔 B)",
+        tag: "본섭 검밑 입문 · 여명 2~4셋",
+        lvCut: "Lv.265~270", hexaCut: "2.5~3.5만", cpCut: "3,000~6,000만",
+        steps: [
+          "<strong>무보엠 레전드리 2줄(공/마·보공·방무)</strong> + 에디 에픽 2줄 세팅 (12/17 교가화된 보조무기 완제품 매수 추천)",
+          "<strong>여명 2~4셋(트왈마·에스텔라·데브펜·가엔링) 17~18성</strong> + 유닉 15~21% · 도미/마이스터링 보강",
+          "<strong>시드링 3~4렙(리레/컨티)</strong> + 어빌리티 레전드리 첫줄 + HEXA 주력 마스터리 Lv.9~10 달성"
+        ],
+        tip: "방무 93%+ 필수. 본섭 부캐·유챔용이라면 되팔 수 있는 교가 템(가위 8회+ 국민 매물) 위주로 맞추세요."
+      },
+      {
+        stage: 3, minCP: 60000000, maxCP: 90000000,
+        bosses: "카오스 가엔슬/더스크 · 하드 진힐라 · 하드 듄켈 (유챔 A)",
+        tag: "본섭 검밑솔 완성 · 해방 진행",
+        lvCut: "Lv.270~275", hexaCut: "3.5~4.2만", cpCut: "6,000~9,000만",
+        steps: [
+          "<strong>방어구 18성 아케인(또는 17성 에테르넬 3~4셋)</strong> · 윗잠 21~27% · 장갑 크뎀 1줄 + 에디 에픽~유니크 2줄",
+          "<strong>제네시스 해방 퀘스트 병행</strong> + 주간 검밑솔(하드 진힐라·듄켈·더스크·루윌) 고정 수입 확보",
+          "<strong>어센틱심볼(세르니움~오디움)</strong> 일퀘 + HEXA 조각 1,500~2,500개 투입(저렙 꿀구간 돌파) + HEXA 스탯 I·II"
+        ],
+        tip: "잼이·지명 공통 추천: 12성 에테르넬은 샤타포스 때 17성으로 올려야 실전 보스 체급이 확 뜁니다. 방무 94~95% 유지!"
+      },
+      {
+        stage: 4, minCP: 90000000, maxCP: 125000000,
+        bosses: "하드 검은 마법사 · 노멀 세렌 · 이지 칼로스 (유챔 S)",
+        tag: "본섭 해방 완료 · 유챔 S~SS 경계",
+        lvCut: "Lv.275~280", hexaCut: "4.2~4.8만", cpCut: "9,000만~1.25억",
+        steps: [
+          "<strong>제네시스 무기 완제품 해방 완료</strong> (최종뎀 10% + 파괴의 얄다바오트 + 무적기) + 윗잠/에디 최적화",
+          "<strong>Lv.280(아르테리아) + AUT 250~300</strong> 확보로 하드 세렌·이지 칼로스 레벨/포스 페널티 완전 제거",
+          "<strong>4에테르넬 17~18성 + 3아케인 18성</strong> + 여명 4셋(18~22성) + <strong>4렙 리레/컨티 스위칭</strong>"
+        ],
+        tip: "큔랄·본섭 유챔 캐릭 핵심 구간! 어센틱 11렙까지 돈 쓰지 말고 Lv.280 + AUT 250 + 겨울 보약 + 공짜 조각 HEXA로 SS 바로 노리세요."
+      },
+      {
+        stage: 5, minCP: 125000000, maxCP: 170000000,
+        bosses: "하드 세렌 · 이지 카링 · 노멀 대적자 (유챔 SS)",
+        tag: "본섭 유챔 SS 완주 · 22성/에테 전환",
+        lvCut: "Lv.280~285", hexaCut: "4.8~5.6만", cpCut: "1.25~1.7억",
+        steps: [
+          "<strong>4에테르넬 17~18성 + 3아케인 18~22성</strong> (쌍크뎀 장갑 · 직업별 쿨감 모자 2~4초)",
+          "<strong>장신구 21~22성 업글</strong> (브하 추천 순서: 데브펜 · 분자벨 · 파풀마 · 가엔링 · 도미/마이스터링 레전 27%)",
+          "<strong>HEXA 조각 4,000~6,000개</strong> (마스터리·주력기 19~29렙) + HEXA 스탯 III~IV + AUT 350+(노칼 포스 1.25배 준비)"
+        ],
+        tip: "지명·햄군 기준 18성 에테/아케인 + 22성 장신구 + HEXA만 탄탄해도 하드 세렌·이지 카링은 쾌적하게 솔플됩니다."
+      },
+      {
+        stage: 6, minCP: 170000000, maxCP: 250000000,
+        bosses: "노멀 칼로스 · 노멀 카링 · 익스트림 스우 (유챔 SSS)",
+        tag: "본섭 유챔 SSS · 칠흑 4~5셋 진입",
+        lvCut: "Lv.285+", hexaCut: "5.6~7.0만", cpCut: "1.7~2.5억",
+        steps: [
+          "<strong>칠흑의 보스 세트 4~5셋(18~22성)</strong> 진입 (미트라의 분노 · 마깃안 · 루컨마 · 몽벨 · 거공/고근/창뱃)",
+          "<strong>12/17 교가화된 아스트라 보조무기</strong> + 무보엠 쌍레(에디 유닉~레전 공/마 21~30%) 완성",
+          "<strong>HEXA 조각 6,500~9,000개</strong> (주력기 29~30렙 + 1/21 신규 어셈블) + Lv.285(노칼 렙뻥) + AUT 350+"
+        ],
+        tip: "2026 본섭 유챔 SSS(노멀 칼로스) 실전 컷은 헥환 5.6~6.3만(배율 105%+). 레테의잔·른웽의 최종 유챔 목표 구간!"
+      },
+      {
+        stage: 7, minCP: 250000000, maxCP: Infinity,
+        bosses: "카오스 칼로스 · 하드 카링 · 림보/발드릭스 · 데스티니 해방",
+        tag: "본섭 최상위 엔드 · 데스티니",
+        lvCut: "Lv.285~290+", hexaCut: "7.5만+", cpCut: "2.8억+",
+        steps: [
+          "<strong>데스티니 무기 해방</strong> 진행 + 아스트라 보조무기 22성/쌍레 + 미트라 엠블렘 최상급",
+          "<strong>4~7에테르넬 22성 + 칠흑 6~9셋 22성</strong> + 리레/컨티 5렙 + 고추옵/에디 레전 3줄",
+          "<strong>HEXA 전 코어 Lv.30 만렙 + HEXA 스탯 I~IV 고점</strong> + Lv.290+(탈라하트·그랜드 어센틱)"
+        ],
+        tip: "평생 본캐 1캐릭에만 집중 투자하는 구간. 부캐·유챔 캐릭은 Stage 5~6(유챔 SS~SSS)에서 졸업하는 게 가성비 최상입니다."
+      }
+    ];
+
+    const CHALL_BOSS_SPEC_STAGES = [
       {
         stage: 1, minCP: 0, maxCP: 25000000,
         bosses: "노멀 스데미 · 이지 루윌 · 메이린",
-        tag: "1주차 · 초기 챌섭",
+        tag: "챌섭 1주차 · 초기 스타팅",
         lvCut: "Lv.260~265", hexaCut: "~1.5만", cpCut: "~2,500만",
         steps: [
           "<strong>아이템 버닝 PLUS(도전자 장비)</strong> 미션 완료로 기본 세트 확보 (방어구 추가 구매 금지)",
           "<strong>6차 전직 + 오리진/마스터리 1레벨</strong> 활성화 및 챌섭 버프(브론즈~실버) 적용",
           "<strong>아케인심볼</strong> 일퀘·주간퀘로 포스 1.5배 뻥 확보 + 방무 88~90% 맞추기"
         ],
-        tip: "직변 예정이면 보조·엠블렘은 에픽 임시 사용. 이벤트 링은 드메 우선."
+        tip: "1/21 직변 예정이면 보조·엠블렘은 에픽 임시 사용. 이벤트 링은 드메 우선."
       },
       {
         stage: 2, minCP: 25000000, maxCP: 45000000,
         bosses: "노멀 루윌 · 노멀 더스크/듄켈 · 노멀 진힐라",
-        tag: "2주차 · 검밑 노멀",
+        tag: "챌섭 2주차 · 검밑 노멀",
         lvCut: "Lv.265~270", hexaCut: "~2.5만", cpCut: "2,500~4,500만",
         steps: [
-          "<strong>엠블렘·보조무기</strong> 레전드리 유효 2줄(공/마·보공·방무) 확보 <em>(직변 예정 캐릭은 1/21 이후 투자)</em>",
+          "<strong>엠블렘·보조무기</strong> 임시 세팅 (직변 전 과투자 금지 · 12/17 교가 보조 잠깐 빌려 쓰기 가능)",
           "<strong>브론즈 보상 3렙 시드링(리레/컨티)</strong> + 이벤트 링 3~4개 레전드리 세팅",
           "<strong>어빌리티 레전드리</strong> 핵심 첫줄(보공/재사용/패시브+1/벞지) + 5차 강화코어 60렙 완료"
         ],
@@ -3379,11 +3466,11 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       {
         stage: 3, minCP: 45000000, maxCP: 75000000,
         bosses: "노멀 힐데 (Lv.270) · 하드 스데미 · 하드 루시드",
-        tag: "2~3주차 · 에메랄드~사파이어",
+        tag: "챌섭 2~3주차 · 에메랄드~사파이어",
         lvCut: "Lv.270~275", hexaCut: "3.0~3.5만", cpCut: "4,500~7,500만",
         steps: [
           "<strong>실버 보상 4렙 시드링</strong>(리레4/컨티4) 장착 + 사파이어(4만점) 최종 버프 달성",
-          "<strong>HEXA 마스터리·주력 강화코어 9~10렙</strong> + HEXA 스탯 I·II 활성화",
+          "<strong>HEXA 마스터리·주력 강화코어 9~10렙</strong> + HEXA 스탯 I·II 활성화 (1/21 직변 시 조각 100% 환급)",
           "<strong>어센틱심볼(세르니움~호텔)</strong> 성장 + 17~18성 장신구(여명 2셋: 트왈마·에스텔라/가엔링)"
         ],
         tip: "노멀 힐데는 Lv.270 이상 + 도전자 장비·기본 헥사로 충분. 2주차부터 매주 격파 권장."
@@ -3391,11 +3478,11 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       {
         stage: 4, minCP: 75000000, maxCP: 115000000,
         bosses: "하드 루윌 · 카오스 가엔슬/더스크 · 하드 진힐라 · 하드 듄켈",
-        tag: "4~5주차 · 검밑솔 / 마스터",
+        tag: "챌섭 4~5주차 · 검밑솔 / 마스터",
         lvCut: "Lv.275~280", hexaCut: "4.0~4.5만", cpCut: "7,500만~1.15억",
         steps: [
           "<strong>제네시스 패스(×3)</strong>로 해방 미션 병행 + <strong>솔 에르다 조각 3,000~4,000개</strong> 투입",
-          "<strong>방어구 18성 아케인</strong>(마스터 보상 메멘토 18성권 3장은 리프 후 레테의잔 아케인 3부위 투입 가능) · 윗잠 21~27%",
+          "<strong>마스터 보상 메멘토 18성권 3장</strong> 확보 (본캐는 4에테 17성 가고, 18성권은 리프 후 레테의잔 아케인 3부위 투입!)",
           "<strong>여명 4셋(트왈마·에스텔라·데브펜·가엔링)</strong> + 방무 94~95% · 크뎀 장갑 1~2줄"
         ],
         tip: "검밑솔 완성 시 챌섭 보스 포인트 27,700pt 일괄 확보. 다이아~마스터 핵심 발판."
@@ -3407,16 +3494,16 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
         lvCut: "Lv.275~283", hexaCut: "4.5~5.0만", cpCut: "1.15~1.55억 (챌섭 파티 4,000만+)",
         steps: [
           "<strong>12월 검마 조건 확보</strong>: Lv.275(렙반감 제거) + 아케인포스 1,320(하이퍼·길드 포함) + 방무 93~95%",
-          "<strong>제네시스 무기 완제품 해방</strong> (최종뎀 10% + 파괴의 얄다바오트 + 무적기) → <strong>직변 캐릭은 이때 체인지 스크롤 변환</strong>",
+          "<strong>제네시스 무기 완제품 해방</strong> → <strong>1/21 이후 직변 + 체인지 스크롤 변환</strong>",
           "<strong>어센틱 포스 1.5배 뻥</strong> 확보 (노멀 세렌 200→300, 이지 칼로스 300→450)",
-          "<strong>보조·엠블렘 에디 유니크~레전(공/마 21%+)</strong> + 4에테 17~18성 / 3아케인 18~22성 + 헥사스탯 III"
+          "<strong>직변 확정 후 본캐 템셋</strong>: 4에테 17~18성 + 3아케인 18~22성 + 교가 아스트라 보조 + 엠블렘 카블큐/카화에큐 올인"
         ],
-        tip: "12월 챌섭 검마(아델 숙련자 + 챌섭 버프): 6인 파티 투력 3,500~4,500만(헥환 2.5~3.0만, 흔적 300) · 2~3인 파티 투력 5,000~6,000만(흔적 600~900) · 솔플 최소컷 투력 6,500~7,500만(헥환 3.8~4.2만, 흔적 1,800). 직변 전엔 교가 보조·장신구+공짜 HEXA로만 올리세요!"
+        tip: "12월 챌섭 검마(아델 숙련자 + 챌섭 버프): 6인 파티 투력 3,500~4,500만(흔적 300) · 2~3인 파티 5,000~6,000만(흔적 600~900) · 솔플 최소컷 6,500~7,500만(흔적 1,800)."
       },
       {
         stage: 6, minCP: 155000000, maxCP: 200000000,
         bosses: "하드 힐데 (Lv.280) · 하드 세렌 · 이지 카링 · 이지 벨로나",
-        tag: "8~10주차 · 그랜드마스터(11만)",
+        tag: "챌섭 8~10주차 · 그랜드마스터(11만)",
         lvCut: "Lv.285", hexaCut: "5.0~5.5만", cpCut: "1.55~2.0억",
         steps: [
           "<strong>Lv.285 달성 (버닝 BEYOND MAX)</strong>으로 하드 힐데(280)·상위 보스 레벨 반감 완전 제거",
@@ -3428,10 +3515,10 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       {
         stage: 7, minCP: 200000000, maxCP: Infinity,
         bosses: "노멀 칼로스 · 노멀 대적자 · 익스트림 힐데 (Lv.285) · 익스트림 스우",
-        tag: "11~13주차 · 챌린저(15만)",
+        tag: "챌섭 11~13주차 · 챌린저(15만)",
         lvCut: "Lv.285~290", hexaCut: "6.3만+", cpCut: "2.0억+",
         steps: [
-          "<strong>HEXA 조각 8,000~10,000개</strong> (마스터리·주력기 30렙 근접 + <strong>HEXA 스탯 IV</strong> 활성화 + 1/21 신규 6차/어셈블)",
+          "<strong>HEXA 조각 8,000~10,000개</strong> (마스터리·주력기 30렙 근접 + <strong>HEXA 스탯 IV</strong> 활성화 + 1/21 신규 어셈블)",
           "<strong>에테르넬 18~22성 + 칠흑 4~5셋</strong> + <strong>아스트라 보조무기</strong>(교가화 활용) + 5렙 리레/컨티",
           "<strong>본섭 자본·교가 템 집중 투입</strong> + 템환 7만 / 고추옵·에디 레전드리 최적화"
         ],
@@ -3454,16 +3541,16 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
 
       const chars = (rosterData.characters || []).filter(c => c.name !== "설아델루");
       const opts = [
-        { key: "__chall__", label: "챌섭 신규 본캐 (12/17 아델 → 1/21 직변)", cp: 15000000, lv: 260, cls: "아델", hexa: null },
         ...chars.map(c => {
           const dcp = getDisplayCP(c);
           const sc = getScouter(c);
           return {
-            key: c.name,
-            label: `${c.name} (Lv.${c.level} ${c.class} · ${fmtKoreanCP(dcp)}${sc ? ` · 헥환 ${fmtNum(sc.hexa380)}` : ""})`,
+            key: c.name, isChall: false,
+            label: `[본섭] ${c.name} (Lv.${c.level} ${c.class} · ${fmtKoreanCP(dcp)}${sc ? ` · 헥환 ${fmtNum(sc.hexa380)}` : ""})`,
             cp: dcp, lv: c.level || 260, cls: c.class || "", hexa: sc ? sc.hexa380 : null
           };
-        })
+        }),
+        { key: "__chall__", isChall: true, label: "[챌섭 S5] 신규 본캐 (12/17 아델 → 1/21 직변)", cp: 15000000, lv: 260, cls: "아델", hexa: null }
       ];
 
       const prevVal = sel.value || opts[0].key;
@@ -3471,35 +3558,37 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       sel.value = opts.some(o => o.key === prevVal) ? prevVal : opts[0].key;
       if (!sel.dataset.bound) {
         sel.dataset.bound = "1";
-        sel.addEventListener("change", () => renderBossSpecGuide());
+        sel.addEventListener("change", () => { state.bossGuideStage = null; saveState(); renderBossSpecGuide(); });
       }
 
       const cur = opts.find(o => o.key === sel.value) || opts[0];
+      const stages = cur.isChall ? CHALL_BOSS_SPEC_STAGES : MAIN_BOSS_SPEC_STAGES;
+      const modeLabel = cur.isChall ? "챌린저스 월드 시즌5 기준" : "본섭(엘리시움) 기준 · 브하/지명/잼이 2026 메타";
       const charKey = cur.key;
       if (!state.bossStageChecks) state.bossStageChecks = {};
       if (!state.bossStageChecks[charKey]) state.bossStageChecks[charKey] = {};
       const checks = state.bossStageChecks[charKey];
 
-      const curIdx = Math.max(0, BOSS_SPEC_STAGES.findIndex(s => cur.cp >= s.minCP && cur.cp < s.maxCP));
-      const curStage = BOSS_SPEC_STAGES[curIdx];
-      const nextStage = BOSS_SPEC_STAGES[Math.min(BOSS_SPEC_STAGES.length - 1, curIdx + 1)];
+      const curIdx = Math.max(0, stages.findIndex(s => cur.cp >= s.minCP && cur.cp < s.maxCP));
+      const curStage = stages[curIdx];
+      const nextStage = stages[Math.min(stages.length - 1, curIdx + 1)];
 
       let totalAll = 0, doneAll = 0;
-      BOSS_SPEC_STAGES.forEach(s => {
+      stages.forEach(s => {
         const items = getStageChecklistItems(s);
         totalAll += items.length;
         doneAll += items.filter(it => !!checks[it.id]).length;
       });
       const allPct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
 
-      banner.className = "banner ok";
-      banner.innerHTML = `<strong>${esc(cur.key === "__chall__" ? "챌섭 신규 본캐" : cur.key)}</strong> (Lv.${cur.lv} · ${fmtKoreanCP(cur.cp)}${cur.hexa ? ` · 헥환 ${fmtNum(cur.hexa)}` : ""}) → 현재 <strong>Stage ${curStage.stage}</strong> 구간 · 전체 체크 <strong class="num">${doneAll} / ${totalAll} (${allPct}%)</strong>` +
-        (curIdx < BOSS_SPEC_STAGES.length - 1
+      banner.className = cur.isChall ? "banner info" : "banner ok";
+      banner.innerHTML = `<strong style="margin-right:6px;">[${esc(modeLabel)}]</strong> <strong>${esc(cur.isChall ? "챌섭 신규 본캐" : cur.key)}</strong> (Lv.${cur.lv} · ${fmtKoreanCP(cur.cp)}${cur.hexa ? ` · 헥환 ${fmtNum(cur.hexa)}` : ""}) → 현재 <strong>Stage ${curStage.stage}</strong> 구간 · 전체 체크 <strong class="num">${doneAll} / ${totalAll} (${allPct}%)</strong>` +
+        (curIdx < stages.length - 1
           ? ` · 다음 목표: <strong>Stage ${nextStage.stage} (${esc(nextStage.bosses)})</strong>`
           : ` · 최상위 엔드 보스 구간!`);
 
       const activeStageNum = state.bossGuideStage ? Number(state.bossGuideStage) : null;
-      const activeStage = activeStageNum ? BOSS_SPEC_STAGES.find(s => s.stage === activeStageNum) : null;
+      const activeStage = activeStageNum ? stages.find(s => s.stage === activeStageNum) : null;
 
       if (!activeStage) {
         // OVERVIEW: Spacious clickable stage cards
@@ -3518,7 +3607,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
             </div>
           </div>
           <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:16px;">
-            ${BOSS_SPEC_STAGES.map((s, idx) => {
+            ${stages.map((s, idx) => {
               const items = getStageChecklistItems(s);
               const doneCnt = items.filter(it => !!checks[it.id]).length;
               const pct = Math.round((doneCnt / items.length) * 100);
@@ -3573,7 +3662,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
         const pct = Math.round((doneCnt / items.length) * 100);
         const isAllDone = doneCnt === items.length;
         const prevSt = s.stage > 1 ? s.stage - 1 : null;
-        const nextSt = s.stage < BOSS_SPEC_STAGES.length ? s.stage + 1 : null;
+        const nextSt = s.stage < stages.length ? s.stage + 1 : null;
 
         container.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
@@ -3656,8 +3745,9 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
           const toggleAllBtn = e.target.closest("[data-toggle-all-stage]");
           if (toggleAllBtn) {
             const stNum = Number(toggleAllBtn.dataset.toggleAllStage);
-            const stObj = BOSS_SPEC_STAGES.find(x => x.stage === stNum);
             const cKey = document.getElementById("selBossGuideChar")?.value || "__chall__";
+            const activeStages = cKey === "__chall__" ? CHALL_BOSS_SPEC_STAGES : MAIN_BOSS_SPEC_STAGES;
+            const stObj = activeStages.find(x => x.stage === stNum);
             if (stObj) {
               if (!state.bossStageChecks[cKey]) state.bossStageChecks[cKey] = {};
               const items = getStageChecklistItems(stObj);
