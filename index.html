@@ -679,6 +679,7 @@
         <div class="nav-group-title">캐릭터 분석</div>
         <button class="side-item" data-go="roster"><span>내 캐릭터 (4인)</span><span class="side-tag">API</span></button>
         <button class="side-item" data-go="spec" data-sub="rec"><span>다음 스펙업 추천</span><span class="side-tag">TOP5</span></button>
+        <button class="side-item" data-go="spec" data-sub="bossguide"><span>보스별 스펙업 가이드</span><span class="side-tag">7단계</span></button>
       </div>
 
       <div class="nav-group">
@@ -904,6 +905,7 @@
 
           <div class="tabs">
             <button class="tab-btn active" data-specsub="rec">내 4캐릭 맞춤 추천</button>
+            <button class="tab-btn" data-specsub="bossguide">보스별 스펙업 가이드</button>
             <button class="tab-btn" data-specsub="roadmap">직변 전/후 3단계 순서</button>
             <button class="tab-btn" data-specsub="parts">부위별 투자 기준표</button>
           </div>
@@ -966,6 +968,37 @@
                   <tr><td><strong>외형 (뷰티)</strong></td><td class="t-ok">12/17 무료 이전</td><td>성별 다르면 외형 초기화 (남캐 고정 미하일 제외).</td><td>여캐 가능 직업 전직 → 설아/랑드/뽀송 100% 유지</td></tr>
                 </tbody>
               </table>
+            </div>
+          </div>
+
+          <div id="specSubBossGuide" style="display:none;">
+            <div class="sec-head">
+              <span class="sec-title">내 캐릭터 기준 현재 보스 구간 &amp; 다음 돌파 방향</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="t-2" style="font-size:13px;">기준 캐릭터</span>
+                <select id="selBossGuideChar" style="width:200px; padding:6px 10px;"></select>
+              </div>
+            </div>
+            <div class="banner" id="bossGuideCharBanner"></div>
+
+            <div class="section">
+              <div class="sec-head">
+                <span class="sec-title">보스 단계별 스펙업 추천 방향 (초기 챌섭 → 익스 힐데 · 챌린저)</span>
+                <span class="sec-sub">2026 겨울 챌섭 시즌5 · 지명 실전 컷 &amp; 본섭 유챔 기준</span>
+              </div>
+              <div class="card">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:170px">목표 보스 구간</th>
+                      <th style="width:155px">권장 컷 (레벨·헥환·투력)</th>
+                      <th>우선 스펙업 방향 (핵심 순서)</th>
+                      <th style="width:190px">체크포인트 · 주의</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bossGuideTableBody"></tbody>
+                </table>
+              </div>
             </div>
           </div>
         </section>
@@ -1734,6 +1767,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
 
       document.querySelectorAll("[data-specsub]").forEach(b => b.classList.toggle("active", b.dataset.specsub === state.specSub));
       document.getElementById("specSubRec").style.display = state.specSub === "rec" ? "block" : "none";
+      document.getElementById("specSubBossGuide").style.display = state.specSub === "bossguide" ? "block" : "none";
       document.getElementById("specSubRoadmap").style.display = state.specSub === "roadmap" ? "block" : "none";
       document.getElementById("specSubParts").style.display = state.specSub === "parts" ? "block" : "none";
 
@@ -2866,6 +2900,143 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       }
     }
 
+    // =========================================================================
+    // Per-Boss Spec-Up Recommendation Guide (7 Stages + Character Matcher)
+    // =========================================================================
+    const BOSS_SPEC_STAGES = [
+      {
+        stage: 1, minCP: 0, maxCP: 25000000,
+        bosses: "노멀 스데미 · 이지 루윌 · 메이린",
+        tag: "1주차 · 초기 챌섭",
+        cut: "Lv.260~265<br>헥환 ~1.5만<br>투력 ~2,500만",
+        steps: [
+          "<strong>1. 아이템 버닝 PLUS(도전자 장비)</strong> 미션 완료로 기본 세트 확보 (방어구 추가 구매 금지)",
+          "<strong>2. 6차 전직 + 오리진/마스터리 1레벨</strong> 활성화 및 챌섭 버프(브론즈~실버) 적용",
+          "<strong>3. 아케인심볼</strong> 일퀘·주간퀘로 포스 1.5배 뻥 확보 + 방무 88~90% 맞추기"
+        ],
+        tip: "직변 예정이면 보조·엠블렘은 에픽 임시 사용. 이벤트 링은 드메 우선."
+      },
+      {
+        stage: 2, minCP: 25000000, maxCP: 45000000,
+        bosses: "노멀 루윌 · 노멀 더스크/듄켈 · 노멀 진힐라",
+        tag: "2주차 · 검밑 노멀",
+        cut: "Lv.265~270<br>헥환 ~2.5만<br>투력 2,500~4,500만",
+        steps: [
+          "<strong>1. 엠블렘·보조무기</strong> 레전드리 유효 2줄(공/마·보공·방무) 확보 <em>(직변 예정 캐릭은 1/21 이후 투자)</em>",
+          "<strong>2. 브론즈 보상 3렙 시드링(리레/컨티)</strong> + 이벤트 링 3~4개 레전드리 세팅",
+          "<strong>3. 어빌리티 레전드리</strong> 핵심 첫줄(보공/재사용/패시브+1/벞지) + 5차 강화코어 60렙 완료"
+        ],
+        tip: "방어율 무시 92~93% 확보 필수. 아케인포스 부족 시 딜 반감 주의."
+      },
+      {
+        stage: 3, minCP: 45000000, maxCP: 75000000,
+        bosses: "노멀 힐데 (Lv.270) · 하드 스데미 · 하드 루시드",
+        tag: "2~3주차 · 에메랄드~사파이어",
+        cut: "Lv.270~275<br>헥환 3.0~3.5만<br>투력 4,500~7,500만",
+        steps: [
+          "<strong>1. 실버 보상 4렙 시드링</strong>(리레4/컨티4) 장착 + 사파이어(4만점) 최종 버프 달성",
+          "<strong>2. HEXA 마스터리·주력 강화코어 9~10렙</strong> + HEXA 스탯 I·II 활성화",
+          "<strong>3. 어센틱심볼(세르니움~호텔)</strong> 성장 + 17~18성 장신구(여명 2셋: 트왈마·에스텔라/가엔링)"
+        ],
+        tip: "노멀 힐데는 Lv.270 이상 + 도전자 장비·기본 헥사로 충분. 2주차부터 매주 격파 권장."
+      },
+      {
+        stage: 4, minCP: 75000000, maxCP: 115000000,
+        bosses: "하드 루윌 · 카오스 가엔슬/더스크 · 하드 진힐라 · 하드 듄켈",
+        tag: "4~5주차 · 검밑솔 / 마스터",
+        cut: "Lv.275~280<br>헥환 4.0~4.5만<br>투력 7,500만~1.15억",
+        steps: [
+          "<strong>1. 제네시스 패스(×3)</strong>로 해방 미션 병행 + <strong>솔 에르다 조각 3,000~4,000개</strong> 투입",
+          "<strong>2. 방어구 18성 아케인</strong>(마스터 보상 메멘토 18성권 3장 활용) · 윗잠 21~27% + 에디 에픽~유니크 2줄",
+          "<strong>3. 여명 4셋(트왈마·에스텔라·데브펜·가엔링)</strong> + 방무 94~95% · 크뎀 장갑 1~2줄"
+        ],
+        tip: "검밑솔 완성 시 챌섭 보스 포인트 27,700pt 일괄 확보. 다이아~마스터 핵심 발판."
+      },
+      {
+        stage: 5, minCP: 115000000, maxCP: 155000000,
+        bosses: "하드 검은 마법사 · 노멀 세렌 · 이지 칼로스 · 이지 대적자",
+        tag: "6~7주차 · 해방 완제품",
+        cut: "Lv.280~283<br>헥환 4.5~5.0만<br>투력 1.15~1.55억",
+        steps: [
+          "<strong>1. 제네시스 무기 완제품 해방</strong> (최종뎀 10% + 파괴의 얄다바오트 + 무적기) → <strong>직변 캐릭은 이때 체인지 스크롤 변환</strong>",
+          "<strong>2. 어센틱 포스 1.5배 뻥</strong> 확보 (노멀 세렌 200→300, 이지 칼로스 300→450)",
+          "<strong>3. 보조·엠블렘 에디 유니크~레전(공/마 21%+)</strong> + 22성 루타/여명 교체 시작 + 헥사스탯 III 활성화"
+        ],
+        tip: "1/21 직변 이후 본캐 확정 시 12/17 교가화된 보조무기(아스트라 포함) 경매장 완제품 매수 추천."
+      },
+      {
+        stage: 6, minCP: 155000000, maxCP: 200000000,
+        bosses: "하드 힐데 (Lv.280) · 하드 세렌 · 이지 카링 · 이지 벨로나",
+        tag: "8~10주차 · 그랜드마스터(11만)",
+        cut: "Lv.285<br>헥환 5.0~5.5만<br>투력 1.55~2.0억",
+        steps: [
+          "<strong>1. Lv.285 달성 (버닝 BEYOND MAX)</strong>으로 하드 힐데(280)·상위 보스 레벨 반감 완전 제거",
+          "<strong>2. HEXA 조각 5,000~6,500개</strong> 집중 투자 (마스터리·주력 강화 19~29렙) + 다이아 보상 플라즈마 하트 업글",
+          "<strong>3. 22성 아케인 또는 18성 에테르넬</strong> + 직업별 쿨감 모자(2~4초) + 4렙 리레/컨티 스위칭"
+        ],
+        tip: "그랜드마스터(11만점 + 하드 힐데) = 가성비 최고 목표 구간. 솔 야누스 20렙 강화권 획득!"
+      },
+      {
+        stage: 7, minCP: 200000000, maxCP: Infinity,
+        bosses: "노멀 칼로스 · 노멀 대적자 · 익스트림 힐데 (Lv.285) · 익스트림 스우",
+        tag: "11~13주차 · 챌린저(15만)",
+        cut: "Lv.285~290<br>헥환 6.3만+<br>투력 2.0억+",
+        steps: [
+          "<strong>1. HEXA 조각 8,000~10,000개</strong> (마스터리·주력기 30렙 근접 + <strong>HEXA 스탯 IV</strong> 활성화 + 1/21 신규 6차/어셈블)",
+          "<strong>2. 에테르넬 18~22성 + 칠흑 4~5셋</strong> + <strong>아스트라 보조무기</strong>(교가화 활용) + 5렙 리레/컨티",
+          "<strong>3. 본섭 자본·교가 템 집중 투입</strong> + 템환 7만 / 고추옵·에디 레전드리 최적화"
+        ],
+        tip: "익스 힐데는 익스우급 체급 요구. 본캐/유챔 에이스로 평생 쓸 직업일 때만 본섭 자본 올인 권장."
+      }
+    ];
+
+    function renderBossSpecGuide() {
+      const sel = document.getElementById("selBossGuideChar");
+      const banner = document.getElementById("bossGuideCharBanner");
+      const tbody = document.getElementById("bossGuideTableBody");
+      if (!sel || !banner || !tbody) return;
+
+      const chars = rosterData.characters || [];
+      const opts = chars.map(c => ({ key: c.name, label: `${c.name} (Lv.${c.level} ${c.class} · ${fmtKoreanCP(c.combat_power)})`, cp: c.combat_power || 0, lv: c.level || 260, cls: c.class || "" }));
+      opts.push({ key: "__chall__", label: "챌섭 신규 아델 (12/17 예정 · Lv.260 스타트)", cp: 15000000, lv: 260, cls: "아델" });
+
+      const prevVal = sel.value || (chars[0]?.name || "__chall__");
+      sel.innerHTML = opts.map(o => `<option value="${esc(o.key)}">${esc(o.label)}</option>`).join("");
+      sel.value = opts.some(o => o.key === prevVal) ? prevVal : opts[0].key;
+      if (!sel.dataset.bound) {
+        sel.dataset.bound = "1";
+        sel.addEventListener("change", () => renderBossSpecGuide());
+      }
+
+      const cur = opts.find(o => o.key === sel.value) || opts[0];
+      const curIdx = Math.max(0, BOSS_SPEC_STAGES.findIndex(s => cur.cp >= s.minCP && cur.cp < s.maxCP));
+      const curStage = BOSS_SPEC_STAGES[curIdx];
+      const nextStage = BOSS_SPEC_STAGES[Math.min(BOSS_SPEC_STAGES.length - 1, curIdx + 1)];
+
+      banner.className = "banner ok";
+      banner.innerHTML = `<strong>${esc(cur.key === "__chall__" ? "챌섭 신규 아델" : cur.key)}</strong> (Lv.${cur.lv} · ${fmtKoreanCP(cur.cp)}) → 현재 <strong>Stage ${curStage.stage} (${esc(curStage.bosses)})</strong> 구간입니다.` +
+        (curIdx < BOSS_SPEC_STAGES.length - 1
+          ? ` 다음 돌파 목표는 <strong>Stage ${nextStage.stage} (${esc(nextStage.bosses)})</strong>이며, 아래 강조된 행의 우선순위를 따라 스펙업하세요.`
+          : ` 최상위 엔드 보스 구간입니다!`);
+
+      tbody.innerHTML = BOSS_SPEC_STAGES.map((s, idx) => {
+        const isCurrent = idx === curIdx;
+        const isNext = idx === curIdx + 1;
+        const rowBg = isNext ? "background:var(--primary-bg);" : isCurrent ? "background:var(--surface-2);" : "";
+        const badge = isCurrent ? '<span class="t-ok" style="font-size:11px;font-weight:700;">● 현재 구간</span>' : isNext ? '<span class="t-primary" style="font-size:11px;font-weight:700;">▶ 다음 돌파 목표</span>' : `<span class="t-3" style="font-size:11px;">Stage ${s.stage}</span>`;
+        return `<tr style="${rowBg}">
+          <td>
+            <div style="margin-bottom:3px;">${badge}</div>
+            <strong>${esc(s.bosses)}</strong>
+            <div style="font-size:11.5px;color:var(--text-3);margin-top:3px;">${esc(s.tag)}</div>
+          </td>
+          <td class="num" style="font-size:12.5px;line-height:1.55;">${s.cut}</td>
+          <td style="font-size:12.5px;line-height:1.65;">${s.steps.map(st => `<div style="margin-bottom:3px;">${st}</div>`).join("")}</td>
+          <td class="t-2" style="font-size:12px;line-height:1.55;">${esc(s.tip)}</td>
+        </tr>`;
+      }).join("");
+    }
+
     function initAll() {
       applyTheme();
       renderRoute();
@@ -2877,6 +3048,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 10:35 KST","source":"Nexon 
       bindSettings();
       renderWeeklyGuide();
       renderRewards();
+      renderBossSpecGuide();
       renderHome();
       renderRoster();
       goPage(state.activePage, { keepView: true });
